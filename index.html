@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cinematic Studio — Animated videos, Shorts, titles & thumbnails for any business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Fredoka:wght@500;700&family=Poppins:wght@600;800&family=Noto+Sans+Kannada:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0d12;--panel:#15171f;--panel2:#1c1f29;--line:#272b38;--txt:#eef0f4;--mut:#9aa1b0;--acc:#ffc93c;--acc2:#ff6b6b;--ok:#2fbf71;--bad:#e5484d;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 Poppins,system-ui,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#1b1530,#0c0d12 65%)}
+.logo{font:800 22px/1 Poppins,sans-serif;letter-spacing:-.5px}.logo b{color:var(--acc)}
+header .sub{color:var(--mut);font-size:13px}header .sp{flex:1}
+.wrap{display:grid;grid-template-columns:390px 1fr;min-height:calc(100vh - 58px)}
+aside{border-right:1px solid var(--line);padding:18px 20px 30px;overflow:auto;max-height:calc(100vh - 58px);position:sticky;top:0}
+main{padding:18px 24px 60px;min-width:0}
+.step{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px;font-weight:600}
+.step:first-child{margin-top:0}.step i{font-style:normal;background:var(--acc);color:#111;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:0}
+label{display:block;font-size:12.5px;color:#c9ccd3;margin:8px 0 4px;font-weight:600}
+input,select,textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+textarea{resize:vertical;min-height:110px;line-height:1.55}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--panel2);border:1px solid var(--line);padding:4px 10px;border-radius:99px;font-size:12px;cursor:default;color:#d6d9e0}
+button.chip{cursor:pointer}button.chip:hover{border-color:var(--acc);color:#fff}
+.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sty{border:2px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;background:var(--panel);transition:.15s}
+.sty.on{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 0 0 2px var(--acc)}.sty.on b{background:var(--acc);color:#111}.sty.on b:after{content:" ✓"}
+.sty .pv{height:62px;display:grid;place-items:center;font-size:30px;position:relative}
+.sty b{display:block;text-align:center;font-size:12.5px;padding:6px 2px}
+.pv.flat{background:linear-gradient(135deg,#5B5BD6 50%,#FF7A59 50%)}
+.pv.comic{background:radial-gradient(#0003 1.5px,transparent 1.6px) 0 0/8px 8px,#FFD23F;border-bottom:4px solid #111}
+.pv.cartoon{background:linear-gradient(#7EC8F7,#BEE7FF 60%,#6CC05B 60%)}
+.fmts{display:flex;flex-wrap:wrap;gap:6px}
+.fmt{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 11px;cursor:pointer;font-size:12.5px;font-weight:600;color:#d6d9e0}
+.fmt.on{background:var(--acc);color:#111;border-color:var(--acc)}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;min-height:18px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;background:var(--panel);border:0;color:var(--mut);padding:8px;font:600 13px Poppins;cursor:pointer}
+.seg button.on{background:var(--acc);color:#111}
+.sw{display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.sw b{font-size:13.5px}.sw small{display:block;color:var(--mut);font-size:11.5px;font-weight:400}
+.tgl{position:relative;width:44px;height:24px;flex:none}.tgl input{opacity:0;width:0;height:0}
+.tgl span{position:absolute;inset:0;background:#3a3f4f;border-radius:99px;cursor:pointer;transition:.2s}
+.tgl span:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.tgl input:checked+span{background:var(--acc)}.tgl input:checked+span:before{transform:translateX(20px)}
+.series{margin-top:8px;background:#1a1726;border:1px solid #3a3160;border-radius:12px;padding:10px 12px;display:none}
+.series.on{display:block}
+.epbar{display:flex;align-items:center;gap:8px}
+.epbar .n{flex:1;font-weight:800;font-size:14px}
+.eps{max-height:150px;overflow:auto;margin-top:8px;display:flex;flex-direction:column;gap:3px}
+.ep{display:flex;gap:8px;font-size:12px;padding:4px 6px;border-radius:7px;cursor:pointer;color:#c9ccd3}
+.ep:hover{background:#ffffff0d}.ep.cur{background:#ffc93c22;color:#fff;font-weight:600}.ep .s{width:16px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:10px;padding:7px 13px;font:600 13px Poppins;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#4a5063}.btn.pri{background:var(--acc);color:#111;border-color:var(--acc)}.btn.red{background:#e0283a;border-color:#e0283a;color:#fff}
+.btn.sm{padding:4px 9px;font-size:12px}
+.gen{width:100%;padding:14px;font:800 18px/1 Poppins;margin-top:18px;background:linear-gradient(90deg,#ffc93c,#ff7a59);color:#111;border:0;border-radius:12px;cursor:pointer;box-shadow:0 8px 30px -10px #ffc93c90}
+.gen:hover{filter:brightness(1.06)}
+details{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel)}
+summary{cursor:pointer;font-weight:600;font-size:13px;color:#c9ccd3}
+details[open] summary{margin-bottom:4px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:16px;position:sticky;top:0;background:var(--bg);z-index:5;padding-top:2px}
+.tab{background:none;border:0;color:var(--mut);padding:10px 13px;font:600 13.5px Poppins;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--txt);border-color:var(--acc)}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.player{background:#000;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.stage{position:relative;background:#000}.stage canvas{display:block;width:100%;height:auto}
+.short .stage{max-width:370px;margin:0 auto}
+.bigplay{position:absolute;inset:0;margin:auto;width:80px;height:80px;border-radius:50%;border:0;background:rgba(255,201,60,.96);cursor:pointer;box-shadow:0 10px 40px #0009}
+.bigplay:after{content:"";position:absolute;left:31px;top:23px;border-left:26px solid #111;border-top:17px solid transparent;border-bottom:17px solid transparent}
+.ctrl{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#101117;flex-wrap:wrap}
+.ctrl input[type=range]{flex:1;min-width:110px;padding:0;accent-color:var(--acc)}
+.ctrl .tm{font:600 12px/1 ui-monospace,monospace;color:var(--mut);min-width:80px;text-align:center}
+.tg{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mut);cursor:pointer;user-select:none;margin:0}.tg input{width:auto;accent-color:var(--acc)}
+.vstat{padding:8px 12px;background:#0d0e13;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:10px}
+.vstat .bar{flex:1;height:6px;background:#23263200;border-radius:9px;overflow:hidden;background:#232632}.vstat .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.script{display:flex;flex-direction:column;gap:6px;max-height:600px;overflow:auto}
+.ln{display:grid;grid-template-columns:50px 1fr;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.ln.now{border-color:var(--acc);background:#1f1b0e}
+.ln .t{font:600 12px ui-monospace,monospace;color:var(--acc);cursor:pointer}
+.ln .k{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.ln .x{font-size:14px;outline:none;border-radius:6px;padding:1px 3px;margin:-1px -3px}
+.ln .x:focus{background:#ffffff10;box-shadow:0 0 0 1px var(--acc)}
+.note{font-size:12.5px;color:var(--mut);margin-top:8px}
+.titles{display:flex;flex-direction:column;gap:8px}
+.ti{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.ti .tx{flex:1;font-weight:600}.ti .n{font:600 12px ui-monospace,monospace;color:var(--ok)}.ti .n.w{color:var(--bad)}
+.badge{font-size:10.5px;background:var(--acc);color:#111;border-radius:6px;padding:2px 6px;font-weight:800}
+.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.th canvas{width:100%;display:block;border-radius:10px;border:1px solid var(--line)}
+.th .bar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--mut)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.hdr h2{margin:0;font:800 22px/1.2 Poppins;letter-spacing:-.4px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.idea{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.idea.done{opacity:.6}.idea.cur{border-color:var(--acc)}
+.idea .f{font-size:11px;color:var(--acc);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.idea b{font-size:15px}.idea p{margin:0;color:var(--mut);font-size:12.5px;flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+td.m{font-family:ui-monospace,monospace;color:var(--acc);white-space:nowrap}
+.sec{margin-top:20px}.prompts li{margin-bottom:8px;font-size:13px;color:#c9ccd3}
+pre.code{background:#0e0f13;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;white-space:pre-wrap;font:12.5px ui-monospace,monospace}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--acc);color:#111;padding:10px 18px;border-radius:10px;font-weight:700;transition:.25s;z-index:99;max-width:90vw}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.up{display:flex;gap:8px;align-items:center}.up img{width:40px;height:40px;object-fit:cover;border-radius:8px;display:none}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:6px}
+.modes button{border:0;background:none;color:var(--mut);padding:9px 6px;border-radius:9px;font:700 13px Poppins;cursor:pointer}.modes button.on{background:var(--acc);color:#111}
+body.mode-topic .biz-only{display:none!important}body:not(.mode-topic) .top-only{display:none!important}
+.tstat{font-size:12.5px;color:var(--mut);margin-top:8px;min-height:18px}.tstat b{color:var(--txt)}
+.rec-on{animation:blink 1s infinite}@keyframes blink{50%{opacity:.5}}
+@media (max-width:1100px){.wrap{grid-template-columns:1fr}aside{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}.grid2{grid-template-columns:1fr}.thumbs{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="mode-topic">
+<header>
+  <div class="logo">Cinematic <b>Studio</b></div>
+  <div class="sub">Animated flat-vector, comic and cartoon videos. One click gives you the video, Short, titles, thumbnails, description and tags.</div>
+  <div class="sp"></div>
+</header>
+<div class="wrap">
+<aside>
+  <div class="modes"><button data-m="topic" class="on">📜 Topic / History series</button><button data-m="biz">🏢 Business promo</button></div>
+
+  <div class="top-only">
+  <div class="step"><i>1</i>Topic</div>
+  <div class="seg" id="langSeg" style="margin-bottom:8px"><button data-l="en" class="on">🇬🇧 English narration</button><button data-l="kn">ಕನ್ನಡ narration</button></div>
+  <div class="hint" id="langHint"></div>
+  <input id="ttopic" value="Hampi Diaries" placeholder="Any topic: Hampi Diaries, World War 2, Mughal Emperors…">
+  <div class="chips" id="tChips"></div>
+  <div class="tstat" id="tStat"></div>
+  <div class="series on" id="partBox" style="display:block">
+    <div class="epbar"><button class="btn sm" id="ptPrev">◀</button><div class="n" id="ptName">Part 1</div><button class="btn sm pri" id="ptNext">Next part ▶</button></div>
+    <div class="eps" id="ptList"></div>
+  </div>
+  </div>
+
+  <div class="biz-only">
+  <div class="step"><i>1</i>Business</div>
+  <div class="row">
+    <div><label>Name</label><input id="biz" value="Brew & Bloom Café"></div>
+    <div><label>Type</label><select id="niche"></select></div>
+  </div>
+
+  <div class="step"><i>2</i>Topic</div>
+  <input id="topic" placeholder="What is this video about? e.g. our new mango cheesecake">
+  <div class="chips" id="topicChips"></div>
+  </div>
+
+  <div class="step"><i class="biz-only">3</i><i class="top-only">2</i>Style</div>
+  <div class="styles" id="styles">
+    <div class="sty" data-s="flat"><div class="pv flat">🧑‍💼</div><b>Flat vector</b></div>
+    <div class="sty" data-s="comic"><div class="pv comic">💥</div><b>Comic</b></div>
+    <div class="sty on" data-s="cartoon"><div class="pv cartoon">🙂</div><b>Cartoon</b></div>
+  </div>
+
+  <div class="biz-only">
+  <div class="step"><i>4</i>Story format</div>
+  <div class="fmts" id="fmts"></div>
+  <div class="hint" id="fmtHint"></div>
+
+  <div class="step"><i>5</i>Series</div>
+  <div class="sw"><div><b>Make it a series</b><small>Each episode gets a new topic and continues the story, with no repeats</small></div><label class="tgl"><input type="checkbox" id="seriesOn"><span></span></label></div>
+  <div class="series" id="seriesBox">
+    <div class="epbar"><button class="btn sm" id="epPrev">◀</button><div class="n" id="epName">Episode 1</div><button class="btn sm pri" id="epNext">Next episode ▶</button></div>
+    <div class="eps" id="epList"></div>
+    <div style="display:flex;justify-content:space-between;margin-top:8px"><span class="note" style="margin:0" id="serChar"></span><button class="btn sm" id="epReset">Reset series</button></div>
+  </div>
+  </div>
+
+  <div class="step"><i class="biz-only">6</i><i class="top-only">3</i>Voice & length</div>
+  <select id="voice"></select>
+  <div class="hint" id="voiceHint"></div>
+  <div class="row" style="margin-top:8px">
+    <div class="seg" id="len"><button data-v="30">30s</button><button data-v="60" class="on">60s</button><button data-v="90">90s</button></div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)">Speed <input id="rate" type="range" min="0.8" max="1.25" step="0.05" value="1" style="padding:0;accent-color:var(--acc)"></div>
+  </div>
+
+  <details id="pronBox">
+    <summary>🗣 Pronunciation of names</summary>
+    <label class="tg" style="margin-top:6px"><input type="checkbox" id="indicOn" checked> Say Indian names the Indian way on Indian topics (Hampi = “hum-pee”, not “ham-pee”)</label>
+    <label>Fix any word (one per line: <i>word = how it sounds</i>, or write it in Kannada: <i>Hampi = ಹಂಪಿ</i>)</label>
+    <textarea id="pronFix" style="min-height:70px" placeholder="Hampi = ಹಂಪಿ&#10;Hosapete = ಹೊಸಪೇಟೆ&#10;Vijayanagara = vi-jaya-nuh-guh-ra"></textarea>
+  </details>
+  <details class="top-only">
+    <summary>More options (channel name, your own script)</summary>
+    <label>Your channel name (used in the call to action)</label><input id="chan" placeholder="e.g. History Bites">
+    <label>Your own script for this part (optional; each sentence becomes a scene)</label>
+    <textarea id="ownScript" placeholder="Paste a script here to use it instead of the Wikipedia facts for this part."></textarea>
+  </details>
+  <details class="biz-only">
+    <summary>More details (optional, makes the output more accurate)</summary>
+    <div class="row">
+      <div><label>City / area</label><input id="city" placeholder="e.g. Pune"></div>
+      <div><label>Call to action</label><input id="cta" placeholder=""></div>
+    </div>
+    <label>What makes you different?</label><input id="usp" placeholder="">
+    <div class="row">
+      <div><label>Proof number</label><input id="num" placeholder="" inputmode="numeric"></div>
+      <div><label>…of what</label><input id="nl" placeholder=""></div>
+    </div>
+    <div class="row">
+      <div><label>Founder name</label><input id="founder" placeholder="optional"></div>
+      <div><label>Founded (year)</label><input id="year" placeholder="optional" inputmode="numeric"></div>
+    </div>
+    <label>Photo or product shot</label>
+    <div class="up"><input type="file" id="img" accept="image/*"><img id="imgPrev" alt=""></div>
+  </details>
+
+  <button class="gen" id="go">⚡ Generate</button>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1" id="remix">🎲 New variation</button><button class="btn" style="flex:1" id="dlall">⬇ Text pack</button></div>
+</aside>
+
+<main>
+  <div class="tabs">
+    <button class="tab on" data-p="video">🎬 Video</button><button class="tab" data-p="short">📱 Short</button><button class="tab" data-p="titles">🔤 Titles</button><button class="tab" data-p="thumbs">🖼 Thumbnails</button><button class="tab" data-p="desc">📝 Description</button><button class="tab" data-p="tags">🏷 Tags</button><button class="tab" data-p="ideas" id="ideasTab">📚 Topics & series</button><button class="tab" data-p="prod">🧾 Production</button>
+  </div>
+
+  <section class="pane on" id="p-video">
+    <div class="hdr"><h2 id="vTitle">Video</h2><div class="chips" id="vChips" style="margin:0"></div></div>
+    <div class="grid2">
+      <div class="player" id="pv">
+        <div class="stage"><canvas width="1280" height="720"></canvas><button class="bigplay"></button></div>
+        <div class="ctrl"><button class="btn play">▶ Play</button><input type="range" class="seek" min="0" max="1000" value="0"><span class="tm">0:00</span><label class="tg"><input type="checkbox" class="capsOn" checked> Captions</label><label class="tg"><input type="checkbox" class="musOn" checked> Music</label><button class="btn red rec">⏺ Record MP4</button></div>
+        <div class="vstat"><span class="vs">Voice</span><div class="bar"><i></i></div></div>
+      </div>
+      <div>
+        <div class="hdr"><h2 style="font-size:17px">Script <span class="note">(click any line to edit it)</span></h2><button class="btn sm" data-copy="script">Copy</button></div>
+        <div class="script" id="vScript"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane short" id="p-short">
+    <div class="hdr"><h2 id="sTitle">Short</h2><div class="chips" id="sChips" style="margin:0"></div></div>
+    <div class="grid2">
+      <div class="player" id="ps">
+        <div class="stage"><canvas width="720" height="1280"></canvas><button class="bigplay"></button></div>
+        <div class="ctrl"><button class="btn play">▶ Play</button><input type="range" class="seek" min="0" max="1000" value="0"><span class="tm">0:00</span><label class="tg"><input type="checkbox" class="capsOn" checked> Captions</label><label class="tg"><input type="checkbox" class="musOn" checked> Music</label><button class="btn red rec">⏺ Record MP4</button></div>
+        <div class="vstat"><span class="vs">Voice</span><div class="bar"><i></i></div></div>
+      </div>
+      <div>
+        <div class="hdr"><h2 style="font-size:17px">Short script</h2><button class="btn sm" data-copy="sscript">Copy</button></div>
+        <div class="script" id="sScript"></div>
+        <p class="note">Opens on a hook in the first second, keeps one idea per beat and ends on a follow prompt. 9:16, under 60 seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-titles">
+    <div class="hdr"><h2>Video titles</h2><span class="note">Green = fits before YouTube cuts it off (≤60 characters). ★ = top pick.</span></div>
+    <div class="titles" id="tList"></div>
+    <div class="hdr sec"><h2>Shorts titles</h2></div><div class="titles" id="tsList"></div>
+  </section>
+
+  <section class="pane" id="p-thumbs">
+    <div class="hdr"><h2>Thumbnails · 1280×720</h2><span class="note">Drawn in your chosen style. The thumbnail text adds to the title rather than repeating it.</span></div>
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+
+  <section class="pane" id="p-desc">
+    <div class="hdr"><h2>Video description</h2><div><span class="note" id="dCount"></span> <button class="btn sm" data-copy="desc">Copy</button></div></div>
+    <textarea id="desc" rows="22"></textarea>
+    <div class="hdr sec"><h2>Shorts description</h2><button class="btn sm" data-copy="sdesc">Copy</button></div><textarea id="sdesc" rows="6"></textarea>
+    <div class="hdr sec"><h2>Pinned comment</h2><button class="btn sm" data-copy="pin">Copy</button></div><textarea id="pin" rows="3"></textarea>
+  </section>
+
+  <section class="pane" id="p-tags">
+    <div class="hdr"><h2>Tags</h2><div><span class="note" id="tagCount"></span> <button class="btn sm" data-copy="tags">Copy</button></div></div>
+    <textarea id="tags" rows="5"></textarea><div class="chips" id="tagChips"></div>
+    <div class="hdr sec"><h2>Hashtags</h2><button class="btn sm" data-copy="hash">Copy</button></div><textarea id="hash" rows="2"></textarea>
+  </section>
+
+  <section class="pane" id="p-ideas">
+    <div class="hdr"><h2>Topic plan: 12 episodes, no repeats</h2><span class="note">Turn on “Make it a series” to work through these in order, or click any topic to make it now.</span></div>
+    <div class="ideas" id="ideas"></div>
+  </section>
+
+  <section class="pane" id="p-prod">
+    <div class="hdr"><h2>Production kit</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="dlJson">⬇ script.json</button><button class="btn" id="dlSrt">⬇ video.srt</button><button class="btn" id="dlSrtS">⬇ short.srt</button></div></div>
+    <div class="card"><h3 style="margin-top:0">Beat table</h3><div id="beats"></div></div>
+    <div class="card sec"><h3 style="margin-top:0">Image prompts, one per scene <span class="note">(to make illustrations in an AI image tool)</span></h3><ol class="prompts" id="prompts"></ol></div>
+    <div class="card sec"><h3 style="margin-top:0">Publish checklist</h3><div id="check"></div></div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ utilities ============ */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,DEG=Math.PI/180;
+const easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,easeOut=t=>1-Math.pow(1-t,3);
+const easeBack=t=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+const elastic=t=>t<=0?0:t>=1?1:Math.pow(2,-10*t)*Math.sin((t*10-.75)*2*Math.PI/3)+1;
+function hash(s){s=String(s);let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0}
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick=(R,a)=>a[Math.floor(R()*a.length)];
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const SMALL=new Set(['a','an','the','and','or','but','for','of','in','on','at','to','by','vs','with','is']);
+const tcase=s=>String(s).split(' ').map((w,i)=>(i&&SMALL.has(w.toLowerCase()))?w.toLowerCase():(/^[A-Z0-9&]{2,}$/.test(w)?w:cap(w))).join(' ');
+const fmtT=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u0C80-\u0CFF]+/g,'-').replace(/^-|-$/g,'')||'video';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)}
+function download(name,data,type='text/plain'){const b=data instanceof Blob?data:new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+const hexRGB=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]};
+const lum=h=>{const[r,g,b]=hexRGB(h);return .299*r+.587*g+.114*b};
+const mix=(a,b,t)=>{const A=hexRGB(a),B=hexRGB(b);return'#'+A.map((v,i)=>Math.round(lerp(v,B[i],t)).toString(16).padStart(2,'0')).join('')};
+const rgba=(h,a)=>{const[r,g,b]=hexRGB(h);return`rgba(${r},${g},${b},${a})`};
+
+/* numbers -> words for the narrator */
+const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const w99=n=>n<20?ONES[n]:TENS[Math.floor(n/10)]+(n%10?'-'+ONES[n%10]:'');
+const w999=n=>{const h=Math.floor(n/100),r=n%100;return(h?ONES[h]+' hundred'+(r?' and ':''):'')+((r||!h)?w99(r):'')};
+function numWords(n){if(n===0)return'zero';const p=[];for(const[u,w]of[[1e9,'billion'],[1e6,'million'],[1e3,'thousand']]){if(n>=u){p.push(w999(Math.floor(n/u))+' '+w);n%=u}}if(n)p.push(w999(n));return p.join(' ')}
+function yearWords(y){if(y>=2000&&y<2010)return numWords(y);const a=Math.floor(y/100),b=y%100;return w99(a)+' '+(b===0?'hundred':b<10?'oh '+ONES[b]:w99(b))}
+function spoken(t){if(isKn())return spokenKn(t);t=t.replace(/(\d)\s*[–-]\s*(\d)/g,'$1 to $2').replace(/\bc\.\s?(\d)/g,'around $1').replace(/\bkm\b/g,'kilometres').replace(/—/g,', ');return t.replace(/(\d[\d,]*)(\.\d+)?(%|\+)?/g,(m,a,dec,suf)=>{const n=parseInt(a.replace(/,/g,''),10);let w=(a.length===4&&n>=1100&&n<=2099)?yearWords(n):numWords(n);if(dec)w+=' point '+dec.slice(1).split('').map(d=>ONES[+d]).join(' ');if(suf==='%')w+=' percent';if(suf==='+')w+=' plus';return w}).replace(/&/g,' and ').replace(/…/g,'...')}
+
+/* ============ business types ============ */
+const NICHES={
+restaurant:{l:'Restaurant',nk:'restaurant',o:'fresh, home-style food',a:'food lovers',p:['ordering food that tastes the same everywhere','paying more for less on the plate'],ps:'Boring Food',b:['every dish is cooked fresh to order','you leave full, happy and planning your next visit'],u:'nothing frozen, nothing reheated, ever',st:['pick fresh ingredients every morning','make sauces and spice blends in-house','cook each order the moment it lands','serve it hot, with a smile'],n:['10000','happy diners'],t:['fresh ingredients, not frozen shortcuts','a short menu done really well','a clean, open kitchen','honest portions for the price','staff who remember your order'],k:['restaurant','food','best restaurant near me','family restaurant','foodie','dine in','food review'],f:'story',c:'reserve your table today',e:['🍛','🍽️','👨‍🍳','🔥']},
+bakery:{l:'Café / Bakery',nk:'bakery',o:'freshly baked breads, cakes and coffee',a:'coffee and dessert lovers',p:['stale pastries sitting in a glass case all day','cakes that look great but taste like sugar'],ps:'Stale Pastries',b:['everything is baked fresh before sunrise','real butter, real chocolate, real flavour'],u:'if it is not fresh today, it is not on the shelf',st:['mix the dough by hand at dawn','bake in small batches','decorate every cake to order','pour coffee from freshly ground beans'],n:['5000','custom cakes delivered'],t:['baked-today labels','real butter, not margarine','small batches over mass production','custom orders with a tasting','a baker you can actually talk to'],k:['bakery','cafe','custom cakes','coffee shop','birthday cake','desserts','fresh bread'],f:'adventure',c:'order your cake today',e:['🧁','☕','🥐','🎂']},
+realestate:{l:'Real Estate',nk:'real estate agent',o:'home buying and selling, without the stress',a:'home buyers',p:['scrolling listings for months without finding the right home','hidden costs showing up at the very last minute'],ps:'House Hunting Stress',b:['you only see homes that match your budget and your life','every cost is on the table from day one'],u:'we work for you, not for the listing',st:['understand your budget and must-haves','shortlist only homes worth seeing','negotiate the best price','handle the paperwork right up to the keys'],n:['500','families moved in'],t:['a clear budget before you search','location over decoration','a full cost breakdown in writing','legal documents checked by a pro','an agent who says no to bad deals'],k:['real estate','homes for sale','property','buying a house','first time home buyer','realtor','apartments'],f:'documentary',c:'book a free property consultation',e:['🏠','🔑','📍','🏡']},
+gym:{l:'Gym / Fitness',nk:'gym',o:'personal training that actually gets results',a:'busy people who want to get fit',p:['paying for a gym membership and never going','training hard for months with nothing to show for it'],ps:'Zero Results',b:['you get a plan built around your body and your schedule','you see real progress in weeks, not years'],u:'every member gets a coach, not just a key card',st:['measure where you start','build a plan for your goal','train with a coach who tracks every rep','adjust the plan every month'],n:['1200','transformations'],t:['a coach who tracks your progress','a plan, not random workouts','clean, uncrowded equipment','nutrition guidance that fits your life','a community that keeps you showing up'],k:['gym','fitness','personal trainer','weight loss','workout','fitness transformation','strength training'],f:'beforeafter',c:'claim your free trial session',e:['💪','🏋️','🥗','⏱️']},
+salon:{l:'Salon / Beauty',nk:'salon',o:'hair, skin and beauty care',a:'people who want to look and feel their best',p:['walking out of a salon looking nothing like the photo you showed','rushed appointments and harsh products'],ps:'Bad Haircuts',b:['you get a look designed for your face and lifestyle','gentle, premium products that protect your hair and skin'],u:'we listen first, then we cut',st:['start with a proper consultation','match products to your hair and skin','style with care, never in a rush','show you how to keep the look at home'],n:['8000','happy clients'],t:['a real consultation before any cut','stylists who show their portfolio','products that suit your hair type','clean tools, every single time','aftercare tips you can follow at home'],k:['salon','hair salon','beauty','haircut','makeover','skincare','bridal makeup'],f:'beforeafter',c:'book your appointment',e:['💇','💅','✨','🪞']},
+dental:{l:'Dental / Clinic',nk:'clinic',o:'gentle, modern dental care',a:'patients who dread the dentist',p:['putting off a check-up for years because of fear','surprise bills after every visit'],ps:'Dental Fear',b:['treatment that is calm, gentle and nearly painless','clear prices before anything begins'],u:'we explain every step before we start',st:['do a full check-up with digital scans','agree a clear treatment plan and price','treat gently with modern tools','follow up so it lasts'],n:['15000','smiles treated'],t:['digital X-rays with lower radiation','a written treatment plan','sterilisation you can see','prices explained upfront','a dentist who never rushes you'],k:['dentist','dental clinic','teeth whitening','dental implants','root canal','smile makeover','oral health'],f:'mythfact',c:'book your check-up',e:['🦷','😁','🪥','✨']},
+ecommerce:{l:'Online Store',nk:'online store',o:'products you will actually love',a:'online shoppers',p:['ordering online and getting something that looks nothing like the photos','waiting weeks for delivery and chasing refunds'],ps:'Fake Product Photos',b:['what you see is exactly what arrives','fast delivery and easy returns'],u:'every product is checked by hand before it ships',st:['source from trusted makers','quality-check every item','pack it with care','ship it fast, with tracking'],n:['25000','orders delivered'],t:['real photos, not stock images','honest reviews from real buyers','a clear return policy','tracked shipping','a support team that replies'],k:['online shopping','ecommerce','shop online','best products','haul','unboxing','deals'],f:'launch',c:'shop the collection now',e:['📦','🛒','🚚','⭐']},
+saas:{l:'Software / App',nk:'app',o:'software that saves your team hours every week',a:'busy teams',p:['wasting hours on copy-paste work and spreadsheets','juggling five tools that do not talk to each other'],ps:'Spreadsheet Chaos',b:['repetitive work runs on autopilot','everything your team needs lives in one place'],u:'it sets up in minutes, not months',st:['connect the tools you already use','set up your workflow in minutes','let automation handle the busywork','track results on one dashboard'],n:['3000','teams onboard'],t:['setup in under a day','integrations with tools you already use','clear pricing with no surprises','real human support','your data, exportable anytime'],k:['software','saas','productivity','automation','app','business tools','workflow'],f:'explainer',c:'start your free trial',e:['💻','⚡','📊','🤖']},
+coaching:{l:'Coaching / Consulting',nk:'coach',o:'one-on-one coaching that turns goals into results',a:'ambitious professionals',p:['setting big goals every year and never reaching them','consuming endless advice without a real plan'],ps:'Stuck Goals',b:['you get a clear plan and someone keeping you accountable','you finally make progress you can measure'],u:'there is no generic advice, only a plan built for you',st:['find out where you really are','set one clear goal','build a weekly action plan','review progress together every week'],n:['700','clients coached'],t:['a coach with real results','a written plan, not just pep talks','weekly accountability','measurable goals','honest feedback, even when it is hard'],k:['life coach','business coach','coaching','career growth','personal development','mindset','consulting'],f:'founder',c:'book a free discovery call',e:['🎯','📈','🧠','🏆']},
+education:{l:'Education / Tuition',nk:'learning centre',o:'classes that make learning click',a:'students and parents',p:['studying for hours and still feeling lost in exams','crowded classes where nobody notices you are stuck'],ps:'Exam Stress',b:['concepts finally make sense, not just memorised','every student gets personal attention'],u:'small batches mean no student is left behind',st:['test where each student stands','teach concepts with real examples','practise with weekly tests','share progress with parents'],n:['2000','students taught'],t:['small batch sizes','teachers who explain, not dictate','regular practice tests','progress reports for parents','doubt-clearing time after class'],k:['tuition','online classes','education','exam preparation','study tips','coaching centre','students'],f:'dialogue',c:'book a free demo class',e:['📚','✏️','🎓','💡']},
+travel:{l:'Travel Agency',nk:'travel agency',o:'trips planned end to end',a:'travellers',p:['spending weeks planning a trip and still missing the best places','hidden fees and hotels that look nothing like the pictures'],ps:'Travel Planning Stress',b:['every detail is handled, so you just enjoy the trip','handpicked stays and honest prices'],u:'we have personally checked every place we recommend',st:['understand the trip you dream of','build a day-by-day plan','book stays, travel and experiences','stay on call while you travel'],n:['4000','trips planned'],t:['a day-by-day itinerary','verified hotels and stays','all-inclusive prices in writing','local experiences, not just tourist traps','support while you are on the trip'],k:['travel','travel agency','holiday packages','trip planning','vacation','tour packages','travel vlog'],f:'adventure',c:'plan your trip with us',e:['✈️','🏝️','🧳','🗺️']},
+auto:{l:'Automobile / Garage',nk:'car service centre',o:'honest car servicing and repairs',a:'car owners',p:['paying for repairs you did not need','getting your car back with the same problem'],ps:'Overpriced Repairs',b:['you only pay for what your car actually needs','repairs are done right the first time'],u:'we show you the problem before we fix it',st:['run a full diagnostic','show you the issue with photos','fix it with genuine parts','test drive before handover'],n:['9000','cars serviced'],t:['a written estimate before work starts','genuine parts with a warranty','photos of the old parts','certified mechanics','a test drive at handover'],k:['car service','auto repair','mechanic','car maintenance','garage','car care','bike service'],f:'adventure',c:'book your car service',e:['🚗','🔧','⚙️','🛞']},
+interior:{l:'Construction / Interiors',nk:'interior designer',o:'interiors designed and built end to end',a:'homeowners',p:['contractors who disappear halfway through the job','a finished room that looks nothing like the design'],ps:'Renovation Nightmares',b:['you see your space in 3D before a single wall moves','the project finishes on time and on budget'],u:'one team, one price, one deadline',st:['measure the space and learn your style','design it in 3D','build with our own team','hand over a finished, clean home'],n:['350','homes transformed'],t:['3D designs before work starts','a fixed price in writing','one team from design to finish','quality materials with warranties','a clear timeline with milestones'],k:['interior design','home renovation','modular kitchen','home decor','construction','house design','home makeover'],f:'beforeafter',c:'get your free design consultation',e:['🛋️','📐','🏗️','🎨']},
+finance:{l:'Finance / Insurance',nk:'financial advisor',o:'clear, honest financial planning',a:'families planning their future',p:['not knowing if your savings will be enough','fine print you only discover when you need to claim'],ps:'Money Confusion',b:['you understand exactly where your money goes','your family is protected, with no surprises'],u:'we explain everything in plain language',st:['understand your goals and income','build a simple plan','choose products that fit you, not a commission','review the plan every year'],n:['1500','families planned'],t:['advice explained in plain language','all fees disclosed upfront','a written financial plan','regular reviews','no pressure to sign today'],k:['financial planning','insurance','savings','investment basics','money tips','personal finance','tax planning'],f:'mythfact',c:'book a free planning session',e:['💰','🛡️','📊','🏦']},
+fashion:{l:'Fashion / Boutique',nk:'boutique',o:'clothing designed to fit you perfectly',a:'people who love great style',p:['buying clothes online that never fit right','seeing the same outfit on everyone else'],ps:'Clothes That Never Fit',b:['every piece is tailored to fit you','styles you will not see on everyone else'],u:'limited pieces, made with care',st:['pick fabrics that feel great','design in small collections','tailor every fit','style it for the occasion'],n:['6000','outfits styled'],t:['fabric quality you can feel','tailoring included','limited runs, not mass production','an easy exchange policy','styling advice for every piece'],k:['fashion','boutique','ethnic wear','outfit ideas','designer wear','style tips','new collection'],f:'launch',c:'shop the new collection',e:['👗','🧵','👠','✨']},
+photography:{l:'Photography / Film',nk:'photography studio',o:'photos and films that tell your story',a:'couples and families',p:['stiff, awkward photos that do not feel like you','waiting months to get your pictures back'],ps:'Awkward Photos',b:['natural, candid moments you will treasure','your gallery delivered fast'],u:'we capture moments, not poses',st:['meet and plan the story','scout the best light and places','shoot candid and natural','edit and deliver a stunning gallery'],n:['800','stories captured'],t:['a full portfolio, not just highlights','a plan for light and locations','candid moments over stiff poses','a clear delivery date','backups of every photo'],k:['photography','wedding photography','photoshoot','pre wedding shoot','photographer','candid photography','cinematic video'],f:'documentary',c:'book your shoot',e:['📸','🎬','💍','🌅']},
+agency:{l:'Marketing Agency',nk:'marketing agency',o:'marketing that brings real customers',a:'business owners',p:['spending on ads with nothing to show for it','posting every day and still getting no leads'],ps:'Wasted Ad Money',b:['every bit of ad spend is tracked to a real lead or sale','your brand finally stands out online'],u:'we report results, not vanity metrics',st:['audit your current marketing','find the customers who actually buy','build campaigns that convert','report results every week'],n:['250','brands grown'],t:['reports tied to real sales','a strategy before any ads','creative that matches your brand','transparent ad spend','case studies with real numbers'],k:['digital marketing','social media marketing','marketing agency','lead generation','seo','branding','instagram growth'],f:'mythfact',c:'get your free marketing audit',e:['📣','📈','🎯','💡']},
+pet:{l:'Pet Care',nk:'pet care centre',o:'grooming, care and love for your pet',a:'pet parents',p:['leaving your pet with strangers and worrying all day','rough grooming that leaves your pet scared'],ps:'Pet Care Worries',b:['your pet is treated like family','you get photo updates all day'],u:'every pet gets a trained, gentle handler',st:['meet your pet and learn their habits','groom gently with safe products','play, rest and care through the day','send you updates and photos'],n:['3000','happy pets'],t:['trained, gentle staff','clean, safe spaces','pet-safe products','updates while you are away','a vet on call'],k:['pet grooming','pet care','dog grooming','pet boarding','dogs','cats','pet lovers'],f:'adventure',c:'book a grooming slot',e:['🐶','🐱','🛁','❤️']},
+wedding:{l:'Events / Weddings',nk:'event planner',o:'events planned perfectly, start to finish',a:'couples planning their big day',p:['juggling twenty vendors and endless calls','last-minute surprises on the biggest day of your life'],ps:'Wedding Stress',b:['you enjoy your day while we handle everything','every detail looks exactly as you imagined'],u:'one planner, one plan, zero chaos',st:['listen to your dream and your budget','design the theme and the plan','manage every vendor','run the day minute by minute'],n:['400','events delivered'],t:['a single point of contact','a written budget plan','trusted, tested vendors','a backup plan for everything','a minute-by-minute schedule'],k:['wedding planner','event management','destination wedding','wedding decor','event planning','wedding ideas','party planner'],f:'story',c:'book a free planning call',e:['💍','🎉','💐','🥂']},
+hotel:{l:'Hotel / Resort',nk:'resort',o:'stays you will want to come back to',a:'travellers looking for a getaway',p:['booking a room that looks nothing like the photos','paying premium prices for average service'],ps:'Disappointing Stays',b:['rooms that look even better in person','service that remembers your name'],u:'every guest is welcomed like family',st:['welcome you personally','prepare the room just how you like it','plan experiences around your stay','send you off with something to remember'],n:['20000','guests hosted'],t:['real guest photos','clear check-in and cancellation rules','genuine reviews','experiences beyond the room','staff who go the extra mile'],k:['resort','hotel','staycation','weekend getaway','luxury stay','holiday','hotel review'],f:'documentary',c:'book your stay',e:['🏨','🛏️','🌴','🍹']},
+jewellery:{l:'Jewellery',nk:'jewellery store',o:'certified jewellery crafted to last',a:'jewellery buyers',p:['worrying whether the gold or diamond is genuine','designs that look like everything else in the market'],ps:'Fake Jewellery Fear',b:['every piece comes certified and verified','designs made for your story'],u:'every piece is certified, no exceptions',st:['source certified metals and stones','design it with you','craft it by master artisans','certify and deliver'],n:['12000','pieces crafted'],t:['certification on every piece','transparent making charges','a buyback policy','custom design options','master craftsmanship'],k:['jewellery','gold jewellery','diamond rings','bridal jewellery','jewellery design','engagement ring','jewellery collection'],f:'launch',c:'visit our store today',e:['💎','💍','✨','👑']},
+itservices:{l:'IT Services / Web',nk:'IT company',o:'websites, apps and IT support that just work',a:'growing businesses',p:['websites that are slow, outdated and losing customers','IT problems that stop your whole team'],ps:'Slow Websites',b:['your business runs fast and secure','experts are on call when anything breaks'],u:'we build it, then we stay to support it',st:['understand your business goals','design and build the solution','test everything before launch','support and improve after launch'],n:['600','projects delivered'],t:['a portfolio of live projects','clear timelines and milestones','security built in','support after launch','code and data you fully own'],k:['web development','it services','app development','website design','software company','cloud','tech support'],f:'explainer',c:'get a free project quote',e:['💻','🌐','🔒','⚙️']},
+healthcare:{l:'Hospital / Healthcare',nk:'hospital',o:'care that puts patients first',a:'patients and families',p:['long waits and rushed consultations','confusing bills and no clear answers'],ps:'Long Hospital Waits',b:['doctors take the time to listen','you get clear answers and transparent bills'],u:'patients come first, always',st:['register quickly and calmly','take time over every consultation','use modern diagnostics','continue care at home'],n:['50000','patients cared for'],t:['qualified specialists','short, organised waiting times','transparent billing','modern diagnostics','follow-up care'],k:['hospital','healthcare','doctor','health tips','medical care','clinic','wellness'],f:'dialogue',c:'book an appointment',e:['🩺','❤️','🏥','💊']},
+grocery:{l:'Grocery / Local Store',nk:'store',o:'fresh groceries delivered to your door',a:'busy families',p:['spending your weekend in grocery queues','fruit and vegetables that go bad in a day'],ps:'Grocery Queues',b:['fresh produce arrives in hours','fair prices with no hidden charges'],u:'everything is farm fresh, picked this week',st:['source from local farms','quality-check every crate','pack your order fresh','deliver to your door in hours'],n:['30000','orders delivered'],t:['farm-sourced produce','fair, visible prices','fast local delivery','easy substitutions','a freshness guarantee'],k:['grocery','fresh vegetables','grocery delivery','supermarket','organic food','local store','fresh fruits'],f:'story',c:'place your first order',e:['🥦','🍎','🛒','🚚']},
+other:{l:'Other business',nk:'business',o:'service done right',a:'customers',p:['dealing with businesses that overpromise and underdeliver','never getting a straight answer'],ps:'Bad Service',b:['you get exactly what was promised','a team that actually cares'],u:'honest work, every single time',st:['listen to what you need','plan it clearly','deliver it with care','follow up to make sure'],n:['1000','happy customers'],t:['clear pricing','real reviews','fast responses','a real guarantee','people who care'],k:['small business','local business','customer service','business','best service','near me','review'],f:'documentary',c:'contact us today',e:['⭐','🤝','✅','💡']}
+};
+const PROB=['😩','⏰','💸','😤'],WIN=['⭐','🎉','✅','🏆'];
+
+/* ============ story formats ============ */
+const FORMATS={
+ auto:{n:'✨ Auto',d:'Picks the best format from your topic'},
+ story:{n:'📖 Customer story',d:'A character, a problem, a happy ending'},
+ adventure:{n:'⚔️ Hero adventure',d:'Hero vs villain, with a power-up and a victory. Great for comics.'},
+ dialogue:{n:'💬 Q&A dialogue',d:'Two characters: one asks, the expert answers'},
+ explainer:{n:'🧪 Explainer',d:'How it works, step by step'},
+ launch:{n:'🚀 Launch',d:'Problem, reveal, three proofs, call to action'},
+ documentary:{n:'🎞 Brand story',d:'From one idea to where you are today'},
+ founder:{n:'🧭 Founder story',d:'The start, the bet, the hard part, now'},
+ top5:{n:'🔢 Top 5',d:'Five tips people save and share'},
+ mythfact:{n:'❌ Myth vs fact',d:'Bust three myths to build trust'},
+ beforeafter:{n:'🔁 Before & after',d:'Show the transformation'}
+};
+const FVOICE={history:'bm_george',story:'af_sarah',adventure:'am_fenrir',dialogue:'af_heart',explainer:'af_heart',launch:'af_bella',documentary:'bm_george',founder:'am_michael',top5:'af_bella',mythfact:'am_michael',beforeafter:'af_heart'};
+const FPITCH={history:[.95,.97],story:[1.05,1],adventure:[1.1,1.05],dialogue:[1,1],explainer:[1,1],launch:[1.05,1.07],documentary:[.92,.95],founder:[.95,.97],top5:[1.05,1.07],mythfact:[1,1],beforeafter:[1.02,1]};
+const IVOICES=[['hm_omega','Omega · Indian male (narrator)'],['hf_alpha','Alpha · Indian female'],['hm_psi','Psi · Indian male 2'],['hf_beta','Beta · Indian female 2']];
+const KVOICES=[['af_heart','Heart · warm female (US)'],['af_bella','Bella · energetic female (US)'],['af_sarah','Sarah · friendly female (US)'],['af_nicole','Nicole · soft female (US)'],['am_michael','Michael · calm male (US)'],['am_fenrir','Fenrir · deep, epic male (US)'],['am_puck','Puck · playful male (US)'],['am_adam','Adam · casual male (US)'],['bf_emma','Emma · female (UK)'],['bm_george','George · storyteller male (UK)'],['bm_fable','Fable · narrator male (UK)']];
+const NAMES=['Maya','Arjun','Priya','Leo','Sara','Kabir','Emma','Ravi','Aisha','Noah','Meera','Sam','Zoya','Dev'];
+
+function L(take,text,hero,o={}){return{take,text,hero,s:!!o.s,x:!!o.x,gap:o.g}}
+const ctaHero=V=>({k:'cta',t:V.cta,sub:V.biz});
+const ctr=V=>({k:'counter',v:V.num,suf:'+',cap:V.nl});
+const plural=w=>/[^aeiou]y$/i.test(w)?w.slice(0,-1)+'ies':/(s|sh|ch|x)$/i.test(w)?w+'es':w+'s';
+const A=(V,key,arr)=>arr[(V.alt+hash(key))%arr.length];
+
+const FMT={
+story:V=>[
+ L('Meet',V.ep>0?A(V,'s0',[`${V.C} is back. And today, there is a new problem.`,`Remember ${V.C}? Here we go again.`]):A(V,'s0',[`Meet ${V.C}. Like a lot of ${V.aud}, ${V.C} had a problem.`,`This is ${V.C}. And ${V.C} was fed up.`]),{k:'card',title:'Meet '+V.C,body:`One of many ${V.aud}, with one big problem`,mood:'sad'},{s:1}),
+ L('The problem',A(V,'s1',[`Every week, the same thing: ${V.p1}.`,`Again and again: ${V.p1}.`]),{k:'card',title:'The problem',body:cap(V.p1),mood:'sad'}),
+ L('The problem',A(V,'s2',[`${V.C} tried everything. Nothing worked.`,`Option A failed. Option B failed. Nothing worked.`]),{k:'stamp',under:'Tried everything…',st:'NOPE!'},{s:1}),
+ L('Discovery',`Then a friend said: just try ${V.biz}.`,{k:'bubble',who:'Friend',say:`Just try ${V.biz}!`,side:'R'}),
+ L('Discovery',`${cap(V.subj)}, with one promise: ${V.usp}.`,{k:'photo',label:V.subj}),
+ L('The change',A(V,'s5',[`Within weeks, ${V.b1}.`,`And suddenly, ${V.b1}.`]),{k:'card',title:'Everything changed',body:cap(V.b1),mood:'happy'},{s:1}),
+ L('The change',`${V.C} noticed something else too: ${V.b2}.`,{k:'card',title:'Bonus',body:cap(V.b2),mood:'cheer'},{x:1}),
+ L('Now',`Now ${V.C} tells everyone about it.`,{k:'bubble',who:V.C,say:`Go to ${V.biz}. Trust me!`},{s:1}),
+ L('Now',`Join ${V.numF} ${V.nl}. ${cap(V.cta)}.`,ctaHero(V),{s:1,g:1})],
+adventure:V=>[
+ L('Chapter one',A(V,'a0',[`In a world ruled by ${V.p1}…`,`${V.city||'The city'} had a villain, and it was ${V.p1}.`]),{k:'big',t:V.series?`Chapter ${V.epN}`:'Chapter 1'},{s:1,g:.6}),
+ L('The dream',`${V.C} dreamed of something better: ${V.b1}.`,{k:'bubble',who:V.C,say:'I will change this!'}),
+ L('The villain',`But a powerful villain stood in the way: ${V.p2}.`,{k:'stamp',under:cap(V.p2),st:A(V,'a2',['BOOM!','KRAK!','ZAP!'])},{s:1}),
+ L('The hero',`Just when all hope was lost, a hero appeared: ${V.biz}!`,{k:'big',t:V.biz},{s:1}),
+ L('Power up',`With ${V.subj}, ${V.C} powered up.`,{k:'photo',label:'Power up!'}),
+ L('The battle',`Wham! ${cap(V.b1)}.`,{k:'stamp',under:cap(V.b1),st:A(V,'a5',['WHAM!','POW!','BAM!']),mood:'cheer'},{s:1}),
+ L('The battle',`Pow! ${cap(V.usp)}.`,{k:'stamp',under:cap(V.usp),st:'POW!',mood:'cheer'},{x:1}),
+ L('Victory',`Victory! ${cap(V.b2)}.`,{k:'counter',v:V.num,suf:'+',cap:V.nl},{s:1}),
+ L('The end',V.series?`To be continued… ${cap(V.cta)} at ${V.biz}.`:`The end. ${cap(V.cta)} at ${V.biz}.`,ctaHero(V),{s:1,g:1})],
+dialogue:V=>[
+ L('Question',`${cap(V.topicQ)}? Let's ask an expert.`,{k:'big',t:'Ask the expert'},{s:1,g:.5}),
+ L('Q1',A(V,'d1',[`Is ${V.subj} really worth it?`,`Okay, so why should I choose ${V.subj}?`]),{k:'bubble',who:V.C,say:A(V,'d1',[`Is it really worth it?`,`Why should I choose it?`]),voice:'char'},{s:1}),
+ L('A1',`Simple. ${cap(V.b1)}.`,{k:'bubble',who:'Expert',say:cap(V.b1)+'.',side:'R',voice:'exp'},{s:1}),
+ L('Q2',`But what makes ${V.biz} different?`,{k:'bubble',who:V.C,say:`What makes you different?`,voice:'char'}),
+ L('A2',`${cap(V.usp)}.`,{k:'bubble',who:'Expert',say:cap(V.usp)+'.',side:'R',voice:'exp'}),
+ L('Q3','And how does it actually work?',{k:'bubble',who:V.C,say:'How does it work?',voice:'char'},{x:1}),
+ L('A3',`First we ${V.st[0]}. Then we ${V.st[1]}.`,{k:'list',n:'1·2',title:'How it works',body:`${cap(V.st[0])}. ${cap(V.st[1])}.`},{x:1}),
+ L('Proof',`No wonder ${V.numF} ${V.nl} chose ${V.biz}.`,ctr(V),{s:1}),
+ L('Close',`Got a question of your own? ${cap(V.cta)}.`,ctaHero(V),{s:1,g:1})],
+explainer:V=>[
+ L('Question',/^how\b/i.test(V.topic)?`Ever wondered ${V.topic}?`:`Ever wondered how ${V.subj} actually works?`,{k:'big',t:'How it works'},{s:1,g:.6}),
+ L('Steps',`Step one: we ${V.st[0]}.`,{k:'list',n:'1',title:'Step one',body:cap(V.st[0])},{s:1}),
+ L('Steps',`Step two: we ${V.st[1]}.`,{k:'list',n:'2',title:'Step two',body:cap(V.st[1])}),
+ L('Steps',`Step three: we ${V.st[2]}.`,{k:'list',n:'3',title:'Step three',body:cap(V.st[2])},{s:1}),
+ L('Steps',`Step four: we ${V.st[3]}.`,{k:'list',n:'4',title:'Step four',body:cap(V.st[3])},{x:1}),
+ L('The surprise',`Here is the surprise: ${V.usp}.`,{k:'stamp',under:cap(V.usp),st:'WOW!',mood:'shock'},{s:1}),
+ L('The result',`That is why ${V.numF} ${V.nl} keep coming back.`,ctr(V)),
+ L('The answer',`So, the short answer? ${cap(V.b1)}.`,{k:'card',title:'The answer',body:cap(V.b1),mood:'happy'},{x:1}),
+ L('Close',`Now you know. ${cap(V.cta)} with ${V.biz}.`,ctaHero(V),{s:1,g:1})],
+launch:V=>[
+ L('Problem',`${cap(V.aud)}, be honest. Are you tired of ${V.p1}?`,{k:'card',title:'Sound familiar?',body:cap(V.p1),mood:'sad'},{s:1}),
+ L('Problem',`You are not alone. ${cap(V.p2)}.`,{k:'stamp',under:cap(V.p2),st:'UGH!'}),
+ L('Reveal',`Meet ${V.subj}, from ${V.biz}.`,{k:'photo',label:V.subj},{s:1,g:.8}),
+ L('Proof',`Proof one: ${V.b1}.`,{k:'list',n:'1',title:'Proof one',body:cap(V.b1)},{s:1}),
+ L('Proof',`Proof two: ${V.b2}.`,{k:'list',n:'2',title:'Proof two',body:cap(V.b2)}),
+ L('Proof',`Proof three: ${V.numF} ${V.nl} already agree.`,ctr(V),{s:1}),
+ L('How it works',`Here is how it works. We ${V.st[0]}, then we ${V.st[1]}.`,{k:'card',title:'How it works',body:`${cap(V.st[0])}. ${cap(V.st[1])}.`,mood:'happy'},{x:1}),
+ L('Promise',`Our promise: ${V.usp}.`,{k:'quote',head:'Our promise',sent:cap(V.usp)}),
+ L('Close',`${cap(V.cta)}. ${V.biz}${V.inCity}.`,ctaHero(V),{s:1,g:1})],
+documentary:V=>[
+ L('Cold open',A(V,'m0',[`${V.numF} ${V.nl}. And it all started with one simple idea.`,`${V.numF} ${V.nl}. Nobody saw it coming.`]),ctr(V),{s:1}),
+ L('Cold open',`This is the story of ${V.biz}.`,{k:'big',t:V.biz},{s:1,g:.8}),
+ L('Origin',V.year?`It started in ${V.year}${V.inCity}.`:`It started${V.inCity}, with a problem nobody was fixing.`,{k:'card',title:V.year?`Since ${V.year}`:'Day one',body:V.year?`It started${V.inCity}`:'A problem nobody was fixing',mood:'happy'}),
+ L('Origin',`${cap(V.aud)} kept hitting the same wall: ${V.p1}.`,{k:'card',title:'The problem',body:cap(V.p1),mood:'sad'}),
+ L('Origin',`And worse, ${V.p2}.`,{k:'stamp',under:cap(V.p2),st:'BROKEN'},{x:1}),
+ L('The build',`So ${V.fn} set out to build something better: ${V.subj}.`,{k:'photo',label:V.subj}),
+ L('The build',`The rule was simple. ${cap(V.usp)}.`,{k:'quote',head:'The rule',sent:cap(V.usp)},{s:1}),
+ L('The turn','It was not easy. People said it would never work.',{k:'stamp',under:'“It will never work.”',st:'DOUBTED'},{x:1}),
+ L('The turn',`Today, ${V.numF} ${V.nl} trust ${V.biz}.`,ctr(V),{s:1}),
+ L('Close',`Because ${V.b1}.`,{k:'card',title:'Why it works',body:cap(V.b1),mood:'happy'}),
+ L('Close',`${V.biz}${V.inCity}. ${cap(V.cta)}.`,ctaHero(V),{s:1,g:1})],
+founder:V=>[
+ L('The start',`Every big thing starts small. ${V.biz} started${V.inCity}${V.year?' in '+V.year:''}.`,{k:'big',t:V.year||'Day one'},{s:1}),
+ L('The start',`${cap(V.fn)} kept seeing ${V.aud} struggle with ${V.p1}.`,{k:'card',title:'The spark',body:cap(V.p1),mood:'sad'}),
+ L('The bet',`So ${V.fn} made a bet: ${V.subj}, done properly.`,{k:'photo',label:'The bet'},{s:1}),
+ L('The bet',`The promise was simple. ${cap(V.usp)}.`,{k:'quote',head:'The promise',sent:cap(V.usp)}),
+ L('The hard part',`The hard part? ${cap(V.p2)}, and very little money.`,{k:'stamp',under:'Long nights. Small budget.',st:'ALMOST QUIT'},{s:1}),
+ L('Now',`Now, ${V.numF} ${V.nl} later, the bet has paid off.`,ctr(V),{s:1}),
+ L('Why',`Why do it? Because ${V.b1}.`,{k:'card',title:'Why',body:cap(V.b1),mood:'happy'},{x:1}),
+ L('Why',`${V.biz}. ${cap(V.cta)}.`,ctaHero(V),{s:1,g:1})],
+top5:V=>[
+ L('Hook',`Five things to look for in a ${V.nk}. Number one surprises people.`,{k:'big',t:'5 things'},{s:1,g:.5}),
+ L('The list',`Number five: ${V.tips[4]}.`,{k:'list',n:'5',title:'Number five',body:cap(V.tips[4])}),
+ L('The list',`Number four: ${V.tips[3]}.`,{k:'list',n:'4',title:'Number four',body:cap(V.tips[3])},{x:1}),
+ L('The list',`Number three: ${V.tips[2]}.`,{k:'list',n:'3',title:'Number three',body:cap(V.tips[2])},{s:1}),
+ L('The list',`Number two: ${V.tips[1]}.`,{k:'list',n:'2',title:'Number two',body:cap(V.tips[1])}),
+ L('The list',`And number one: ${V.tips[0]}.`,{k:'list',n:'1',title:'Number one',body:cap(V.tips[0])},{s:1}),
+ L('Proof',`That is exactly why ${V.numF} ${V.nl} chose ${V.biz}.`,ctr(V)),
+ L('Close',`Save this for later, and ${V.cta}.`,ctaHero(V),{s:1,g:1})],
+mythfact:V=>[
+ L('Hook',`Three myths about ${plural(V.nk)} that cost ${V.aud} money.`,{k:'big',t:'Myth vs fact'},{s:1,g:.5}),
+ L('Myth one',`Myth one: every ${V.nk} is basically the same.`,{k:'vs',lab:'MYTH',text:`Every ${V.nk} is the same`,bad:1},{s:1}),
+ L('Myth one',`Fact: ${V.usp}.`,{k:'vs',lab:'FACT',text:cap(V.usp)},{s:1}),
+ L('Myth two','Myth two: quality like this costs a fortune.',{k:'vs',lab:'MYTH',text:'Quality costs a fortune',bad:1}),
+ L('Myth two',`Fact: ${V.b1}.`,{k:'vs',lab:'FACT',text:cap(V.b1)}),
+ L('Myth three','Myth three: you can just do it yourself.',{k:'vs',lab:'MYTH',text:'Just do it yourself',bad:1},{x:1}),
+ L('Myth three',`Fact: ${V.numF} ${V.nl} chose a pro for a reason.`,ctr(V),{x:1}),
+ L('Close',`Now you know the truth. ${cap(V.cta)} with ${V.biz}.`,ctaHero(V),{s:1,g:1})],
+beforeafter:V=>[
+ L('Before','This is the before.',{k:'vs',lab:'BEFORE',text:cap(V.p1),bad:1},{s:1}),
+ L('Before',`And on top of that, ${V.p2}.`,{k:'stamp',under:cap(V.p2),st:'UGH!'},{x:1}),
+ L('The change',`Then ${V.biz} stepped in with ${V.subj}.`,{k:'photo',label:V.biz},{s:1}),
+ L('The change',`We ${V.st[0]}, ${V.st[1]}, and ${V.st[2]}.`,{k:'card',title:'The process',body:`${cap(V.st[0])}. ${cap(V.st[1])}. ${cap(V.st[2])}.`,mood:'happy'}),
+ L('After',`And this is the after: ${V.b1}.`,{k:'vs',lab:'AFTER',text:cap(V.b1)},{s:1}),
+ L('After',`${cap(V.b2)}. Just ask ${V.numF} ${V.nl}.`,ctr(V)),
+ L('Close',`Your after starts here. ${cap(V.cta)}.`,ctaHero(V),{s:1,g:1})]
+};
+const HOOKS=[V=>`Nobody tells ${V.aud} this.`,V=>`${cap(V.p1)}? Watch this.`,V=>`This is why ${V.numF} ${V.nl} chose ${V.biz}.`,V=>`Stop scrolling if you are tired of ${V.p1}.`,V=>`Wait for the ending.`,V=>`You will not believe how ${V.biz} does this.`,V=>`${V.biz} in thirty seconds. Ready?`,V=>`One thing every ${V.nk} should do.`];
+
+function detectFmt(t,N){t=t.toLowerCase();if(/\b(myth|truth|lie|mistake)/.test(t))return'mythfact';if(/\b(top|tips|things|ways|reasons)\b|\b\d+\s/.test(t))return'top5';if(/\b(launch|new|introduc|presenting|meet)\b/.test(t))return'launch';if(/\b(before|after|transform|makeover|renovat)/.test(t))return'beforeafter';if(/\b(question|faq|ask|answer|why should)/.test(t))return'dialogue';if(/^how\b|\b(process|steps|made|works)\b/.test(t))return'explainer';if(/\b(founder|started|beginning|origin)\b/.test(t))return'founder';if(/\b(story|journey|history|years)\b/.test(t))return'documentary';if(/\b(customer|review|testimonial|client)\b/.test(t))return'story';if(/\b(vs|battle|hero|villain|fight)\b/.test(t))return'adventure';return N.f}
+
+function planTopics(V){const N=V.N;return[
+ {t:`how ${V.biz} started`,f:'founder',h:'The spark, the risky bet and the night it almost ended.'},
+ {t:`the truth about ${N.ps.toLowerCase()}`,f:'story',h:`${V.C} faces ${N.p[0]}.`},
+ {t:`how we ${N.st[0]}`,f:'explainer',h:'Behind the scenes, step by step.'},
+ {t:`5 things to look for in a ${N.nk}`,f:'top5',h:'A list people save, and it quietly proves your quality.'},
+ {t:`${V.C} vs ${N.ps.toLowerCase()}`,f:'adventure',h:'A comic-style battle with a power-up and a victory.'},
+ {t:`3 myths about ${plural(N.nk)}`,f:'mythfact',h:'Answer objections before customers even raise them.'},
+ {t:`your top questions about ${N.o}`,f:'dialogue',h:'The customer asks and your expert answers.'},
+ {t:`a real transformation`,f:'beforeafter',h:`Before: ${N.p[0]}. After: ${N.b[0]}.`},
+ {t:N.o,f:'launch',h:'Problem, reveal, three proofs and a call to action.'},
+ {t:`a day inside ${V.biz}`,f:'documentary',h:'From the first step to the last.'},
+ {t:`why ${N.u}`,f:'explainer',h:'Explain the one promise that sets you apart.'},
+ {t:`${Number(N.n[0]).toLocaleString('en-US')} ${N.n[1]} and counting`,f:'story',h:'Celebrate a milestone with a happy customer story.'}
+]}
+
+/* ============ styles ============ */
+const STYLES={
+ flat:{n:'Flat vector',title:'"Poppins",Arial,sans-serif',tw:'800',body:'"Poppins",Arial,sans-serif',bw:'600',pal:['#5B5BD6','#FF7A59','#16B3A3','#F4B400','#EF476F','#2D9CDB','#7B61FF'],ink:'#1B1B2F',ol:0,trans:'slide'},
+ comic:{n:'Comic',title:'"Bangers",Impact,sans-serif',tw:'400',body:'"Comic Neue","Comic Sans MS",sans-serif',bw:'700',pal:['#FFD23F','#3BCEAC','#EE4266','#5AA9E6','#FF9F1C','#9B5DE5'],ink:'#111111',ol:5,trans:'slam'},
+ cartoon:{n:'Cartoon',title:'"Fredoka","Arial Rounded MT Bold",sans-serif',tw:'700',body:'"Fredoka",Arial,sans-serif',bw:'500',pal:['#7EC8F7','#FFB4A2','#9ADCF8','#C3B1E1','#8FD3FE','#FFC8A2'],ink:'#3A2A1E',ol:4,trans:'iris'}
+};
+const EMOJI='"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+let halfTile=null;function halftone(){if(halfTile)return halfTile;halfTile=document.createElement('canvas');halfTile.width=halfTile.height=14;const c=halfTile.getContext('2d');c.fillStyle='rgba(0,0,0,.13)';c.beginPath();c.arc(7,7,2.6,0,7);c.fill();return halfTile}
+
+/* ============ drawing helpers ============ */
+function rr(c,x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function font(c,s,fam,wt=''){c.font=`${wt} ${Math.max(1,Math.round(s))}px ${fam},"Noto Sans Kannada","Nirmala UI",Tunga`}
+function wrap(c,text,maxW){const ws=String(text).split(/\s+/).filter(Boolean),out=[];let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(c.measureText(t).width>maxW&&cur){out.push(cur);cur=w}else cur=t}if(cur)out.push(cur);return out.length?out:['']}
+function fit(c,text,fam,wt,maxW,maxH,size,min,lh=1.15,maxLines=99){for(let s=size;s>=min;s-=2){font(c,s,fam,wt);const ls=wrap(c,text,maxW);const wd=Math.max(...ls.map(l=>c.measureText(l).width));if(ls.length<=maxLines&&ls.length*s*lh<=maxH&&wd<=maxW)return{s,ls}}font(c,min,fam,wt);return{s:min,ls:wrap(c,text,maxW)}}
+function star(c,x,y,r1,r2,n,rot=0){c.beginPath();for(let i=0;i<n*2;i++){const r=i%2?r2:r1,a=i/(n*2)*Math.PI*2-Math.PI/2+rot;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.closePath()}
+function emoji(c,e,x,y,s,rot=0,a=1){c.save();c.globalAlpha*=a;c.translate(x,y);c.rotate(rot);font(c,s,EMOJI);c.textAlign='center';c.textBaseline='middle';c.fillText(e,0,s*.05);c.restore()}
+function outline(c,sty,w){if(sty.ol){c.lineWidth=w||sty.ol;c.strokeStyle=sty.ink;c.lineJoin='round';c.stroke()}}
+function kinetic(c,text,x,y,maxW,maxH,size,min,fam,wt,color,la,o={}){
+ const lh=o.lh||1.12,F=fit(c,text,fam,wt,maxW,maxH,size,min,lh);font(c,F.s,fam,wt);c.textBaseline='middle';const sp=c.measureText(' ').width;const tot=F.ls.length*F.s*lh;const y0=o.vc?y+(maxH-tot)/2:y;let k=0;
+ F.ls.forEach((ln,j)=>{const lw=c.measureText(ln).width;let xx=o.align==='center'?x+(maxW-lw)/2:x;const yy=y0+j*F.s*lh+F.s*.55;
+  ln.split(' ').forEach(w=>{const ww=c.measureText(w).width,p=clamp((la-(o.delay||0)-k*(o.stagger??.055))/.38);
+   if(p>0){const sc=o.noPop?1:easeBack(p);c.save();c.translate(xx+ww/2,yy+(o.noPop?(1-easeOut(p))*F.s*.3:0));c.scale(sc,sc);c.globalAlpha*=clamp(p*2.5);
+    if(o.shadow){c.fillStyle=o.shadow;c.fillText(w,-ww/2+F.s*.06,F.s*.07)}
+    if(o.stroke){c.lineWidth=o.stroke*(KN_RX.test(w)?.3:1);c.strokeStyle=o.strokeCol||'#111';c.lineJoin='round';c.strokeText(w,-ww/2,0)}
+    c.fillStyle=(o.hlEvery&&k%o.hlEvery===o.hlEvery-1)?o.hlCol:color;c.fillText(w,-ww/2,0);c.restore()}
+   xx+=ww+sp;k++})});return F}
+
+/* ============ character ============ */
+const SKIN=['#F6D5BC','#F0C29E','#D9A27A','#B57A55','#8D5A3B'],HAIR=['#2B1B12','#5A3825','#111111','#C47A2C','#7B3F99','#B23A48'],SHIRT=['#FF6B6B','#4D96FF','#6BCB77','#FFB703','#845EC2','#FF8FAB','#00B4D8'],PANTS=['#2F3E5C','#3D3D3D','#5C4033','#1D3557'];
+function makeChar(R,name){return{name:name||pick(R,NAMES),skin:pick(R,SKIN),hair:pick(R,HAIR),hs:Math.floor(R()*3),shirt:pick(R,SHIRT),pants:pick(R,PANTS),voice:pick(R,['af_sarah','am_puck','af_nicole','am_adam'])}}
+function drawChar(c,x,y,h,ch,o,sty){
+ const t=o.t||0,mood=o.mood||'happy',act=o.act||'idle',s=h/100,ol=sty.ol?Math.max(2,sty.ol*h/260):0;
+ const jump=act==='cheer'?Math.abs(Math.sin(t*6))*7:act==='shock'?Math.max(0,Math.sin(Math.min(t,.5)*6.28))*5:0;
+ const bob=Math.sin(t*3.2)*1.1,squash=1+Math.sin(t*3.2)*.012;
+ c.save();c.translate(x,y-jump*s);c.scale(o.flip?-s:s,s);
+ const stroke=()=>{if(ol){c.lineWidth=ol/s;c.strokeStyle=sty.ink;c.lineJoin='round';c.stroke()}};
+ c.save();c.fillStyle='rgba(0,0,0,.15)';c.beginPath();c.ellipse(0,1+jump,22-jump*.8,4.5,0,0,7);c.fill();c.restore();
+ c.fillStyle=ch.pants;[-10,2].forEach(lx=>{rr(c,lx,-30,8,28,3.5);c.fill();stroke()});
+ c.fillStyle='#2b2b2b';[-12,1].forEach(lx=>{rr(c,lx,-5,12,6,3);c.fill();stroke()});
+ c.translate(0,bob);c.scale(1,squash);
+ const w=Math.sin(t*9),g=Math.sin(t*2.6);let aL=100,aR=80;
+ if(act==='wave'){aR=-60+w*28;aL=100}else if(act==='cheer'){aL=-125+w*10;aR=-55-w*10}else if(act==='point'){aR=-8+g*6;aL=100}else if(act==='talk'){aR=25+g*22;aL=110-g*8}else if(act==='shock'){aL=-140;aR=-40}else if(act==='sad'){aL=95;aR=85}else if(act==='think'){aR=-110;aL=100}else{aL=100+g*3;aR=80-g*3}
+ const SY=-53;const arm=(sx,ang,len)=>{const a=ang*DEG,ex=sx+Math.cos(a)*len,ey=SY+Math.sin(a)*len;c.lineCap='round';if(ol){c.strokeStyle=sty.ink;c.lineWidth=8+ol*2/s;c.beginPath();c.moveTo(sx,SY);c.lineTo(ex,ey);c.stroke()}c.strokeStyle=ch.shirt;c.lineWidth=8;c.beginPath();c.moveTo(sx,SY);c.lineTo(ex,ey);c.stroke();c.fillStyle=ch.skin;c.beginPath();c.arc(ex,ey,4.8,0,7);c.fill();stroke()};
+ arm(-14,aL,act==='think'?14:23);
+ c.fillStyle=ch.shirt;c.beginPath();c.moveTo(-16,-29);c.lineTo(-17,-55);c.quadraticCurveTo(0,-64,17,-55);c.lineTo(16,-29);c.quadraticCurveTo(0,-26,-16,-29);c.closePath();c.fill();stroke();
+ c.fillStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(-5,-59);c.lineTo(0,-51);c.lineTo(5,-59);c.closePath();c.fill();
+ const hy=-76,R=19;c.fillStyle=ch.skin;c.beginPath();c.arc(-R,hy+2,3.5,0,7);c.arc(R,hy+2,3.5,0,7);c.fill();c.beginPath();c.arc(0,hy,R,0,7);c.fill();stroke();
+ c.fillStyle=ch.hair;
+ if(ch.hs===1){c.beginPath();c.arc(0,hy-2,R+1.8,Math.PI*1.02,Math.PI*1.98);c.lineTo(R+1,hy+15);c.lineTo(R-5,hy+15);c.lineTo(R-4,hy-5);c.lineTo(-R+4,hy-5);c.lineTo(-R+5,hy+15);c.lineTo(-R-1,hy+15);c.closePath();c.fill();stroke()}
+ else{c.beginPath();c.arc(0,hy-1,R+1,Math.PI*1.05,Math.PI*1.95);c.quadraticCurveTo(5,hy-11,-R,hy-6);c.closePath();c.fill();stroke();if(ch.hs===2){c.beginPath();c.arc(0,hy-R-5,7.5,0,7);c.fill();stroke()}}
+ if(o.hat==='crown'){c.fillStyle='#FFC93C';c.beginPath();c.moveTo(-13,hy-R+5);c.lineTo(-15,hy-R-11);c.lineTo(-7,hy-R-3);c.lineTo(0,hy-R-14);c.lineTo(7,hy-R-3);c.lineTo(15,hy-R-11);c.lineTo(13,hy-R+5);c.closePath();c.fill();stroke();c.fillStyle='#E63946';c.beginPath();c.arc(0,hy-R-1,2.2,0,7);c.fill()}
+ else if(o.hat==='helmet'){c.fillStyle='#7D8B6A';c.beginPath();c.arc(0,hy-4,R+2.5,Math.PI,0);c.lineTo(R+6,hy-3);c.lineTo(-R-6,hy-3);c.closePath();c.fill();stroke()}
+ const blink=(t%3.4)<.13?.15:1,ex=mood==='shock'?1.35:1;c.fillStyle='#2a1d14';
+ [-7,7].forEach(px=>{c.beginPath();c.ellipse(px,hy+1,2.4*ex,3.2*ex*blink,0,0,7);c.fill()});
+ c.fillStyle='#fff';[-6.2,7.8].forEach(px=>{c.beginPath();c.arc(px,hy-.3,.9,0,7);c.fill()});
+ if(sty.ol===4||sty.ol===0){c.fillStyle='rgba(255,110,110,.38)';c.beginPath();c.arc(-11.5,hy+7,3.3,0,7);c.arc(11.5,hy+7,3.3,0,7);c.fill()}
+ c.strokeStyle=c.fillStyle='#2a1d14';c.lineWidth=1.9;c.lineCap='round';
+ const by=hy-7,br=mood==='sad'?[[-10,by+1],[-4,by-1.5],[4,by-1.5],[10,by+1]]:mood==='shock'?[[-10,by-3],[-4,by-4],[4,by-4],[10,by-3]]:mood==='angry'?[[-10,by-2.5],[-4,by+1],[4,by+1],[10,by-2.5]]:[[-10,by],[-4,by-1.3],[4,by-1.3],[10,by]];
+ c.beginPath();c.moveTo(...br[0]);c.lineTo(...br[1]);c.moveTo(...br[2]);c.lineTo(...br[3]);c.stroke();
+ const talk=o.talk||0,my=hy+9;
+ if(talk>.05){c.fillStyle='#7a2b2b';c.beginPath();c.ellipse(0,my,4,1.2+talk*4.2,0,0,7);c.fill()}
+ else if(mood==='shock'){c.fillStyle='#7a2b2b';c.beginPath();c.ellipse(0,my+.5,3.1,4.2,0,0,7);c.fill()}
+ else if(mood==='sad'||mood==='angry'){c.beginPath();c.arc(0,my+4,5.2,Math.PI*1.15,Math.PI*1.85);c.stroke()}
+ else{c.beginPath();c.arc(0,my-3.5,mood==='cheer'?6.3:5.2,Math.PI*.15,Math.PI*.85);if(mood==='cheer'){c.fillStyle='#7a2b2b';c.fill()}c.stroke()}
+ arm(14,aR,act==='think'?14:23);
+ if(act==='think')emoji(c,'💭',22,-108,14);
+ c.restore();
+ if(o.tag){c.save();font(c,Math.max(12,h*.07),sty.body,'700');const tw=c.measureText(o.tag).width+20,th=h*.1;c.fillStyle=sty.ink;rr(c,x-tw/2,y+h*.03,tw,th,th/2);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(o.tag,x,y+h*.03+th/2);c.restore()}
+}
+
+/* ============ scene backgrounds ============ */
+function sceneCol(F,i){const d=F.lines[i]?F.lines[i].hero:null;if(d&&d.k==='vs')return d.bad?(F.style==='cartoon'?'#FFB3B3':'#E5484D'):(F.style==='cartoon'?'#B8F2C9':'#22B573');const p=F.sty.pal;return p[(i+F.palOff)%p.length]}
+function drawBg(c,W,H,style,col,lt,seed){
+ const sty=STYLES[style];
+ if(style==='flat'){c.fillStyle=col;c.fillRect(0,0,W,H);const R=rng(seed*977+3),m=Math.min(W,H);
+  c.fillStyle=mix(col,'#000000',.07);c.beginPath();c.moveTo(0,H*(.65+R()*.2));c.lineTo(W,H*(.35+R()*.2));c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.fill();
+  for(let k=0;k<6;k++){const x=R()*W,y=R()*H,r=(.05+R()*.17)*m,dx=Math.sin(lt*.7+k*1.7)*m*.025,dy=Math.cos(lt*.6+k)*m*.025;c.fillStyle=mix(col,'#ffffff',.14+R()*.08);c.strokeStyle=c.fillStyle;
+   if(k%3===0){c.lineWidth=r*.22;c.beginPath();c.arc(x+dx,y+dy,r,0,7);c.stroke()}else if(k%3===1){c.beginPath();c.arc(x+dx,y+dy,r,0,7);c.fill()}else{c.save();c.translate(x+dx,y+dy);c.rotate(lt*.3+k);rr(c,-r*.6,-r*.6,r*1.2,r*1.2,r*.25);c.fill();c.restore()}}
+  c.fillStyle='rgba(255,255,255,.12)';for(let gx=0;gx<6;gx++)for(let gy=0;gy<4;gy++){c.beginPath();c.arc(W*.06+gx*m*.035,H*.08+gy*m*.035,m*.005,0,7);c.fill()}}
+ else if(style==='comic'){c.fillStyle=col;c.fillRect(0,0,W,H);c.save();c.translate(W/2,H*.45);c.rotate(lt*.12);c.fillStyle=mix(col,'#ffffff',.28);const D=Math.hypot(W,H);for(let k=0;k<18;k++){c.beginPath();c.moveTo(0,0);c.arc(0,0,D,k*Math.PI/9,k*Math.PI/9+Math.PI/18);c.closePath();c.fill()}c.restore();
+  c.fillStyle=c.createPattern(halftone(),'repeat');c.fillRect(0,0,W,H);}
+ else{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,col);g.addColorStop(.75,mix(col,'#ffffff',.55));c.fillStyle=g;c.fillRect(0,0,W,H);const m=Math.min(W,H);
+  c.save();c.translate(W*.86,H*.16);c.rotate(lt*.25);c.fillStyle='rgba(255,224,102,.45)';for(let k=0;k<12;k++){c.rotate(Math.PI/6);c.fillRect(m*.07,-m*.008,m*.06,m*.016)}c.restore();c.fillStyle='#FFE066';c.beginPath();c.arc(W*.86,H*.16,m*.06,0,7);c.fill();outline(c,sty,3);
+  for(let k=0;k<3;k++){const cx=((k*W*.45+lt*(14+k*8))%(W*1.4))-W*.2,cy=H*(.12+k*.09),r=m*(.035+k*.008);c.fillStyle='#fff';c.beginPath();c.arc(cx,cy,r,0,7);c.arc(cx+r*1.1,cy-r*.5,r*1.25,0,7);c.arc(cx+r*2.3,cy,r,0,7);c.rect(cx,cy-r*.2,r*2.3,r*1.2);c.fill()}
+  c.fillStyle='#8BD17C';c.beginPath();c.ellipse(W*.2,H*1.02,W*.55,H*.26,0,Math.PI,0);c.fill();outline(c,sty,3);
+  c.fillStyle='#6CC05B';c.beginPath();c.ellipse(W*.85,H*1.04,W*.6,H*.22,0,Math.PI,0);c.fill();outline(c,sty,3);
+  c.fillStyle='#5AAE4A';c.fillRect(0,H*.93,W,H*.07);}
+}
+
+/* ============ film ============ */
+const INDRX=/\b(India|Indian|Hindu|Karnataka|Tamil|Mughal|Delhi|Bengal|Deccan|Sanskrit|Kerala|Maharashtra|Rajasthan|Gujarat|Punjab|Andhra|Telangana|Odisha|Mumbai|Chennai|Bangalore|Bengaluru|Hyderabad|Kolkata|Pune|Jaipur|Lucknow|Madurai|Mysore|Mysuru|Coimbatore|Kochi|Ahmedabad|Surat|Patna|Agra|Varanasi|Vijayawada|Hampi|Chola|Maratha|Rajput|Sikh|Ganges|Himalaya)\b/g;
+function indianCtx(){if(STATE.mode==='topic'&&STATE.T){const T=STATE.T;if(T._ind==null)T._ind=(T.parts.map(p=>p.s.join(' ')).join(' ').match(INDRX)||[]).length>=3;return T._ind}return INDRX.test($('#city').value)+(INDRX.lastIndex=0)>0}
+const isBrowserVoice=m=>m==='browser'||m==='browser-in';
+function toIndian(v){return v[0]==='h'?v:v[1]==='f'?(v==='af_sarah'||v==='af_nicole'?'hf_beta':'hf_alpha'):(v==='am_puck'||v==='am_adam'?'hm_psi':'hm_omega')}
+function lineVoice(l,V){const m=STATE.voice;if(m==='none'||isBrowserVoice(m))return null;if(m==='kn_native'||isKn())return'kn_native';const auto=m==='auto',ind=auto&&indianCtx();let v;if(l.hero.voice==='char')v=V.char.voice;else if(l.hero.voice==='exp')v=V.expert.voice;else v=auto?FVOICE[STATE.fk]||'af_heart':m;if(l.hero.voice&&!auto&&m[0]==='h')v=toIndian(v);return ind?toIndian(v):v}
+function buildFilm(lines,mode,V){
+ let t=.45;const R=rng(hash(V.seed+mode));
+ const L=lines.map((l,i)=>{const sp=spoken(l.text);const v=lineVoice(l,V);const au=v?VOICE.cache.get(VOICE.key(sp,v)):null;const d=au?au.dur+.12:Math.max(2,sp.split(/\s+/).length/(isKn()?.95:2.6)+.35);const o={...l,i,spoken:sp,voice:v,audio:au||null,start:t,end:t+d};t=o.end+(l.gap??.4);return o});
+ L.forEach((l,i)=>{l.b=i?l.start-.3:0});
+ const duration=L[L.length-1].end+2.6;
+ const ev=[];L.forEach((l,i)=>{if(i)ev.push({t:l.b,k:'whoosh'});ev.push({t:l.b+.45,k:'pop'});if(l.hero.k==='stamp')ev.push({t:l.b+.95,k:'stamp'});if(l.hero.k==='counter')ev.push({t:l.b+.5,k:'ticks'},{t:l.b+2,k:'chime'});if(l.hero.k==='big')ev.push({t:l.b+.35,k:'boom'});if(l.hero.k==='cta')ev.push({t:l.start+1.5,k:'click'})});
+ ev.sort((a,b)=>a.t-b.t);
+ return{mode,style:STATE.style,sty:STYLES[STATE.style],lines:L,duration,ev,V,palOff:Math.floor(R()*7),TR:.45};
+}
+function sceneAt(F,t){let i=0;while(i<F.lines.length-1&&t>=F.lines[i+1].b)i++;return i}
+function layout(F,W,H){return F.mode==='short'?{cx:W*.5,cy:H*.8,ch:H*.32,tx:W*.08,ty:H*.07,tw:W*.84,th:H*.37,short:1}:{cx:W*.2,cy:H*.86,ch:H*.66,tx:W*.4,ty:H*.1,tw:W*.54,th:H*.64,short:0}}
+function talkAmp(F,i,t){const l=F.lines[i];if(t<l.start||t>l.end)return 0;if(l.audio){return l.audio.amp[Math.floor((t-l.start)*30)]||0}return Math.abs(Math.sin(t*13)*Math.sin(t*7.7))*.9}
+function moodFor(d,take){if(d.mood)return d.mood;if(d.k==='stamp')return'shock';if(d.k==='counter')return'cheer';if(d.k==='vs')return d.bad?'sad':'cheer';if(d.k==='cta')return'happy';return /problem|villain|before|spark|hard/i.test(take)?'sad':'happy'}
+
+function panel(c,F,x,y,w,h,fill){const st=F.style,sty=F.sty;c.save();
+ if(st==='flat'){c.shadowColor='rgba(0,0,0,.2)';c.shadowBlur=30;c.shadowOffsetY=12;c.fillStyle=fill||'#fff';rr(c,x,y,w,h,Math.min(w,h)*.08);c.fill()}
+ else if(st==='comic'){c.fillStyle='#111';c.fillRect(x+10,y+10,w,h);c.fillStyle=fill||'#fff';c.fillRect(x,y,w,h);c.lineWidth=5;c.strokeStyle='#111';c.strokeRect(x,y,w,h)}
+ else{c.fillStyle=fill||'#FFFDF6';rr(c,x,y,w,h,Math.min(w,h)*.12);c.fill();c.lineWidth=4;c.strokeStyle=sty.ink;c.stroke()}
+ c.restore()}
+function popT(c,cx,cy,p,from=.6){const s=from+(1-from)*easeBack(clamp(p));c.translate(cx,cy);c.scale(s,s);c.translate(-cx,-cy);c.globalAlpha*=clamp(p*2.2)}
+function pill(c,F,text,x,y,size,bg,fg){font(c,size,F.sty.title,F.sty.tw);const w=c.measureText(text).width+size*1.1,h=size*1.55;c.fillStyle=bg;rr(c,x,y,w,h,F.style==='comic'?4:h/2);c.fill();if(F.sty.ol){c.lineWidth=3;c.strokeStyle=F.sty.ink;c.stroke()}c.fillStyle=fg;c.textBaseline='middle';c.textAlign='left';c.fillText(text,x+size*.55,y+h/2+size*.04);return{w,h}}
+function burst(c,F,text,x,y,r,la,rot=-.15){const k=clamp(la/.18);if(k<=0)return;c.save();c.translate(x,y);c.rotate(rot);const s=2.2-1.2*easeOut(k);c.scale(s,s);c.globalAlpha*=clamp(k*1.5);
+ if(F.style==='comic'){star(c,0,0,r,r*.68,14);c.fillStyle='#FFD23F';c.fill();c.lineWidth=5;c.strokeStyle='#111';c.stroke();star(c,0,0,r*.78,r*.55,14);c.fillStyle='#EE4266';c.fill();const f=fit(c,text,F.sty.title,'',r*1.25,r*.7,r*.6,12,1,1);c.textAlign='center';c.textBaseline='middle';c.lineWidth=5;c.strokeStyle='#111';c.strokeText(text,0,3);c.fillStyle='#fff';c.fillText(text,0,3)}
+ else if(F.style==='cartoon'){c.fillStyle='#fff';c.beginPath();for(let k=0;k<10;k++){const a=k/10*Math.PI*2;c.moveTo(Math.cos(a)*r*.75+r*.32,Math.sin(a)*r*.55);c.arc(Math.cos(a)*r*.75,Math.sin(a)*r*.55,r*.32,0,7)}c.fill();c.beginPath();c.ellipse(0,0,r*.85,r*.6,0,0,7);c.fill();c.lineWidth=4;c.strokeStyle=F.sty.ink;c.stroke();const f=fit(c,text,F.sty.title,F.sty.tw,r*1.3,r*.6,r*.5,12,1,1);c.textAlign='center';c.textBaseline='middle';c.fillStyle='#E63946';c.fillText(text,0,2)}
+ else{const f=fit(c,text,F.sty.title,F.sty.tw,r*1.6,r*.6,r*.5,12,1,1);const w=c.measureText(text).width+r*.5,h=f.s*1.6;c.fillStyle='#EF476F';rr(c,-w/2,-h/2,w,h,h*.25);c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=20;c.fill();c.shadowColor='transparent';c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(text,0,3)}
+ c.restore()}
+
+function drawContent(c,F,i,la,t,W,H){
+ const l=F.lines[i],d=l.hero,sty=F.sty,st=F.style,V=F.V,lo=layout(F,W,H),col=sceneCol(F,i),tc=lum(col)>170?sty.ink:'#ffffff',m=Math.min(W,H);
+ const mood=moodFor(d,l.take),talk=talkAmp(F,i,t),icons=V.N.e;
+ const enter=x=>x-(1-easeBack(clamp(la/.5)))*W*.35;
+ const tStroke=st==='comic'?m*.012:st==='cartoon'?m*.01:0,tShadow=st==='flat'?'rgba(0,0,0,.18)':null;
+ const T=sty.title,TW=sty.tw,B=sty.body,BW=sty.bw;
+ const charO=(o)=>Object.assign({t,mood,talk:0,hat:d.hat},o);
+ const C=V.char,EX=V.expert;
+ const host=['card','list','quote','photo','cta','counter','year'].includes(d.k);
+ const hostAct=talk>.05?'talk':'idle';
+ // floating icons for liveliness
+ const floatIcons=(arr,n,area)=>{for(let k=0;k<n;k++){const p=clamp((la-.3-k*.12)/.4);if(p<=0)continue;const R=rng(i*31+k);const x=area.x+R()*area.w,y=area.y+R()*area.h+Math.sin(t*2+k)*m*.012;emoji(c,arr[k%arr.length],x,y,m*(.06+R()*.03)*easeBack(p),Math.sin(t*1.5+k)*.2)}};
+ if(d.k==='big'){
+  const ep=/^Episode|^Chapter/.test(d.t);
+  floatIcons(icons,4,{x:W*.05,y:H*.08,w:W*.9,h:H*.15});
+  kinetic(c,String(d.t).toUpperCase(),W*.07,H*.2,W*.86,H*(d.sub?.34:.5),m*.2,24,T,TW,tc,la,{align:'center',vc:1,stroke:tStroke*1.4,strokeCol:sty.ink,shadow:tShadow,stagger:.09});
+  if(d.sub){c.save();popT(c,W/2,H*.62,(la-.5)/.4);kinetic(c,d.sub,W*.12,H*.57,W*.76,H*.14,m*.07,14,B,BW,tc,la-.5,{align:'center',vc:1,noPop:1});c.restore()}
+  if(!lo.short){drawChar(c,enter(W*.1),H*.97,H*.34,C,charO({act:'cheer',mood:'cheer'}),sty)}else drawChar(c,W*.5,H*.97,H*.25,C,charO({act:'cheer',mood:'cheer'}),sty);
+  return}
+ if(d.k==='bubble'){
+  const two=d.side==='R'||d.voice==='exp'||d.who==='Friend';const speakR=d.side==='R';
+  const ch=lo.short?H*.28:H*.56,ly=lo.short?H*.8:H*.82,lx=lo.short?W*.27:W*.18,rx=lo.short?W*.73:W*.82;
+  const other=d.who==='Friend'?{...C,name:'Friend',shirt:'#FFB703',hair:'#C47A2C',skin:C.skin===SKIN[0]?SKIN[2]:SKIN[0],hs:(C.hs+1)%3}:EX;
+  drawChar(c,enter(lx),ly,ch,C,charO({act:!speakR&&talk>.05?'talk':(speakR?'idle':'point'),mood:speakR?'happy':mood,talk:speakR?0:talk||(.3*(la%0.5>0.25)),tag:C.name}),sty);
+  if(two)drawChar(c,rx+(1-easeBack(clamp((la-.1)/.5)))*W*.35,ly,ch,other,charO({flip:1,act:speakR&&talk>.05?'talk':'idle',mood:'happy',talk:speakR?talk:0,tag:other.name}),sty);
+  const bx=lo.short?W*.07:(two?W*.3:W*.36),bw=lo.short?W*.86:(two?W*.4:W*.56),by=lo.short?H*.08:H*.08,bh=lo.short?H*.3:H*.42;
+  c.save();popT(c,bx+bw/2,by+bh,(la-.25)/.4,.3);
+  const tipX=speakR?rx-W*.03:lx+W*.03,tipY=ly-ch*1.02,blw=st==='flat'?0:5;
+  c.fillStyle='#fff';c.strokeStyle=sty.ink;c.lineWidth=blw||1;
+  if(st==='flat'){c.shadowColor='rgba(0,0,0,.2)';c.shadowBlur=24}
+  rr(c,bx,by,bw,bh,st==='comic'?bh*.45:bh*.22);c.fill();if(blw)c.stroke();c.shadowColor='transparent';
+  const ax=clamp(tipX,bx+bw*.2,bx+bw*.8);c.beginPath();c.moveTo(ax-bw*.06,by+bh-3);c.lineTo(tipX,tipY);c.lineTo(ax+bw*.06,by+bh-3);c.closePath();c.fill();if(blw)c.stroke();c.fillRect(ax-bw*.06+3,by+bh-8,bw*.12-6,10);
+  kinetic(c,d.say,bx+bw*.08,by+bh*.1,bw*.84,bh*.8,m*.085,14,st==='comic'?T:B,st==='comic'?'':'700','#1b1b1b',la-.35,{align:'center',vc:1,stagger:.04});
+  c.restore();return}
+ // host character (left in video, bottom in short)
+ const act=d.k==='cta'?'wave':d.k==='counter'?'cheer':d.k==='stamp'?(la<1.4?'shock':'sad'):d.k==='list'||d.k==='photo'||d.k==='quote'||d.k==='year'||(V.hist&&d.k==='card'&&mood!=='sad')?(talk>.05?'talk':'point'):mood==='sad'?'sad':mood==='cheer'?'cheer':hostAct;
+ const showChar=!(lo.short&&d.k==='vs'&&false);
+ if(d.k==='stamp'&&la>.9){for(let k=0;k<3;k++){const p=(la-.9-k*.3)%2.2;if(p<0)continue;emoji(c,PROB[(i+k)%PROB.length],lo.cx+(k-1)*m*.12,lo.cy-lo.ch*(1+p*.35),m*.07,0,clamp(1.6-p))}}
+ if(showChar)drawChar(c,lo.short?lo.cx:enter(lo.cx),lo.cy,lo.ch,C,charO({act,mood:d.k==='stamp'&&la<1.4?'shock':mood,talk:host?talk:0}),sty);
+ const X=lo.tx,Y=lo.ty,TWd=lo.tw,TH=lo.th;
+ c.save();
+ if(d.k==='card'||d.k==='quote'||d.k==='stamp'||d.k==='vs'){
+  c.save();popT(c,X+TWd/2,Y+TH/2,(la-.15)/.45);panel(c,F,X,Y,TWd,TH);c.restore();
+  const pad=TWd*.07,ink=sty.ink;
+  if(d.k==='card'){c.save();c.globalAlpha*=clamp((la-.3)/.3);const pc=mix(col,'#000000',lum(col)>200?.35:0);const pr=pill(c,F,d.title.toUpperCase(),X+pad,Y+pad,m*.04,pc,'#fff');c.restore();
+   kinetic(c,d.body,X+pad,Y+pad+m*.1,TWd-pad*2,TH-pad*2-m*.1,m*.1,14,T,TW,ink,la-.45,{stagger:.05,lh:1.1,vc:1});
+   emoji(c,d.em||(mood==='sad'?PROB[i%4]:icons[i%icons.length]),X+TWd-pad*.9,Y+pad*.3,m*.09*easeBack(clamp((la-.6)/.4)),Math.sin(t*2)*.15)}
+  else if(d.k==='quote'){c.save();c.globalAlpha*=clamp((la-.3)/.3);pill(c,F,d.head.toUpperCase(),X+pad,Y+pad,m*.035,mix(col,'#000000',.25),'#fff');c.restore();
+   font(c,m*.2,T,TW);c.fillStyle=rgba(col,.35);c.textBaseline='top';c.fillText('“',X+pad*.6,Y+pad*.9);
+   const hlP=clamp((la-1)/1.2);kinetic(c,d.sent,X+pad*1.3,Y+pad+m*.1,TWd-pad*2.6,TH-pad*2-m*.1,m*.07,14,T,TW,ink,la-.5,{vc:1,stagger:.05,hlEvery:hlP>.5?3:0,hlCol:mix(col,'#000000',.2)})}
+  else if(d.k==='stamp'){kinetic(c,d.under,X+pad,Y+pad*.7,TWd-pad*2,TH*.42,m*.075,14,T,TW,ink,la-.35,{align:'center',vc:1,stagger:.04});burst(c,F,d.st,X+TWd*.5,Y+TH*.72,Math.min(TWd,TH)*.3,la-.95)}
+  else{const good=!d.bad,lc=good?'#22B573':'#E5484D';c.save();c.globalAlpha*=clamp((la-.3)/.3);pill(c,F,d.lab,X+pad,Y+pad,m*.045,lc,'#fff');c.restore();
+   kinetic(c,d.text,X+pad,Y+pad+m*.11,TWd-pad*2,TH-pad*2-m*.11,m*.08,14,T,TW,ink,la-.45,{stagger:.05});
+   const k=clamp((la-1)/.25);if(k>0){c.save();c.translate(X+TWd-pad*1.2,Y+TH-pad*1.2);c.scale(1.8-.8*easeOut(k),1.8-.8*easeOut(k));c.globalAlpha*=k;c.fillStyle=lc;c.beginPath();c.arc(0,0,m*.07,0,7);c.fill();if(sty.ol){c.lineWidth=4;c.strokeStyle=sty.ink;c.stroke()}c.strokeStyle='#fff';c.lineWidth=m*.016;c.lineCap='round';const r=m*.03;c.beginPath();if(good){c.moveTo(-r,0);c.lineTo(-r*.25,r*.8);c.lineTo(r*1.1,-r*.8)}else{c.moveTo(-r,-r);c.lineTo(r,r);c.moveTo(r,-r);c.lineTo(-r,r)}c.stroke();c.restore()}}}
+ else if(d.k==='year'){
+  c.save();popT(c,X+TWd/2,Y+TH/2,(la-.15)/.45);panel(c,F,X,Y,TWd,TH);c.restore();
+  const pad=TWd*.07,ink=sty.ink,ac=lum(col)>190?mix(col,'#000000',.45):col;
+  const ly=Y+pad*1.2,lx0=X+pad,lx1=X+TWd-pad,kp=easeOut(clamp((la-.3)/.9));
+  c.save();c.globalAlpha*=clamp((la-.25)/.3);c.strokeStyle=rgba(ink,.25);c.lineWidth=m*.008;c.lineCap='round';c.beginPath();c.moveTo(lx0,ly);c.lineTo(lx1,ly);c.stroke();
+  for(let k=0;k<=8;k++){const x=lerp(lx0,lx1,k/8);c.beginPath();c.moveTo(x,ly-m*.012);c.lineTo(x,ly+m*.012);c.stroke()}
+  c.strokeStyle=ac;c.beginPath();c.moveTo(lx0,ly);c.lineTo(lerp(lx0,lx1,.62*kp),ly);c.stroke();
+  c.fillStyle=ac;c.beginPath();c.arc(lerp(lx0,lx1,.62*kp),ly,m*.022*(1+.15*Math.sin(t*6)),0,7);c.fill();if(sty.ol){c.lineWidth=3;c.strokeStyle=ink;c.stroke()}c.restore();
+  const yn=parseInt(d.y,10),isY=/^\d+$/.test(String(d.y).split(' ')[0])&&!/century|ಶತಮಾನ/i.test(d.y);const shown=isY&&yn>50?Math.round(lerp(yn-60,yn,kp))+String(d.y).replace(/^\d+/,''):String(d.y);
+  c.save();c.globalAlpha*=clamp((la-.3)/.25);const f=fit(c,shown.toUpperCase(),T,TW,TWd-pad*2,TH*.3,m*.17,20,1,1);font(c,f.s,T,TW);c.textAlign='left';c.textBaseline='top';if(st==='comic'){c.lineWidth=f.s*.08;c.strokeStyle=ink;c.lineJoin='round';c.strokeText(shown.toUpperCase(),lx0,ly+m*.04)}c.fillStyle=ac;c.fillText(shown.toUpperCase(),lx0,ly+m*.04);c.restore();
+  kinetic(c,d.text,lx0,ly+m*.04+TH*.31,TWd-pad*2,TH-(ly-Y)-m*.04-TH*.31-pad*.6,m*.075,14,T,TW,ink,la-.55,{stagger:.045,lh:1.1});
+  if(d.em)emoji(c,d.em,X+TWd-pad*.9,Y+TH-pad*.9,m*.08*easeBack(clamp((la-.7)/.4)),Math.sin(t*2)*.15)}
+ else if(d.k==='list'){
+  const r=Math.min(TWd*.2,TH*.32),cx=lo.short?X+TWd/2:X+r,cy=lo.short?Y+r:Y+TH*.42;const k=clamp((la-.15)/.5);
+  c.save();c.translate(cx,cy);c.rotate((1-easeBack(k))*-2.5);c.scale(easeBack(k),easeBack(k));c.fillStyle='#fff';c.beginPath();c.arc(0,0,r,0,7);c.fill();if(sty.ol){c.lineWidth=5;c.strokeStyle=sty.ink;c.stroke()}
+  c.fillStyle=col;c.beginPath();c.arc(0,0,r*.84,0,7);c.fill();c.fillStyle=tc;font(c,r*(String(d.n).length>1?.75:1.1),T,TW);c.textAlign='center';c.textBaseline='middle';c.fillText(d.n,0,r*.05);c.restore();
+  const tx=lo.short?X:X+r*2.4,tw=lo.short?TWd:TWd-r*2.4,ty=lo.short?Y+r*2.25:Y+TH*.08;
+  c.save();c.globalAlpha*=clamp((la-.35)/.3);font(c,m*.042,B,'800');c.fillStyle=rgba(tc==='#ffffff'?'#ffffff':'#000000',.75);c.textBaseline='top';c.textAlign=lo.short?'center':'left';c.fillText(d.title.toUpperCase(),lo.short?X+TWd/2:tx,ty);c.restore();
+  kinetic(c,d.body,tx,ty+m*.07,tw,(lo.short?TH-r*2.3:TH*.85)-m*.07,m*.09,14,T,TW,tc,la-.5,{align:lo.short?'center':'left',stroke:tStroke,strokeCol:sty.ink,shadow:tShadow,stagger:.05})}
+ else if(d.k==='counter'){
+  const v=parseInt(String(d.v).replace(/\D/g,''),10)||0,p=easeOut(clamp((la-.4)/1.5)),val=Math.round(v*p).toLocaleString('en-US')+(p>.98?d.suf:'');
+  const pulse=p>.98?1+.08*Math.max(0,Math.sin((la-1.9)*8))*Math.exp(-(la-1.9)*2):1;
+  c.save();c.translate(X+TWd/2,Y+TH*.36);c.scale(pulse,pulse);const f=fit(c,v.toLocaleString('en-US')+d.suf,T,TW,TWd*.95,TH*.5,m*.3,30,1,1);font(c,f.s,T,TW);c.textAlign='center';c.textBaseline='middle';
+  if(tShadow){c.fillStyle=tShadow;c.fillText(val,f.s*.05,f.s*.06)}if(tStroke){c.lineWidth=tStroke*1.6;c.strokeStyle=sty.ink;c.lineJoin='round';c.strokeText(val,0,0)}c.fillStyle=st==='comic'?'#fff':tc;c.fillText(val,0,0);c.restore();
+  kinetic(c,d.cap.toUpperCase(),X,Y+TH*.66,TWd,TH*.25,m*.06,14,B,'800',tc,la-.8,{align:'center',vc:1,noPop:1});
+  if(la>1.8){const R=rng(i*7);for(let k=0;k<50;k++){const x0=R()*W,sp=150+R()*260,yy=-20+(la-1.8)*sp-R()*200;if(yy<-20||yy>H)continue;c.save();c.translate(x0+Math.sin(la*3+k)*20,yy);c.rotate(la*4+k);c.fillStyle=sty.pal[k%sty.pal.length];if(k%2)c.fillRect(-6,-3,12,6);else{c.beginPath();c.arc(0,0,4,0,7);c.fill()}c.restore()}}}
+ else if(d.k==='photo'){
+  const cx=X+TWd/2,cy=Y+TH*.48,r=Math.min(TWd,TH)*.4;
+  c.save();c.translate(cx,cy);c.rotate(t*.4);c.fillStyle='rgba(255,255,255,.18)';for(let k=0;k<12;k++){c.rotate(Math.PI/6);c.beginPath();c.moveTo(0,0);c.lineTo(r*2.2,-r*.25);c.lineTo(r*2.2,r*.25);c.closePath();c.fill()}c.restore();
+  c.save();popT(c,cx,cy,(la-.2)/.5,.2);
+  const PIM=STATE.img||(STATE.mode==='topic'&&STATE.T&&STATE.T.imgEl);if(PIM){const im=PIM,s2=r*1.7;c.save();rr(c,cx-s2/2,cy-s2/2,s2,s2,s2*.12);c.fillStyle='#fff';c.fill();if(sty.ol){c.lineWidth=6;c.strokeStyle=sty.ink;c.stroke()}rr(c,cx-s2/2+10,cy-s2/2+10,s2-20,s2-20,s2*.1);c.clip();const q=Math.max((s2-20)/im.width,(s2-20)/im.height),sw=(s2-20)/q,sh=(s2-20)/q;c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,cx-s2/2+10,cy-s2/2+10,s2-20,s2-20);c.restore()}
+  else{c.fillStyle='#fff';c.beginPath();c.arc(cx,cy,r*.85,0,7);c.fill();if(sty.ol){c.lineWidth=6;c.strokeStyle=sty.ink;c.stroke()}emoji(c,icons[0],cx,cy+Math.sin(t*2.5)*r*.04,r*1.05,Math.sin(t*1.7)*.08)}
+  c.restore();
+  for(let k=0;k<4;k++){const a=t*1.2+k*Math.PI/2;const p=clamp((la-.6-k*.1)/.3);emoji(c,'✨',cx+Math.cos(a)*r*1.05,cy+Math.sin(a)*r*.95,m*.05*easeBack(p))}
+  c.save();c.globalAlpha*=clamp((la-.7)/.3);const lbl=String(d.label).toUpperCase();const f=fit(c,lbl,T,TW,TWd*.9,m*.09,m*.06,12,1,1);const lw=c.measureText(lbl).width+f.s*1.2,lh=f.s*1.6,ly=Y+TH-lh*.6;c.fillStyle=st==='comic'?'#FFD23F':'#fff';rr(c,cx-lw/2,ly,lw,lh,st==='comic'?4:lh/2);c.fill();if(sty.ol){c.lineWidth=4;c.strokeStyle=sty.ink;c.stroke()}c.fillStyle=sty.ink;c.textAlign='center';c.textBaseline='middle';c.fillText(lbl,cx,ly+lh/2+f.s*.05);c.restore()}
+ else if(d.k==='cta'){
+  kinetic(c,d.t.toUpperCase(),X,Y,TWd,TH*.4,m*.12,16,T,TW,tc,la-.2,{align:'center',vc:1,stroke:tStroke*1.3,strokeCol:sty.ink,shadow:tShadow,stagger:.06});
+  c.save();c.globalAlpha*=clamp((la-.6)/.3);font(c,m*.05,B,'800');c.fillStyle=tc;c.textAlign='center';c.textBaseline='middle';c.fillText(d.sub,X+TWd/2,Y+TH*.48);c.restore();
+  const bw=Math.min(TWd*.7,m*.75),bh=m*.13,bx=X+TWd/2-bw/2,by=Y+TH*.62;const clicked=t>l.start+1.5;
+  c.save();popT(c,bx+bw/2,by+bh/2,(la-.8)/.4);const pu=clicked?1:1+.04*Math.sin(t*7);c.translate(bx+bw/2,by+bh/2);c.scale(pu,pu);
+  c.fillStyle=clicked?'#606060':'#FF0033';rr(c,-bw/2,-bh/2,bw,bh,st==='comic'?6:bh/2);c.fill();if(sty.ol){c.lineWidth=5;c.strokeStyle=sty.ink;c.stroke()}
+  c.fillStyle='#fff';font(c,bh*.38,B,'800');c.textAlign='center';c.textBaseline='middle';c.fillText(clicked?'SUBSCRIBED ✓':'▶  SUBSCRIBE',0,bh*.03);c.restore();
+  if(clicked)emoji(c,'🔔',bx+bw+m*.06,by+bh/2,m*.08,Math.sin(t*25)*.35*Math.exp(-(t-l.start-1.5)*1.5));
+  const cp=clamp((t-l.start-.6)/.9),hx=lerp(W*1.05,bx+bw*.62,easeIO(cp)),hy=lerp(H*1.05,by+bh*.7,easeIO(cp));if(cp>0&&t<l.start+2.6)emoji(c,'👆',hx,hy+(clicked&&t<l.start+1.7?6:0),m*.09)}
+ c.restore();
+}
+function drawScene(c,F,i,t,W,H){const l=F.lines[i];const la=t-l.b-(i?F.TR*.55:.05);c.save();const z=1+.035*clamp((t-l.b)/6);c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2);drawBg(c,W,H,F.style,sceneCol(F,i),t-l.b,i+F.palOff*13);drawContent(c,F,i,la,t,W,H);c.restore()}
+function drawCaptions(c,F,t,W,H){
+ const i=sceneAt(F,t),l=F.lines[i];if(t<l.start-.05||t>l.end+.3)return;const sty=F.sty,st=F.style,short=F.mode==='short';
+ const fs=Math.round((short?W*.058:H*.045));const fam=st==='comic'?sty.body:sty.body;c.font=`800 ${fs}px ${fam},"Noto Sans Kannada","Nirmala UI"`;c.textBaseline='middle';c.textAlign='left';
+ const words=l.text.split(/\s+/),tot=l.text.length,p=clamp((t-l.start)/(l.end-l.start));let acc=0,cur=words.length-1;for(let k=0;k<words.length;k++){acc+=words[k].length+1;if(acc/tot>=p){cur=k;break}}
+ const maxW=W*.84,sp=c.measureText(' ').width,rows=[];let row=[],rw=0;words.forEach((wd,k)=>{const ww=c.measureText(wd).width;if(rw+ww>maxW&&row.length){rows.push({row,rw});row=[];rw=0}row.push({wd,k,ww});rw+=ww+sp});rows.push({row,rw});
+ let show=rows;if(rows.length>2){const ri=rows.findIndex(r=>r.row.some(o=>o.k===cur));const s0=Math.min(Math.max(0,ri),rows.length-2);show=rows.slice(s0,s0+2)}
+ const yc=H*(short?.885:.93),y0=yc-(show.length-1)*fs*.62;
+ if(st!=='cartoon'){const bw=Math.max(...show.map(r=>r.rw))+fs*1.2,bh=show.length*fs*1.25+fs*.5;c.fillStyle=st==='comic'?'#FFF6D6':'rgba(255,255,255,.95)';rr(c,W/2-bw/2,yc-bh/2,bw,bh,st==='comic'?3:fs*.5);c.fill();if(st==='comic'){c.lineWidth=4;c.strokeStyle='#111';c.stroke()}}
+ show.forEach((r,ri)=>{let x=W/2-(r.rw-sp)/2;const y=y0+ri*fs*1.25;r.row.forEach(o=>{const on=o.k===cur;c.save();if(on&&st==='cartoon'){c.translate(x+o.ww/2,y);c.scale(1.12,1.12);c.translate(-(x+o.ww/2),-y)}
+   if(st==='cartoon'){c.lineWidth=fs*.22;c.lineJoin='round';c.strokeStyle=sty.ink;c.strokeText(o.wd,x,y);c.fillStyle=on?'#FFD23F':'#fff'}else{c.fillStyle=on?(st==='comic'?'#EE4266':'#5B5BD6'):'#1b1b2f'}
+   c.fillText(o.wd,x,y);c.restore();x+=o.ww+sp})})}
+function render(cv,F,t,opt={}){
+ const c=cv.getContext('2d'),W=cv.width,H=cv.height;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';
+ const i=sceneAt(F,t),l=F.lines[i];let sx=0,sy=0;for(const e of F.ev){if(e.k==='stamp'&&t>=e.t&&t<e.t+.35){const k=1-(t-e.t)/.35;sx+=Math.sin(t*90)*14*k;sy+=Math.cos(t*77)*10*k}}
+ c.translate(sx,sy);
+ const p=i?clamp((t-l.b)/F.TR):1;
+ if(p<1){const e=easeIO(p),tr=F.sty.trans;
+  if(tr==='slide'){const dir=i%2?1:-1;c.save();c.translate(-e*W*dir,0);drawScene(c,F,i-1,t,W,H);c.restore();c.save();c.translate((1-e)*W*dir,0);drawScene(c,F,i,t,W,H);c.restore()}
+  else if(tr==='slam'){drawScene(c,F,i-1,t,W,H);c.save();const s=1.35-.35*easeBack(p);c.translate(W/2,H/2);c.rotate((1-p)*.08);c.scale(s,s);c.translate(-W/2,-H/2);c.globalAlpha=clamp(p*2.2);drawScene(c,F,i,t,W,H);c.restore();if(p<.35){c.fillStyle=`rgba(255,255,255,${(.35-p)*2})`;c.fillRect(0,0,W,H)}}
+  else{drawScene(c,F,i-1,t,W,H);c.save();const R=Math.hypot(W,H)*.55*easeBack(clamp(p*1.05));c.beginPath();c.arc(W/2,H/2,Math.max(1,R),0,7);c.clip();drawScene(c,F,i,t,W,H);c.restore();c.lineWidth=8;c.strokeStyle=F.sty.ink;c.beginPath();c.arc(W/2,H/2,Math.max(1,R),0,7);c.stroke()}}
+ else drawScene(c,F,i,t,W,H);
+ c.setTransform(1,0,0,1,0,0);
+ if(F.style==='comic'){c.lineWidth=12;c.strokeStyle='#111';c.strokeRect(6,6,W-12,H-12)}
+ if(opt.caps!==false)drawCaptions(c,F,t,W,H);
+ if(t<.3){c.fillStyle=`rgba(0,0,0,${1-t/.3})`;c.fillRect(0,0,W,H)}
+ if(t>F.duration-.5){c.fillStyle=`rgba(0,0,0,${(t-(F.duration-.5))/.5})`;c.fillRect(0,0,W,H)}
+}
+
+/* ============ audio ============ */
+const AC={ctx:null,
+ init(){if(this.ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;this.ctx=new C();this.master=this.ctx.createGain();this.master.gain.value=.8;this.master.connect(this.ctx.destination);this.rec=this.ctx.createMediaStreamDestination();this.master.connect(this.rec);this.sfx=this.ctx.createGain();this.sfx.gain.value=.55;this.sfx.connect(this.master);const n=this.ctx.sampleRate;this.noise=this.ctx.createBuffer(1,n*2,n);const d=this.noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.srcs=[]},
+ env(g,t,a,p,d){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(p,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)},
+ osc(type,f0,f1,dur,peak,delay=0){if(!this.ctx)return;const c=this.ctx,t=c.currentTime+delay,o=c.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=c.createGain();this.env(g,t,.005,peak,dur);o.connect(g).connect(this.sfx);o.start(t);o.stop(t+dur+.05)},
+ whoosh(){if(!this.ctx)return;const c=this.ctx,t=c.currentTime,s=c.createBufferSource();s.buffer=this.noise;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=1.3;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(2600,t+.22);f.frequency.exponentialRampToValueAtTime(500,t+.45);const g=c.createGain();this.env(g,t,.15,.3,.3);s.connect(f).connect(g).connect(this.sfx);s.start(t);s.stop(t+.6)},
+ pop(){this.osc('sine',380,900,.09,.25)},boing(){this.osc('triangle',160,520,.25,.3)},
+ thump(){this.osc('sine',150,40,.35,.9);this.whoosh()},
+ ticks(){for(let i=0;i<10;i++)this.osc('square',1200+i*60,1200+i*60,.03,.04,i*.13)},
+ chime(){[880,1108,1318].forEach((f,i)=>this.osc('triangle',f,f,.5,.12,i*.07))},
+ click(){this.osc('square',1800,900,.03,.15)},
+ padOn(style){if(!this.ctx||this.pad)return;const c=this.ctx,g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.06,c.currentTime+1);g.connect(this.master);
+  const bpm=style==='comic'?118:style==='cartoon'?108:100,beat=60/bpm,root=style==='comic'?196:style==='cartoon'?261.6:220;const prog=[1,1.335,1.498,1.122];let step=0;const notes=[];
+  const tick=()=>{if(!this.pad)return;const t=c.currentTime+.05,chord=prog[Math.floor(step/8)%4];
+   const o=c.createOscillator();o.type='triangle';o.frequency.value=root*chord*(step%2?1.5:1)*(step%4===3?2:1);const e=c.createGain();e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(.35,t+.01);e.gain.exponentialRampToValueAtTime(.0001,t+beat*.45);o.connect(e).connect(g);o.start(t);o.stop(t+beat*.5);
+   if(step%2===0){const b=c.createOscillator();b.type='sine';b.frequency.value=root*chord/2;const be=c.createGain();be.gain.setValueAtTime(.0001,t);be.gain.exponentialRampToValueAtTime(.6,t+.01);be.gain.exponentialRampToValueAtTime(.0001,t+beat*.9);b.connect(be).connect(g);b.start(t);b.stop(t+beat)}
+   if(step%4===2){const s=c.createBufferSource();s.buffer=this.noise;const hf=c.createBiquadFilter();hf.type='highpass';hf.frequency.value=6000;const he=c.createGain();he.gain.setValueAtTime(.12,t);he.gain.exponentialRampToValueAtTime(.0001,t+.05);s.connect(hf).connect(he).connect(g);s.start(t);s.stop(t+.06)}
+   step++};
+  this.pad={g,iv:setInterval(tick,beat/2*1000)};tick()},
+ padOff(){if(!this.pad)return;const p=this.pad,c=this.ctx;this.pad=null;clearInterval(p.iv);p.g.gain.cancelScheduledValues(c.currentTime);p.g.gain.setValueAtTime(p.g.gain.value,c.currentTime);p.g.gain.linearRampToValueAtTime(0,c.currentTime+.3)},
+ duck(on){if(this.pad)this.pad.g.gain.setTargetAtTime(on?.025:.06,this.ctx.currentTime,.08)},
+ play(buf,off=0){if(!this.ctx)return;const s=this.ctx.createBufferSource();s.buffer=buf;s.connect(this.master);s.start(0,Math.max(0,off));this.srcs.push(s);s.onended=()=>{this.srcs=this.srcs.filter(x=>x!==s)};return s},
+ stopAll(){(this.srcs||[]).forEach(s=>{try{s.stop()}catch(e){}});this.srcs=[]}
+};
+
+/* ============ free AI voice (Kokoro, runs in the browser) ============ */
+/* Indian name pronunciation: romanised Indian names -> Indian phonemes */
+/* Kannada helpers: place-name dictionary, IPA -> Kannada script, Kannada script -> IPA */
+const KN_DICT={hampi:'ಹಂಪಿ',hampe:'ಹಂಪೆ',karnataka:'ಕರ್ನಾಟಕ',vijayanagara:'ವಿಜಯನಗರ',vijayanagar:'ವಿಜಯನಗರ',tungabhadra:'ತುಂಗಭದ್ರಾ',krishnadevaraya:'ಕೃಷ್ಣದೇವರಾಯ',virupaksha:'ವಿರೂಪಾಕ್ಷ',vittala:'ವಿಠ್ಠಲ',vitthala:'ವಿಠ್ಠಲ',harihara:'ಹರಿಹರ',bukka:'ಬುಕ್ಕ',hoysala:'ಹೊಯ್ಸಳ',hoysalas:'ಹೊಯ್ಸಳರು',chalukya:'ಚಾಲುಕ್ಯ',chalukyas:'ಚಾಲುಕ್ಯರು',rashtrakuta:'ರಾಷ್ಟ್ರಕೂಟ',rashtrakutas:'ರಾಷ್ಟ್ರಕೂಟರು',kadamba:'ಕದಂಬ',kadambas:'ಕದಂಬರು',ganga:'ಗಂಗ',badami:'ಬಾದಾಮಿ',aihole:'ಐಹೊಳೆ',pattadakal:'ಪಟ್ಟದಕಲ್ಲು',belur:'ಬೇಲೂರು',halebidu:'ಹಳೇಬೀಡು',halebid:'ಹಳೇಬೀಡು',shravanabelagola:'ಶ್ರವಣಬೆಳಗೊಳ',mysore:'ಮೈಸೂರು',mysuru:'ಮೈಸೂರು',bangalore:'ಬೆಂಗಳೂರು',bengaluru:'ಬೆಂಗಳೂರು',hosapete:'ಹೊಸಪೇಟೆ',hospet:'ಹೊಸಪೇಟೆ',kampili:'ಕಂಪಿಲಿ',anegundi:'ಆನೆಗೊಂದಿ',kishkindha:'ಕಿಷ್ಕಿಂಧಾ',pampa:'ಪಂಪಾ',hemakuta:'ಹೇಮಕೂಟ',matanga:'ಮಾತಂಗ',achyutaraya:'ಅಚ್ಯುತರಾಯ',devaraya:'ದೇವರಾಯ',tipu:'ಟಿಪ್ಪು',hyder:'ಹೈದರ್',wadiyar:'ಒಡೆಯರ್',wodeyar:'ಒಡೆಯರ್',kittur:'ಕಿತ್ತೂರು',chennamma:'ಚೆನ್ನಮ್ಮ',bijapur:'ಬಿಜಾಪುರ',vijayapura:'ವಿಜಯಪುರ',bidar:'ಬೀದರ್',gulbarga:'ಗುಲ್ಬರ್ಗಾ',kalaburagi:'ಕಲಬುರಗಿ',dharwad:'ಧಾರವಾಡ',hubli:'ಹುಬ್ಬಳ್ಳಿ',hubballi:'ಹುಬ್ಬಳ್ಳಿ',belgaum:'ಬೆಳಗಾಂ',belagavi:'ಬೆಳಗಾವಿ',mangalore:'ಮಂಗಳೂರು',mangaluru:'ಮಂಗಳೂರು',udupi:'ಉಡುಪಿ',shimoga:'ಶಿವಮೊಗ್ಗ',shivamogga:'ಶಿವಮೊಗ್ಗ',chitradurga:'ಚಿತ್ರದುರ್ಗ',kodagu:'ಕೊಡಗು',coorg:'ಕೊಡಗು',madikeri:'ಮಡಿಕೇರಿ',kaveri:'ಕಾವೇರಿ',cauvery:'ಕಾವೇರಿ',krishna:'ಕೃಷ್ಣಾ',malaprabha:'ಮಲಪ್ರಭಾ',deccan:'ಡೆಕ್ಕನ್',bahmani:'ಬಹಮನಿ',raichur:'ರಾಯಚೂರು',talikota:'ತಾಳಿಕೋಟೆ',bellary:'ಬಳ್ಳಾರಿ',ballari:'ಬಳ್ಳಾರಿ',kannada:'ಕನ್ನಡ',telugu:'ತೆಲುಗು',tamil:'ತಮಿಳು',sanskrit:'ಸಂಸ್ಕೃತ',ramayana:'ರಾಮಾಯಣ',mahabharata:'ಮಹಾಭಾರತ',puranas:'ಪುರಾಣಗಳು',shiva:'ಶಿವ',parvati:'ಪಾರ್ವತಿ',vishnu:'ವಿಷ್ಣು',rama:'ರಾಮ',hanuman:'ಹನುಮಾನ್',lakshmi:'ಲಕ್ಷ್ಮಿ',narasimha:'ನರಸಿಂಹ',ganesha:'ಗಣೇಶ',mahanavami:'ಮಹಾನವಮಿ',dasara:'ದಸರಾ',hazara:'ಹಜಾರ',kamalapura:'ಕಮಲಾಪುರ',sangama:'ಸಂಗಮ',saluva:'ಸಾಳುವ',tuluva:'ತುಳುವ',aravidu:'ಅರವೀಡು',vidyaranya:'ವಿದ್ಯಾರಣ್ಯ',sringeri:'ಶೃಂಗೇರಿ',basavanna:'ಬಸವಣ್ಣ',pulakeshi:'ಪುಲಕೇಶಿ',pulakeshin:'ಪುಲಕೇಶಿನ್',vishnuvardhana:'ವಿಷ್ಣುವರ್ಧನ',mughal:'ಮೊಘಲ್',mughals:'ಮೊಘಲರು',akbar:'ಅಕ್ಬರ್',babur:'ಬಾಬರ್',humayun:'ಹುಮಾಯೂನ್',aurangzeb:'ಔರಂಗಜೇಬ್',jahangir:'ಜಹಾಂಗೀರ್',shah:'ಷಾ',jahan:'ಜಹಾನ್',panipat:'ಪಾಣಿಪತ್',delhi:'ದೆಹಲಿ',agra:'ಆಗ್ರಾ',chola:'ಚೋಳ',cholas:'ಚೋಳರು',thanjavur:'ತಂಜಾವೂರು',rajaraja:'ರಾಜರಾಜ',rajendra:'ರಾಜೇಂದ್ರ',maratha:'ಮರಾಠ',marathas:'ಮರಾಠರು',shivaji:'ಶಿವಾಜಿ',tughlaq:'ತುಘಲಕ್',khalji:'ಖಿಲ್ಜಿ',alauddin:'ಅಲ್ಲಾವುದ್ದೀನ್',muhammad:'ಮುಹಮ್ಮದ್',ibrahim:'ಇಬ್ರಾಹಿಂ',lodi:'ಲೋದಿ',sultan:'ಸುಲ್ತಾನ್',sultanate:'ಸುಲ್ತಾನರ',kakatiya:'ಕಾಕತೀಯ',dvarasamudra:'ದ್ವಾರಸಮುದ್ರ',andhra:'ಆಂಧ್ರ',pradesh:'ಪ್ರದೇಶ',hindu:'ಹಿಂದೂ',jain:'ಜೈನ',india:'ಇಂಡಿಯಾ',indian:'ಇಂಡಿಯನ್',bhima:'ಭೀಮ',kalinga:'ಕಳಿಂಗ',ashoka:'ಅಶೋಕ',maurya:'ಮೌರ್ಯ',gupta:'ಗುಪ್ತ'};
+const KV={'a':['ಅ',''],'ə':['ಅ',''],'ʌ':['ಅ',''],'ɐ':['ಅ',''],'ɑ':['ಆ','ಾ'],'ɑː':['ಆ','ಾ'],'ɒ':['ಆ','ಾ'],'ɔ':['ಆ','ಾ'],'ɔː':['ಆ','ಾ'],'æ':['ಆ','್ಯಾ'],'ɪ':['ಇ','ಿ'],'i':['ಇ','ಿ'],'ᵻ':['ಇ','ಿ'],'ɨ':['ಇ','ಿ'],'iː':['ಈ','ೀ'],'ʊ':['ಉ','ು'],'u':['ಉ','ು'],'uː':['ಊ','ೂ'],'e':['ಎ','ೆ'],'ɛ':['ಎ','ೆ'],'eː':['ಏ','ೇ'],'eɪ':['ಏ','ೇ'],'o':['ಒ','ೊ'],'oː':['ಓ','ೋ'],'oʊ':['ಓ','ೋ'],'əʊ':['ಓ','ೋ'],'aɪ':['ಐ','ೈ'],'ɛː':['ಐ','ೈ'],'aʊ':['ಔ','ೌ'],'ɔɪ':['ಆಯ್','ಾಯ್'],'ɜː':['ಅರ್','ರ್'],'ɜ':['ಅರ್','ರ್'],'ɚ':['ಅರ್','ರ್'],'ɝ':['ಅರ್','ರ್'],'ɪə':['ಇಯ','ಿಯ'],'eə':['ಏರ್','ೇರ್'],'ʊə':['ಉವ','ುವ'],'ɑːɹ':['ಆರ್','ಾರ್'],'ɔːɹ':['ಆರ್','ಾರ್']};
+const KC={'p':'ಪ','b':'ಬ','ʈ':'ಟ','ɖ':'ಡ','k':'ಕ','ɡ':'ಗ','g':'ಗ','f':'ಫ','v':'ವ','ʋ':'ವ','w':'ವ','θ':'ಥ','ð':'ದ','s':'ಸ','z':'ಜ','ʃ':'ಶ','ʂ':'ಷ','ʒ':'ಷ','h':'ಹ','x':'ಖ','m':'ಮ','n':'ನ','ɳ':'ಣ','ɲ':'ಞ','l':'ಲ','ɫ':'ಲ','ɭ':'ಳ','ɹ':'ರ','r':'ರ','j':'ಯ','ʧ':'ಚ','tʃ':'ಚ','ʤ':'ಜ','dʒ':'ಜ','ɻ':'ಳ','pʰ':'ಫ','bʰ':'ಭ','tʰ':'ಥ','dʰ':'ಧ','kʰ':'ಖ','ɡʰ':'ಘ','ʧʰ':'ಛ','ʤʰ':'ಝ','ʈʰ':'ಠ','ɖʰ':'ಢ'};
+function ipaToKn(ipa,eng){const s=ipa.replace(/[ˈˌ.,!?;:"“”«»()\-]/g,'');const VK=Object.keys(KV).sort((a,b)=>b.length-a.length),CK=Object.keys(KC).concat(['t','d','ɾ','ŋ']).sort((a,b)=>b.length-a.length);const seg=[];let i=0;
+ while(i<s.length){let v=VK.find(k=>s.startsWith(k,i));if(v){seg.push({v});i+=v.length;continue}let c=CK.find(k=>s.startsWith(k,i));if(c){i+=c.length;let gem=false;if(s[i]==='ː'){gem=true;i++}seg.push({c,gem});continue}i++}
+ const L=c=>c==='t'?(eng?'ಟ':'ತ'):c==='d'?(eng?'ಡ':'ದ'):c==='ɾ'?(eng?'ಟ':'ರ'):KC[c];
+ let o='',prevV=null;
+ for(let k=0;k<seg.length;k++){const g=seg[k],nx=seg[k+1];
+  if(g.v){const [ind]=KV[g.v];if(prevV){const glide=/[iɪeɛaɪ]$/.test(prevV)||prevV==='aɪ'||prevV==='eɪ'?'ಯ':'ವ';o+=glide+KV[g.v][1]}else o+=g.v==='æ'?'ಆ':ind;prevV=g.v;continue}
+  prevV=null;const c=g.c;
+  if((c==='n'||c==='m'||c==='ŋ')&&nx&&nx.c&&!['j','ɹ','r','l','w','h'].includes(nx.c)){o+='ಂ';continue}
+  if(c==='ŋ'){o+='ಂಗ';if(!(nx&&nx.v)){o+='್'}else{o+=KV[nx.v][1];prevV=nx.v;k++}continue}
+  let L1=c==='z'&&!(nx&&nx.v)?'ಸ':L(c);if(!L1)continue;if(g.gem)L1=L1+'್'+L1;
+  if(nx&&nx.v){o+=L1+KV[nx.v][1];prevV=nx.v;k++}else o+=L1+'್'}
+ return o}
+const KN2I={c:{'ಕ':'k','ಖ':'kʰ','ಗ':'ɡ','ಘ':'ɡʰ','ಙ':'ŋ','ಚ':'ʧ','ಛ':'ʧʰ','ಜ':'ʤ','ಝ':'ʤʰ','ಞ':'ɲ','ಟ':'ʈ','ಠ':'ʈʰ','ಡ':'ɖ','ಢ':'ɖʰ','ಣ':'ɳ','ತ':'t','ಥ':'tʰ','ದ':'d','ಧ':'dʰ','ನ':'n','ಪ':'p','ಫ':'pʰ','ಬ':'b','ಭ':'bʰ','ಮ':'m','ಯ':'j','ರ':'ɾ','ಲ':'l','ವ':'ʋ','ಶ':'ʃ','ಷ':'ʂ','ಸ':'s','ಹ':'h','ಳ':'l','ೞ':'l'},v:{'ಅ':'ʌ','ಆ':'ɑː','ಇ':'i','ಈ':'iː','ಉ':'u','ಊ':'uː','ಋ':'ɾu','ಎ':'e','ಏ':'eː','ಐ':'ʌi','ಒ':'o','ಓ':'oː','ಔ':'ʌu'},s:{'ಾ':'ɑː','ಿ':'i','ೀ':'iː','ು':'u','ೂ':'uː','ೃ':'ɾu','ೆ':'e','ೇ':'eː','ೈ':'ʌi','ೊ':'o','ೋ':'oː','ೌ':'ʌu'}};
+function knToIPA(t){let o='';const ch=[...t];for(let i=0;i<ch.length;i++){const x=ch[i],n=ch[i+1];if(KN2I.c[x]){o+=KN2I.c[x];if(n==='್'){i++}else if(KN2I.s[n]){o+=KN2I.s[n];i++}else o+='ʌ'}else if(KN2I.v[x])o+=KN2I.v[x];else if(x==='ಂ'){const nc=KN2I.c[n]||'';o+=/^[pbm]/.test(nc)?'m':/^[kɡ]/.test(nc)?'ŋ':/^[ʈɖɳ]/.test(nc)?'ɳ':nc?'n':'m'}else if(x==='ಃ')o+='h';else if(/\s/.test(x))o+=' '}return'ˈ'+o.trim()}
+const KARRX=/\b(Karnataka|Kannada|Hampi|Vijayanagara|Hoysala|Chalukya|Mysore|Mysuru|Bangalore|Bengaluru|Kadamba|Rashtrakuta|Badami|Belur|Halebidu|Tungabhadra|Kodagu|Coorg|Udupi|Mangalore|Hubli|Dharwad|Bijapur|Tipu|Wadiyar|Kittur)\b/g;
+function karnatakaCtx(){if(STATE.mode!=='topic'||!STATE.T)return false;const T=STATE.T;if(T._kar==null)T._kar=(T.parts.map(p=>p.s.join(' ')).join(' ').match(KARRX)||[]).length>=3;return T._kar}
+const knName=w=>{const l=w.toLowerCase().replace(/['’]s$/,'');return Object.prototype.hasOwnProperty.call(KN_DICT,l)?KN_DICT[l]:null};
+const KN_RX=/[\u0C80-\u0CFF]/;
+const IND_SKIP=new Set('india indian indians america american europe european africa asia asian russia russian china chinese persia persian portugal portuguese britain british english england france french germany german italy italian spain spanish japan japanese korea canada australia london paris rome roman greece greek christian christians muslim muslims islam islamic god gods unesco september october november december january february march april may june july august monday sunday allied allies axis soviet nazi poland polish hitler atlantic pacific delhi beijing mongol mongols turkic afghanistan arabia arab arabs egypt egyptian ottoman dutch'.split(' '));
+const COMMONW=new Set('the a an in it this was of from to and by is are were he she they his her its their after during when while however although according today later there some many most one both several under following between since despite before other over early each first second third new old great king queen emperor empire capital river temple battle kingdom group monuments heritage site world sultan fort army war city state north south east west central last time next part welcome follow did you know under minute story today chapter episode victory defeat'.split(' '));
+const ENGW=/(ck|tz|sch|ea|oa|ie|ue|wr|wh|qu|ght|tion|sion|ous|ians?|ism|ists?|ment|ness|ing|ers|ed|ly|ful|less|[^aeiou]y)$|^(wh|wr|kn)|ck|tz|sch|ght|oo[kt]|ow|aw|ew/i;
+function indicIPA(w){let l=w.toLowerCase().replace(/[^a-z]/g,''),o='',i=0;const R=[['chh','ʧʰ'],['ksh','kʂ'],['aa','ɑː'],['ee','iː'],['ii','iː'],['oo','uː'],['uu','uː'],['ai','ɛː'],['au','ɔː'],['ei','eː'],['ou','oː'],['ch','ʧ'],['kh','kʰ'],['gh','ɡʰ'],['bh','bʰ'],['dh','dʰ'],['th','tʰ'],['jh','ʤʰ'],['ph','pʰ'],['sh','ʃ'],['zh','ɻ'],['ng','ŋɡ'],['nk','ŋk'],['ll','lː'],['tt','ʈː'],['dd','ɖː'],['pp','pː'],['kk','kː'],['nn','nː'],['mm','mː'],['a',null],['i',null],['u',null],['e','eː'],['o','oː'],['k','k'],['g','ɡ'],['j','ʤ'],['t','t'],['d','d'],['n','n'],['m','m'],['y','j'],['r','ɾ'],['l','l'],['v','ʋ'],['w','ʋ'],['s','s'],['h','h'],['f','f'],['z','z'],['q','k'],['x','ks'],['c','k'],['p','p'],['b','b']];
+ while(i<l.length){const r=R.find(([k])=>l.startsWith(k,i));if(!r){i++;continue}const fin=i+r[0].length>=l.length;let p=r[1];if(p===null)p=r[0]==='a'?(fin?'ɑː':'ə'):r[0]==='i'?(fin?'iː':'ɪ'):(fin?'uː':'ʊ');o+=p;i+=r[0].length}return'ˈ'+o}
+function lowerVocab(){if(STATE.mode==='topic'&&STATE.T){const T=STATE.T;if(!T._low){T._low=new Set();T.parts.forEach(p=>p.s.forEach(x=>(x.match(/\b[a-z][a-z'’-]+\b/g)||[]).forEach(w=>T._low.add(w))))}return T._low}return null}
+function isIndianName(w){if(!STATE.indic||!indianCtx()||w.length<3||!/^[A-Z][a-z]+(?:['’]s)?$/.test(w))return false;const b=w.replace(/['’]s$/,''),l=b.toLowerCase();if(IND_SKIP.has(l)||COMMONW.has(l)||ENGW.test(b))return false;const low=lowerVocab();if(low)return!low.has(l);return(' '+$('#city').value+' '+$('#founder').value+' ').toLowerCase().includes(' '+l+' ')}
+function pronFixes(){const m=new Map();$('#pronFix').value.split('\n').forEach(ln=>{const i=ln.indexOf('=');if(i>0){const w=ln.slice(0,i).trim().toLowerCase(),v=ln.slice(i+1).trim();if(w&&v)m.set(w,KN_RX.test(v)?{kn:v}:/^\/.*\/$/.test(v)?{ipa:v.slice(1,-1)}:{say:v.replace(/-/g,' ')})}});return m}
+async function phonemesFor(text,lang){const fixes=pronFixes(),toks=text.replace(/([A-Za-z])-([A-Z])/g,'$1 $2').split(/(\s+)/),out=[];let buf='';const flush=async()=>{if(buf.trim())out.push(await VOICE.ph(buf,lang));buf=''};
+ for(const t of toks){const m=t.match(/^([("“]*)([A-Za-z][A-Za-z'’]*)([^A-Za-z]*)$/);if(m){const w=m[2],fx=fixes.get(w.toLowerCase().replace(/['’]s$/,''));const tail=(m[3]||'').replace(/[^,.;:!?]/g,'');
+   if(fx){await flush();out.push((fx.kn?knToIPA(fx.kn):fx.ipa||await VOICE.ph(fx.say,lang)).replace(/[.!?]$/,'')+tail);continue}
+   const kd=STATE.indic&&indianCtx()&&/^[A-Z]/.test(w)&&knName(w);if(kd){await flush();out.push(knToIPA(kd)+(/['’]s$/.test(w)?'z':'')+tail);continue}
+   if(isIndianName(w)){await flush();out.push(indicIPA(w.replace(/['’]s$/,''))+(/['’]s$/.test(w)?'z':'')+tail);continue}}
+  buf+=t}
+ await flush();return out.join(' ').replace(/\s+/g,' ').trim()}
+/* English narration -> Kannada script, so the native Kannada voice reads it with a Kannada accent */
+const KN_WC=new Map();
+async function kannadaWord(w){const l=w.toLowerCase();if(KN_WC.has(l))return KN_WC.get(l);const ph=await VOICE.ph(w,'a');const k=ph.split(/\s+/).map(x=>ipaToKn(x,true)).filter(Boolean).join(' ');KN_WC.set(l,k);return k}
+async function kannadaText(text){const fixes=pronFixes(),out=[];
+ for(const t of text.replace(/[–—]/g,' to ').replace(/([A-Za-z])-([A-Z])/g,'$1 $2').split(/\s+/)){if(!t)continue;if(KN_RX.test(t)&&!/[A-Za-z]/.test(t)){const kt=t.replace(/[^\u0C80-\u0CFF]/g,''),tl=/[.;:!?।]$/.test(t)?'.':/,$/.test(t)?',':'';if(kt)out.push(kt+tl);continue}const m=t.match(/^[("“'‘]*([A-Za-z0-9][A-Za-z0-9'’-]*)(.*)$/);if(!m){if(/[,.;:!?]/.test(t))out.push(',');continue}
+  const w=m[1].replace(/['’]$/,''),tail=/[.;:!?]/.test(m[2])?'.':/,/.test(m[2])?',':'',b=w.replace(/['’]s$/,''),fx=fixes.get(b.toLowerCase());let k;
+  if(fx)k=fx.kn||(fx.ipa?ipaToKn(fx.ipa,false):await kannadaWord(fx.say));
+  else if(knName(w))k=knName(w)+(/['’]s$/.test(w)?'ನ':'');
+  else if(/^\d/.test(w))k=await kannadaWord(w);
+  else if(isIndianName(w))k=ipaToKn(indicIPA(b),false)+(/['’]s$/.test(w)?'ನ':'');
+  else k=await kannadaWord(w);
+  out.push(k+tail)}
+ return out.join(' ')}
+const VOICE={tts:null,loading:null,cache:new Map(),job:0,
+ key(text,v){return v+'|'+STATE.rate+'|'+(STATE.indic?1:0)+'|'+hash($('#pronFix').value)+'|'+text},
+ mod(){if(!this._mod){this._mod=(async()=>{const U='https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js';let m=null;try{const src=await (await fetch(U)).text();const pat='export{Ef as KokoroTTS,';if(src.includes(pat)&&src.includes('async function df(e,A="a",t=!0)')){const bu=URL.createObjectURL(new Blob([src.split('import.meta.url').join(JSON.stringify(U)).replace(pat,'export{df as phonemizeK,Ef as KokoroTTS,')],{type:'text/javascript'}));m=await import(bu)}}catch(e){console.warn('Indian pronunciation unavailable',e);m=null}if(!m)m=await import(U);this.ph=m.phonemizeK||null;return m})();this._mod.catch(()=>{this._mod=null})}return this._mod},
+ load(onp){if(this.tts)return Promise.resolve(this.tts);if(!this.loading){this.loading=(async()=>{const m=await this.mod();const tts=await m.KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm',progress_callback:p=>{if(p&&p.status==='progress'&&/onnx/.test(p.file||''))onp&&onp(p.progress||0)}});this.tts=tts;return tts})();this.loading.catch(()=>{this.loading=null})}return this.loading},
+ loadKn(onp){if(this.kn)return Promise.resolve(this.kn);if(!this.knLoading){this.knLoading=(async()=>{const [T]=await Promise.all([import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js'),this.mod()]);if(!this.ph)throw new Error('Kannada needs the phonemizer');const R='bernettorlando/mms-tts-kan-ONNX-q8';const tok=await T.AutoTokenizer.from_pretrained(R);const model=await T.VitsModel.from_pretrained(R,{dtype:'q8',device:'wasm',progress_callback:p=>{if(p&&p.status==='progress'&&/onnx/.test(p.file||''))onp&&onp(p.progress||0)}});this.kn={tok,model};return this.kn})();this.knLoading.catch(()=>{this.knLoading=null})}return this.knLoading},
+ async knSay(text){const kn=await kannadaText(text),sr=16000,parts=[];for(const c of kn.split(/[,.]/).map(x=>x.replace(/[^\u0C80-\u0CFF\s]/g,'').replace(/\s+/g,' ').trim()).filter(Boolean)){const o=await this.kn.model(this.kn.tok(c));parts.push(o.waveform.data,new Float32Array(Math.round(sr*.18)))}let n=0;parts.forEach(p=>n+=p.length);const audio=new Float32Array(Math.max(n,1));let o=0;parts.forEach(p=>{audio.set(p,o);o+=p.length});return{audio,sampling_rate:sr,kn}},
+ async make(text,v){const k=this.key(text,v);if(this.cache.has(k))return this.cache.get(k);let a;
+  if(v==='kn_native')a=await this.knSay(text);else
+  if(this.ph&&(v[0]==='h'||STATE.indic||$('#pronFix').value.trim())){const ph=await phonemesFor(text,v[0]==='a'?'a':'b');const {input_ids}=this.tts.tokenizer(ph,{truncation:true});a=await this.tts.generate_from_ids(input_ids,{voice:v,speed:STATE.rate})}
+  else a=await this.tts.generate(text,{voice:v[0]==='h'?'bm_george':v,speed:STATE.rate});AC.init();const sr=a.sampling_rate,raw=a.audio;let end=raw.length;while(end>sr*.2&&Math.abs(raw[end-1])<.004)end--;const data=raw.subarray(0,Math.min(raw.length,end+Math.round(sr*.08)));
+  const buf=AC.ctx.createBuffer(1,data.length,sr);buf.copyToChannel(data,0);const hop=Math.round(sr/30),amp=new Float32Array(Math.ceil(data.length/hop));let mx=1e-6;for(let f=0;f<amp.length;f++){let s=0;for(let j=f*hop;j<Math.min(data.length,(f+1)*hop);j++)s+=data[j]*data[j];amp[f]=Math.sqrt(s/hop);mx=Math.max(mx,amp[f])}for(let f=0;f<amp.length;f++)amp[f]=clamp(amp[f]/mx*1.3);
+  const o={buf,amp,dur:buf.duration};this.cache.set(k,o);return o}
+};
+function setVStat(msg,p){$$('.vstat').forEach(e=>{e.querySelector('.vs').textContent=msg;e.querySelector('.bar i').style.width=(p==null?0:Math.round(p*100))+'%';e.querySelector('.bar').style.visibility=p==null?'hidden':'visible'})}
+async function voiceJob(){
+ const job=++VOICE.job;const V=STATE.V;{const l0=(STATE.lines||[]).find(l=>!l.hero.voice)||(STATE.lines||[])[0];const v=l0&&lineVoice(l0,V);const nm=v&&([...IVOICES,...KVOICES].find(x=>x[0]===v)||[v,v])[1];$('#voiceHint').textContent=isKn()&&STATE.voice!=='none'&&!isBrowserVoice(STATE.voice)?'ಕನ್ನಡ narration: the native ಕನ್ನಡ voice reads every line.':STATE.voice==='kn_native'?'ಕನ್ನಡ voice: reads the English story with a Kannada accent and says every place name exactly as in Kannada.':STATE.voice==='auto'&&nm?`Auto picked: ${nm}${indianCtx()?' (Indian topic detected)':''}${karnatakaCtx()?' · Karnataka topic: try the ಕನ್ನಡ voice':''}`:''}const need=[];[...STATE.lines,...STATE.sLines].forEach(l=>{const sp=spoken(l.text),v=lineVoice(l,V);if(v&&!VOICE.cache.has(VOICE.key(sp,v))&&!need.some(n=>n.sp===sp&&n.v===v))need.push({sp,v})});
+ if(isBrowserVoice(STATE.voice)){setVStat('⚡ Browser voice: instant preview. Recordings are saved without it. Pick a free AI voice to include the voice.',null);return}
+ if(STATE.voice==='none'){setVStat('🔇 No voice: music and sound effects only.',null);return}
+ if(!need.length){setVStat('🎙 Free AI voice ready ✓ It is saved in your recording.',1);return}
+ try{
+  if(need.some(n=>n.v==='kn_native')&&!VOICE.kn){setVStat('⬇ Loading the free Kannada voice (one-time download, about 40 MB)…',0);await VOICE.loadKn(p=>{if(job===VOICE.job)setVStat(`⬇ Loading the free Kannada voice… ${Math.round(p)}%`,p/100)})}
+  if(need.some(n=>n.v!=='kn_native')&&!VOICE.tts){setVStat('⬇ Loading the free AI voice (one-time download, about 90 MB)…',0);await VOICE.load(p=>{if(job===VOICE.job)setVStat(`⬇ Loading the free AI voice… ${Math.round(p)}%`,p/100)})}
+  for(let k=0;k<need.length;k++){if(job!==VOICE.job)return;setVStat(`🎙 Recording voice line ${k+1} of ${need.length}…`,k/need.length);await new Promise(r=>setTimeout(r,20));await VOICE.make(need[k].sp,need[k].v)}
+  if(job!==VOICE.job)return;rebuildFilms();setVStat('🎙 Free AI voice ready ✓ It is saved in your recording.',1);toast('Voice ready ✓ Press play');
+ }catch(e){console.error(e);setVStat('⚠ The AI voice could not load (it needs internet). Using the browser voice for preview.',null);STATE.voiceFail=true}
+}
+
+/* ============ player ============ */
+const PLAYERS=[];
+class Player{
+ constructor(root,kind){this.root=root;this.kind=kind;this.cv=root.querySelector('canvas');this.t=0;this.playing=false;PLAYERS.push(this);const q=s=>root.querySelector(s);
+  this.btn=q('.play');this.seekEl=q('.seek');this.tm=q('.tm');this.big=q('.bigplay');this.recBtn=q('.rec');
+  this.btn.onclick=()=>this.playing?this.pause():this.play();this.big.onclick=()=>this.play();this.cv.onclick=()=>this.playing?this.pause():this.play();
+  this.seekEl.oninput=()=>this.F&&this.seek(this.seekEl.value/1000*this.F.duration);this.recBtn.onclick=()=>this.recorder?this.stopRec():this.record();
+  q('.capsOn').onchange=()=>this.draw();q('.musOn').onchange=()=>{if(!q('.musOn').checked)AC.padOff();else if(this.playing)AC.padOn(this.F.style)}}
+ opt(s){return this.root.querySelector(s).checked}
+ load(F,keep){const was=this.playing;this.pause();this.F=F;if(!keep){this.t=0;this.started=false;this.big.style.display=''}this.t=Math.min(this.t,F.duration);this.draw(this.started?undefined:Math.min(F.lines[0].end-.3,2.2))}
+ draw(at){if(!this.F)return;render(this.cv,this.F,at??this.t,{caps:this.opt('.capsOn')});this.tm.textContent=fmtT(this.t)+' / '+fmtT(this.F.duration);this.seekEl.value=Math.round(this.t/this.F.duration*1000);this.onTime&&this.onTime(sceneAt(this.F,this.t))}
+ play(){if(!this.F)return;PLAYERS.forEach(p=>p!==this&&p.playing&&p.pause());AC.init();AC.ctx&&AC.ctx.resume();if(this.t>=this.F.duration-.05)this.t=0;this.playing=true;this.started=true;this.big.style.display='none';this.btn.textContent='❚❚ Pause';this.t0=performance.now()-this.t*1000;this.lastT=this.t-.001;
+  const i=sceneAt(this.F,this.t),l=this.F.lines[i];this.spoke=i-1;if(this.t>l.start+.05&&this.t<l.end){this.spoke=i;this.voiceLine(l,this.t-l.start)}
+  if(this.opt('.musOn'))AC.padOn(this.F.style);requestAnimationFrame(()=>this.loop())}
+ pause(){this.playing=false;this.btn.textContent='▶ Play';if('speechSynthesis'in window)speechSynthesis.cancel();AC.stopAll&&AC.ctx&&AC.stopAll();AC.padOff()}
+ seek(t){const was=this.playing;if(was)this.pause();this.t=clamp(t,0,this.F.duration);this.started=true;this.big.style.display='none';this.draw();if(was)this.play()}
+ voiceLine(l,off=0){if(l.audio){AC.play(l.audio.buf,off);AC.duck(true);setTimeout(()=>AC.duck(false),(l.audio.dur-off)*1000)}else if(STATE.voice!=='none'&&'speechSynthesis'in window&&off<.3){const u=new SpeechSynthesisUtterance(l.spoken);const pv=FPITCH[STATE.fk]||[1,1];u.pitch=l.hero.voice==='exp'?.85:l.hero.voice==='char'?1.2:pv[0];u.rate=pv[1]*STATE.rate;const all=speechSynthesis.getVoices(),vs=all.filter(v=>/^en/i.test(v.lang)),inV=all.filter(v=>/en[-_]IN/i.test(v.lang));const pref=(STATE.voice==='browser-in'||(STATE.voice!=='browser'&&indianCtx()))&&(inV.find(v=>/natural|online/i.test(v.name))||inV[0])||vs.find(v=>/natural|neural|online/i.test(v.name))||vs.find(v=>/Google/.test(v.name))||vs[0];if(pref)u.voice=pref;speechSynthesis.speak(u)}}
+ loop(){if(!this.playing)return;const F=this.F;this.t=(performance.now()-this.t0)/1000;
+  for(const e of F.ev)if(e.t>this.lastT&&e.t<=this.t){const f=AC[e.k];f&&f.call(AC)}
+  F.lines.forEach((l,i)=>{if(i>this.spoke&&this.t>=l.start&&this.lastT<l.start+.4){this.spoke=i;this.voiceLine(l,this.t-l.start)}});
+  this.lastT=this.t;if(this.t>=F.duration){this.t=F.duration;this.draw();this.pause();if(this.recorder)this.stopRec();return}this.draw();requestAnimationFrame(()=>this.loop())}
+ record(){
+  if(!window.MediaRecorder||!this.cv.captureStream){alert('Recording needs Chrome or Edge.');return}
+  const ai=!isBrowserVoice(STATE.voice)&&STATE.voice!=='none';const missing=this.F.lines.some(l=>l.voice&&!l.audio);
+  if(ai&&missing&&!confirm('The free AI voice is not ready yet, so this recording will have no voice. Record anyway?'))return;
+  if(isBrowserVoice(STATE.voice)&&!confirm('The browser voice cannot be saved in the file. Pick a free AI voice to include it. Record without voice?'))return;
+  AC.init();AC.ctx.resume();const stream=this.cv.captureStream(30);AC.rec.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
+  const types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'];const mime=types.find(x=>MediaRecorder.isTypeSupported(x))||'';
+  const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8e6}:{});const ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  const vOn=STATE.voice;rec.onstop=()=>{const ext=(rec.mimeType||mime).includes('mp4')?'mp4':'webm';download(`${slug(STATE.V.biz)}-${STATE.V.series?'ep'+STATE.V.epN+'-':''}${this.kind}.${ext}`,new Blob(ch,{type:(rec.mimeType||mime||'video/webm').split(';')[0]}));toast('Saved '+ext.toUpperCase());this.recBtn.textContent='⏺ Record MP4';this.recBtn.classList.remove('rec-on')};
+  this.recorder=rec;this.pause();this.t=0;if(isBrowserVoice(STATE.voice))STATE.voice='none';rec.start(250);this.recBtn.textContent='■ Stop';this.recBtn.classList.add('rec-on');toast('Recording… let it play to the end');setTimeout(()=>{this.play();STATE.voice=vOn},120)}
+ stopRec(){const r=this.recorder;this.recorder=null;if(r&&r.state!=='inactive')r.stop();if(this.playing)this.pause()}
+}
+
+/* ============ series memory ============ */
+const SER={key(){return STATE.mode==='topic'?'cs_topic_'+slug(STATE.T?STATE.T.title:'x'):'cs_series_'+slug($('#biz').value||'x')},
+ get(){try{return JSON.parse(localStorage.getItem(this.key()))}catch(e){return null}},
+ set(o){try{localStorage.setItem(this.key(),JSON.stringify(o))}catch(e){}},
+ ensure(biz){let s=this.get();if(!s){const R=rng(hash(biz+'series'));const ch=makeChar(R);s={name:STATE.mode==='topic'?biz:`${biz} Stories`,ep:0,char:ch,eps:{},used:{hooks:[],titles:[]}};this.set(s)}return s},
+ reset(){try{localStorage.removeItem(this.key())}catch(e){}}};
+
+/* ============ state & UI ============ */
+const STATE={lang:'en',indic:true,mode:'topic',style:'cartoon',fmt:'auto',len:'60',remix:0,img:null,voice:'auto',rate:1,series:false,edits:{}};
+function initUI(){
+ const ns=$('#niche');Object.entries(NICHES).forEach(([k,v])=>ns.add(new Option(v.l,k)));ns.value='bakery';
+ const fm=$('#fmts');Object.entries(FORMATS).forEach(([k,f])=>{const b=document.createElement('button');b.className='fmt'+(k==='auto'?' on':'');b.dataset.k=k;b.textContent=f.n;b.title=f.d;b.onclick=()=>{STATE.fmt=k;STATE.edits={};$$('.fmt').forEach(x=>x.classList.toggle('on',x===b));generate()};fm.appendChild(b)});
+ $$('.sty').forEach(d=>d.onclick=()=>{STATE.style=d.dataset.s;$$('.sty').forEach(x=>x.classList.toggle('on',x===d));generate()});
+ const vs=$('#voice');vs.innerHTML=`<option value="auto">✨ Auto: Indian voice for Indian topics, best voice for each template</option><optgroup label="ಕನ್ನಡ Kannada voice (free AI, saved in your video)"><option value="kn_native">ಕನ್ನಡ · Native Kannada voice (Kannada accent, place names in Kannada)</option></optgroup><optgroup label="🇮🇳 Indian English voices (free AI, saved in your video)">${IVOICES.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</optgroup><optgroup label="US / UK voices (free AI, saved in your video)">${KVOICES.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</optgroup><optgroup label="Other"><option value="browser-in">🇮🇳 Browser Indian English (instant, preview only)</option><option value="browser">⚡ Browser voice (instant, preview only)</option><option value="none">🔇 No voice</option></optgroup>`;
+ $('#indicOn').onchange=e=>{STATE.indic=e.target.checked;generate()};$('#pronFix').onchange=()=>{generate()};
+ vs.onchange=()=>{STATE.voice=vs.value;generate()};
+ $('#rate').onchange=e=>{STATE.rate=+e.target.value;generate()};
+ $$('#len button').forEach(b=>b.onclick=()=>{STATE.len=b.dataset.v;$$('#len button').forEach(x=>x.classList.toggle('on',x===b));generate()});
+ ns.onchange=()=>{placeholders();STATE.edits={};generate()};$('#biz').onchange=()=>{refreshSeriesUI();generate()};
+ $('#topic').onchange=()=>{STATE.edits={};generate()};['city','cta','usp','num','nl','founder','year'].forEach(id=>$('#'+id).onchange=generate);
+ $('#go').onclick=()=>{generate();toast('Generated ✓');showTab('video')};
+ $('#remix').onclick=()=>{STATE.remix++;STATE.edits={};generate();toast('New variation')};
+ $('#seriesOn').onchange=e=>{STATE.series=e.target.checked;$('#seriesBox').classList.toggle('on',STATE.series);if(STATE.series){SER.ensure($('#biz').value.trim()||'Your Business');$('#topic').value=''}refreshSeriesUI();generate()};
+ $('#epNext').onclick=()=>{const s=SER.get();if(!s)return;s.ep++;SER.set(s);$('#topic').value='';STATE.edits={};refreshSeriesUI();generate();toast('Episode '+(s.ep+1))};
+ $('#epPrev').onclick=()=>{const s=SER.get();if(!s||s.ep===0)return;s.ep--;SER.set(s);$('#topic').value=(s.eps[s.ep]&&s.eps[s.ep].typed)||'';STATE.edits={};refreshSeriesUI();generate()};
+ $('#epReset').onclick=()=>{if(!confirm('Reset this series? The episode history and character will be cleared.'))return;SER.reset();SER.ensure($('#biz').value.trim()||'Your Business');refreshSeriesUI();generate()};
+ $('#img').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{STATE.img=im;$('#imgPrev').src=im.src;$('#imgPrev').style.display='block';generate()};im.src=r.result};r.readAsDataURL(f)};
+ $$('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.p));$$('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+ $('#dlJson').onclick=()=>download('script.json',JSON.stringify(skillJSON(),null,1),'application/json');
+ $('#dlSrt').onclick=()=>download(slug(STATE.V.biz)+'-video.srt',srt(STATE.film));$('#dlSrtS').onclick=()=>download(slug(STATE.V.biz)+'-short.srt',srt(STATE.sfilm));
+ $('#dlall').onclick=()=>download(slug(STATE.V.biz)+'-youtube-pack.txt',packText());
+ placeholders();
+}
+function showTab(p){$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.pane').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));if(p!=='video'&&p!=='short')PLAYERS.forEach(x=>x.playing&&x.pause())}
+function placeholders(){const N=NICHES[$('#niche').value];$('#usp').placeholder=N.u;$('#num').placeholder=N.n[0];$('#nl').placeholder=N.n[1];$('#cta').placeholder=cap(N.c)}
+function refreshSeriesUI(){
+ if(!STATE.series)return;const s=SER.get();if(!s)return;const V=readVars(true);const plan=planTopics(V);
+ $('#epName').textContent=`Episode ${s.ep+1} of “${s.name}”`;$('#epPrev').disabled=s.ep===0;
+ $('#serChar').textContent=`Main character: ${s.char.name}`;
+ const n=Math.max(12,s.ep+3);let h='';for(let k=0;k<n;k++){const done=s.eps[k],pl=plan[k%12],tt=done?done.t:(k>=12?pl.t+', part '+(Math.floor(k/12)+1):pl.t);h+=`<div class="ep ${k===s.ep?'cur':''}" data-k="${k}"><span class="s">${done?'✓':k===s.ep?'▶':'·'}</span><span>Ep ${k+1}: ${esc(tcase(tt))}</span></div>`}
+ $('#epList').innerHTML=h;$$('#epList .ep').forEach(e=>e.onclick=()=>{const s2=SER.get();s2.ep=+e.dataset.k;SER.set(s2);$('#topic').value=(s2.eps[s2.ep]&&s2.eps[s2.ep].typed)||'';STATE.edits={};refreshSeriesUI();generate()});
+ const cur=$('#epList .cur');cur&&cur.scrollIntoView({block:'nearest'});
+}
+function readVars(light){
+ const key=$('#niche').value,N=NICHES[key],g=id=>$('#'+id).value.trim();
+ const num=g('num').replace(/[^\d]/g,'')||N.n[0];const biz=g('biz')||'Your Business';
+ const S=STATE.series?SER.ensure(biz):null;
+ const V={key,N,biz,nk:N.nk,aud:N.a,city:g('city'),usp:(g('usp')||N.u).replace(/\.$/,''),num,nl:g('nl')||N.n[1],year:g('year').replace(/[^\d]/g,'').slice(0,4),fn:g('founder')||'the founder',cta:(g('cta')||N.c).replace(/\.$/,'').replace(/^./,ch=>ch.toLowerCase()),p1:N.p[0],p2:N.p[1],b1:N.b[0],b2:N.b[1],st:N.st,ps:N.ps,tips:N.t};
+ V.series=!!S;V.ep=S?S.ep:0;V.epN=V.ep+1;V.alt=V.ep+STATE.remix;
+ V.char=S?S.char:makeChar(rng(hash(biz+key+STATE.remix)));V.C=V.char.name;
+ const er=rng(hash(V.C+'exp'));V.expert={name:'Expert',skin:pick(er,SKIN),hair:pick(er,HAIR),hs:(V.char.hs+1)%3,shirt:'#2D3142',pants:'#2F3E5C',voice:V.char.voice.startsWith('af')?'am_michael':'bf_emma'};
+ V.numF=Number(num).toLocaleString('en-US');V.inCity=V.city?` in ${V.city}`:'';
+ if(light)return V;
+ const plan=planTopics(V);V.plan=plan;const typed=g('topic');const pl=plan[V.ep%12];
+ V.typed=typed;V.topic=typed||(S?(V.ep>=12?pl.t+', part '+(Math.floor(V.ep/12)+1):pl.t):N.o);
+ V.subj=typed||N.o;V.topicQ=typed?(/\?$/.test(typed)?typed.replace(/\?$/,''):`Wondering about ${typed}`):`Wondering about ${N.o}`;
+ V.next=S?planTopics(V)[(V.ep+1)%12].t:null;V.prev=S&&V.ep>0&&S.eps[V.ep-1]?S.eps[V.ep-1].t:null;
+ V.fk=STATE.fmt!=='auto'?STATE.fmt:typed?detectFmt(typed,N):S?pl.f:N.f;
+ V.seed=JSON.stringify([biz,key,V.topic,STATE.style,STATE.remix,V.ep]);V.R=rng(hash(V.seed));
+ return V;
+}
+
+/* ============ generate ============ */
+function generate(){
+ if(STATE.mode==='topic')return generateTopic();
+ const V=readVars();STATE.V=V;const fk=V.fk;STATE.fk=fk;
+ $('#fmtHint').textContent=(STATE.fmt==='auto'?`Auto chose ${FORMATS[fk].n}: `:'')+FORMATS[fk].d;
+ // topic chips
+ const plan=V.plan;$('#topicChips').innerHTML=plan.slice(0,6).map((p,k)=>`<button class="chip" data-k="${k}">${esc(tcase(p.t))}</button>`).join('');
+ $$('#topicChips .chip').forEach(b=>b.onclick=()=>{const p=plan[+b.dataset.k];$('#topic').value=p.t.startsWith('how ')||p.t.startsWith('the ')?p.t:p.t;STATE.fmt='auto';$$('.fmt').forEach(f=>f.classList.toggle('on',f.dataset.k==='auto'));STATE.edits={};generate()});
+ let all=FMT[fk](V).map((l,k)=>({...l,id:fk+':'+k}));
+ if(V.series){const epLine=L('Episode',V.prev?`Episode ${V.epN}. Last time: ${V.prev}. Today: ${V.topic}.`:`Episode ${V.epN}. ${cap(V.topic)}.`,{k:'big',t:`Episode ${V.epN}`,sub:tcase(V.topic)},{s:1,g:.4});epLine.id='ep';all=[epLine,...all];
+  if(V.next){const nx=L('Next time',`Next episode: ${V.next}.`,{k:'card',title:'Next episode',body:cap(V.next),mood:'cheer'},{s:1});nx.id='next';all.splice(all.length-1,0,nx)}}
+ all.forEach(l=>{if(STATE.edits[l.id])l.text=STATE.edits[l.id]});
+ const lines=STATE.len==='30'?all.filter(l=>l.s):STATE.len==='60'?all.filter(l=>!l.x):all;
+ // hook for the Short, never reused inside a series
+ const S=V.series?SER.get():null;let hooks=HOOKS.map((h,k)=>({k,h}));if(S)hooks=hooks.filter(o=>!S.used.hooks.includes(o.k)||S.used.hooks.length>=HOOKS.length);const hk=hooks[(V.alt*3+hash(V.topic))%hooks.length];
+ const tt=thumbTexts(V,fk);
+ const sl=[{...L('Hook',hk.h(V),{k:'big',t:tt[0]},{g:.25}),id:'hook'},...all.filter((l,k)=>l.s&&l.hero.k!=='cta'&&l.id!=='ep'&&!(l.hero.k==='big'&&k<=1)).slice(0,5),{...L('Follow',`Follow ${V.biz} for more. ${cap(V.cta)}.`,{k:'cta',t:'Follow for more',sub:cap(V.cta)},{g:.6}),id:'follow'}];
+ sl.forEach(l=>{if(STATE.edits['s:'+l.id])l.text=STATE.edits['s:'+l.id]});
+ STATE.lines=lines;STATE.sLines=sl;STATE.hookK=hk.k;
+ rebuildFilms(true);
+ const chips=[FORMATS[fk].n,'🎨 '+STYLES[STATE.style].n,'⏱ '+fmtT(STATE.film.duration),V.series?`📺 Ep ${V.epN}`:'🏢 '+V.N.l];
+ $('#vChips').innerHTML=chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('');$('#sChips').innerHTML=[chips[0],chips[1],'⏱ '+fmtT(STATE.sfilm.duration),'9:16'].map(c=>`<span class="chip">${esc(c)}</span>`).join('');
+ const T=titles(V,fk);STATE.titles=T;$('#vTitle').textContent=T.video[0];$('#sTitle').textContent=T.shorts[0];
+ $('#tList').innerHTML=T.video.map((t,k)=>titleRow(t,k===0)).join('');$('#tsList').innerHTML=T.shorts.map((t,k)=>titleRow(t,k===0)).join('');
+ $$('.ti [data-t]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.t);toast('Title copied')});
+ drawThumbs(V,fk);
+ const D=description(V,fk,T);$('#desc').value=D.desc;$('#sdesc').value=D.sdesc;$('#pin').value=D.pin;$('#dCount').textContent=D.desc.length+' / 5000';
+ const tg=tags(V,fk);$('#tags').value=tg.list.join(', ');$('#tagCount').textContent=tg.list.join(', ').length+' / 500 characters';$('#tagChips').innerHTML=tg.list.map(t=>`<span class="chip">${esc(t)}</span>`).join('');$('#hash').value=tg.hash.join(' ');
+ ideas(V);production(V,fk);
+ if(S){S.eps[V.ep]={t:V.topic,f:fk,title:T.video[0],typed:V.typed};if(!S.used.hooks.includes(hk.k))S.used.hooks.push(hk.k);if(!S.used.titles.includes(T.video[0]))S.used.titles.push(T.video[0]);SER.set(S);refreshSeriesUI()}
+ voiceJob();
+}
+function rebuildFilms(fresh){const V=STATE.V;STATE.film=buildFilm(STATE.lines,'video',V);STATE.sfilm=buildFilm(STATE.sLines,'short',V);PV.load(STATE.film,!fresh);PS.load(STATE.sfilm,!fresh);fillScript('#vScript',STATE.film,PV,'');fillScript('#sScript',STATE.sfilm,PS,'s:')}
+function fillScript(sel,F,P,pre){const el=$(sel);el.innerHTML=F.lines.map((l,i)=>`<div class="ln" data-i="${i}"><div><div class="t">▶ ${fmtT(l.start)}</div><div class="k">${esc(l.take)}</div></div><div><div class="x" contenteditable="true" spellcheck="true">${esc(l.text)}</div><div class="k" style="margin-top:3px">${esc(heroDesc(l.hero))}${l.voice?' · 🎙 '+l.voice.split('_')[1]:''}</div></div></div>`).join('');
+ el.querySelectorAll('.ln').forEach(d=>{const i=+d.dataset.i;d.querySelector('.t').onclick=()=>{P.seek(F.lines[i].b);if(!P.playing)P.play()};const x=d.querySelector('.x');x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();x.blur()}};x.onblur=()=>{const v=x.textContent.trim();if(v&&v!==F.lines[i].text){STATE.edits[pre+F.lines[i].id]=v;generate();toast('Line updated ✓')}}});
+ P.onTime=i=>{if(P._li===i)return;P._li=i;el.querySelectorAll('.ln').forEach(d=>d.classList.toggle('now',+d.dataset.i===i&&P.started))}}
+function heroDesc(h){switch(h.k){case'big':return`title “${String(h.t).toUpperCase()}”`;case'card':return`card: ${h.title}`;case'counter':return`counter ${Number(h.v).toLocaleString('en-US')}${h.suf}`;case'stamp':return`burst “${h.st}”`;case'quote':return`promise quote`;case'bubble':return`${h.who} speaks`;case'list':return`number ${h.n}`;case'cta':return`call to action + subscribe`;case'photo':return`product reveal`;case'vs':return`${h.lab} card`;case'year':return`timeline ${h.y}`;default:return h.k}}
+
+/* ============ titles ============ */
+function thumbTexts(V,fk){if(fk==='history'){const h=V.part.h.replace(/\s*\(.*?\)$/,'').toUpperCase();return[h.split(' ').length>5?h.split(' ').slice(0,5).join(' ')+'…':h,V.thumbNum,(V.partWord||'PART')+' '+V.epN]}const PS=V.ps.toUpperCase(),C=V.C.toUpperCase();return({documentary:['THE REAL STORY',`${V.numF}+ TRUST US`,'IT STARTED HERE'],launch:['FINALLY!',`NO MORE ${PS}`,'MEET THE NEW'],founder:['I ALMOST QUIT','THE BIG BET','DAY ONE'],explainer:['HOW IT WORKS','IN 60 SECONDS','THE SECRET'],story:['NOTHING WORKED…','UNTIL THIS!','TRUST ME'],adventure:['BOOM!',`${C} VS ${PS}`,'POWER UP!'],dialogue:['ASK THE EXPERT','YOUR QUESTIONS','THE ANSWER'],top5:['5 SECRETS',"DON'T SKIP #1",'WATCH FIRST'],mythfact:['MYTH!','STOP BELIEVING','THE TRUTH'],beforeafter:['BEFORE → AFTER','WOW!','THE CHANGE']}[fk])}
+function titles(V,fk){
+ const TP=tcase(V.topic),NL=tcase(V.nl),NK=tcase(V.nk),B=V.biz,PS=V.ps,C=V.C,inC=V.city?` in ${V.city}`:'';
+ const F={documentary:[`The Story of ${B}`,`${TP}: The ${B} Story`,`From One Idea to ${V.numF} ${NL}`],launch:[`Introducing ${TP}`,`${TP}: Finally, No More ${PS}`,`Meet ${TP} by ${B}`],founder:[`Why We Started ${B}`,`The Risky Bet Behind ${B}`,`${B}: Day One to ${V.numF} ${NL}`],explainer:[/^How\b/.test(TP)?TP:`How ${TP} Actually Works`,`${TP}, Explained in 60 Seconds`,`The Secret Behind ${TP}`],story:[`${C} Tried Everything. Then ${B}`,`How ${C} Finally Beat ${PS}`,`${TP}: A Story You'll Relate To`],adventure:[`${B} vs ${PS} (Animated)`,`${C} vs ${PS}: The Battle`,`The Hero Who Beat ${PS}`],dialogue:[`${TP}: Your Questions Answered`,`We Asked an Expert About ${TP}`,`${TP}? Watch This First`],top5:[`5 Things to Look For in a ${NK}`,`Choosing a ${NK}? Watch This First`,`5 ${NK} Tips Nobody Tells You`],mythfact:[`3 ${NK} Myths That Cost You Money`,`${NK} Myths vs Facts`,`Stop Believing These ${NK} Myths`],beforeafter:[`Before vs After: ${TP}`,`The ${B} Transformation`,`This Before & After Says It All`]}[fk];
+ const gen=[`${V.numF}+ ${NL}: Here's Why`,`Best ${NK}${inC}? Watch This`,`${B}${V.city?' · '+V.city:''} | ${TP}`,`Stop ${PS}. Do This Instead`];
+ let video=[...F,...gen];if(V.series){const S=SER.get();video=[`${S.name} Ep ${V.epN}: ${TP}`,`Ep ${V.epN} · ${F[0]}`,...video.filter(t=>!S.used.titles.includes(t)||t===(S.eps[V.ep]||{}).title)]}
+ video=video.filter((t,i,a)=>a.indexOf(t)===i);video.sort((a,b)=>(a.length>60)-(b.length>60));
+ const tt=thumbTexts(V,fk);const shorts=[`${tt[0].replace(/[.…!]$/,'')} 😳 #shorts`,`${B} in 30 Seconds #shorts`,`Tired of ${PS}? #shorts`,`Wait for the end… #shorts`,`POV: you found ${B} #shorts`];if(V.series)shorts.unshift(`Ep ${V.epN}: ${TP} #shorts`);
+ return{video,shorts};
+}
+function titleRow(t,top){const n=t.length,w=n>60;return`<div class="ti">${top?'<span class="badge">★ TOP</span>':''}<span class="tx">${esc(t)}</span><span class="n ${w?'w':''}">${n}${w?' ⚠ long':''}</span><button class="btn sm" data-t="${esc(t)}">Copy</button></div>`}
+
+/* ============ thumbnails ============ */
+function drawThumbs(V,fk){const el=$('#thumbs');el.innerHTML='';const tt=thumbTexts(V,fk);(V.hist?['Character + title','Big year','Photo poster','Part poster']:['Character + text','Big number','Before / After','Poster']).forEach((nm,i)=>{const d=document.createElement('div');d.className='th';const cv=document.createElement('canvas');cv.width=1280;cv.height=720;d.appendChild(cv);const bar=document.createElement('div');bar.className='bar';bar.innerHTML=`<span>${i+1}. ${nm}</span>`;const b=document.createElement('button');b.className='btn sm';b.textContent='⬇ PNG';b.onclick=()=>cv.toBlob(bl=>download(`${slug(V.biz)}-thumbnail-${i+1}.png`,bl));bar.appendChild(b);d.appendChild(bar);el.appendChild(d);try{thumb(cv,i,V,fk,tt)}catch(e){console.error(e)}})}
+function thumbText(c,st,sty,text,x,y,w,h,align='left',hlLast=true){const f=fit(c,text,sty.title,sty.tw,w,h,190,40,.98,3);c.textBaseline='top';c.lineJoin='round';f.ls.forEach((ln,j)=>{const lw=c.measureText(ln).width;let xx=align==='center'?x+(w-lw)/2:x;const yy=y+j*f.s*.98;const ws=ln.split(' ');ws.forEach((wd,k)=>{const last=hlLast&&j===f.ls.length-1&&k===ws.length-1;if(st==='flat'){c.fillStyle='rgba(0,0,0,.25)';c.fillText(wd,xx+f.s*.05,yy+f.s*.06)}else{c.lineWidth=f.s*.16;c.strokeStyle=sty.ink;c.strokeText(wd,xx,yy)}c.fillStyle=last?'#FFD23F':'#fff';c.fillText(wd,xx,yy);xx+=c.measureText(wd+' ').width})});return f}
+function thumb(cv,v,V,fk,tt){
+ const c=cv.getContext('2d'),W=1280,H=720,st=STATE.style,sty=STYLES[st],R=rng(hash(V.seed+v));c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;
+ const col=sty.pal[(v*2+hash(V.biz))%sty.pal.length];const C=V.char;const icons=V.N.e;
+ const tag=()=>{font(c,30,sty.body,'800');const tw=c.measureText(V.biz).width+40;c.fillStyle=sty.ink;rr(c,30,H-78,tw,50,st==='comic'?4:25);c.fill();c.fillStyle='#fff';c.textBaseline='middle';c.textAlign='left';c.fillText(V.biz,50,H-52)};
+ const fr=()=>{if(st==='comic'){c.lineWidth=14;c.strokeStyle='#111';c.strokeRect(7,7,W-14,H-14)}};
+ if(v===0){drawBg(c,W,H,st,col,1.2,v+3);emoji(c,icons[0],W*.62,H*.2,90,-.2);emoji(c,icons[1],W*.95,H*.62,80,.2);
+  drawChar(c,W*.78,H*1.02,H*.82,C,{t:.4,mood:fk==='story'||fk==='mythfact'?'shock':'cheer',act:fk==='story'||fk==='mythfact'?'shock':'point'},sty);
+  thumbText(c,st,sty,tt[0],50,90,690,470);tag()}
+ else if(v===1){drawBg(c,W,H,st,col,2,v+5);const R2=rng(5);for(let k=0;k<40;k++){c.save();c.translate(R2()*W,R2()*H);c.rotate(R2()*6);c.fillStyle=sty.pal[k%sty.pal.length];c.fillRect(-7,-4,14,8);c.restore()}
+  drawChar(c,W*.82,H*1.0,H*.8,C,{t:.2,mood:'cheer',act:'cheer'},sty);
+  c.textBaseline='top';c.textAlign='left';const nt=V.thumbNum||V.numF+'+';const f=fit(c,nt,sty.title,sty.tw,760,330,320,80,1,1);if(st==='flat'){c.fillStyle='rgba(0,0,0,.25)';c.fillText(nt,64,94)}else{c.lineWidth=f.s*.12;c.lineJoin='round';c.strokeStyle=sty.ink;c.strokeText(nt,56,86)}c.fillStyle='#FFD23F';c.fillText(nt,56,86);
+  const cy=86+f.s*.98;const capT=V.nl.toUpperCase();const f2=fit(c,capT,sty.title,sty.tw,700,90,70,24,1,1);const cw=c.measureText(capT).width+40;c.fillStyle=sty.ink;rr(c,48,cy,cw,f2.s*1.35,st==='comic'?4:14);c.fill();c.fillStyle='#fff';c.fillText(capT,68,cy+f2.s*.18);tag()}
+ else if(v===2&&V.hist){const im=STATE.img||(STATE.T&&STATE.T.imgEl);drawBg(c,W,H,st,col,2,v+4);if(im){const q=Math.max(W/im.width,H/im.height);c.drawImage(im,(W-im.width*q)/2,(H-im.height*q)/2,im.width*q,im.height*q);const g=c.createLinearGradient(0,0,W*.7,0);g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}else emoji(c,icons[0],W*.72,H*.45,300);thumbText(c,st,sty,tt[0],50,70,700,420);font(c,60,sty.title,sty.tw);c.fillStyle='#FFD23F';c.textBaseline='top';c.textAlign='left';const pw=c.measureText(tt[2]).width+40;c.fillStyle='#E63946';rr(c,50,H-170,pw,80,st==='comic'?6:40);c.fill();c.fillStyle='#fff';c.fillText(tt[2],70,H-160);tag()}
+ else if(v===2){c.save();c.beginPath();c.rect(0,0,W/2,H);c.clip();drawBg(c,W,H,st,'#9AA0A6',0,v+1);c.fillStyle='rgba(40,40,50,.35)';c.fillRect(0,0,W/2,H);drawChar(c,W*.25,H*1.02,H*.68,C,{t:0,mood:'sad',act:'sad'},sty);c.restore();
+  c.save();c.beginPath();c.rect(W/2,0,W/2,H);c.clip();drawBg(c,W,H,st,col,1,v+2);drawChar(c,W*.75,H*1.02,H*.68,C,{t:.3,mood:'cheer',act:'cheer'},sty);emoji(c,'✨',W*.9,H*.25,70);c.restore();
+  c.fillStyle=sty.ink;c.fillRect(W/2-5,0,10,H);
+  [['BEFORE','#E5484D',W*.25],['AFTER','#22B573',W*.75]].forEach(([lab,lc,x])=>{font(c,90,sty.title,sty.tw);const w=c.measureText(lab).width+50;c.fillStyle=lc;rr(c,x-w/2,40,w,110,st==='comic'?6:55);c.fill();if(sty.ol){c.lineWidth=6;c.strokeStyle=sty.ink;c.stroke()}c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(lab,x,98)});
+  c.fillStyle='#fff';c.beginPath();c.arc(W/2,H*.55,60,0,7);c.fill();c.lineWidth=6;c.strokeStyle=sty.ink;c.stroke();c.fillStyle=sty.ink;c.beginPath();c.moveTo(W/2-16,H*.55-26);c.lineTo(W/2+26,H*.55);c.lineTo(W/2-16,H*.55+26);c.closePath();c.fill();tag()}
+ else{drawBg(c,W,H,st,sty.pal[(hash(V.biz)+3)%sty.pal.length],3,v+9);
+  const cx=W*.7,cy=H*.46,r=230;
+  if(st==='comic'){star(c,cx,cy,r*1.35,r*.95,16);c.fillStyle='#EE4266';c.fill();c.lineWidth=10;c.strokeStyle='#111';c.stroke()}
+  else{c.save();c.translate(cx,cy);c.fillStyle='rgba(255,255,255,.25)';for(let k=0;k<12;k++){c.rotate(Math.PI/6);c.beginPath();c.moveTo(0,0);c.lineTo(r*2,-r*.3);c.lineTo(r*2,r*.3);c.closePath();c.fill()}c.restore()}
+  c.fillStyle='#fff';c.beginPath();c.arc(cx,cy,r,0,7);c.fill();if(sty.ol){c.lineWidth=8;c.strokeStyle=sty.ink;c.stroke()}
+  const PIM=STATE.img||(V.hist&&STATE.T&&STATE.T.imgEl);if(PIM){c.save();c.beginPath();c.arc(cx,cy,r-14,0,7);c.clip();const im=PIM,q=Math.max((2*r)/im.width,(2*r)/im.height);c.drawImage(im,cx-im.width*q/2,cy-im.height*q/2,im.width*q,im.height*q);c.restore()}else emoji(c,icons[0],cx,cy,r*1.2);
+  drawChar(c,W*.18,H*1.02,H*.6,C,{t:.3,mood:'happy',act:'point'},sty);
+  thumbText(c,st,sty,tt[2],40,60,560,280);tag()}
+ fr();
+}
+
+/* ============ description, tags ============ */
+const SUMMARY={documentary:V=>`the story of how ${V.biz} went from one simple idea to ${V.numF} ${V.nl}`,launch:V=>`why ${V.subj} from ${V.biz} is the answer to ${V.p1}`,founder:V=>`the founder story behind ${V.biz}: the bet, the hard part and where it is now`,explainer:V=>`exactly how ${V.subj} works, step by step`,story:V=>`${V.C}'s story of beating ${V.p1}`,adventure:V=>`an animated adventure where ${V.biz} helps ${V.C} defeat ${V.p1}`,dialogue:V=>`the most common questions about ${V.subj}, answered by an expert`,top5:V=>`five things to look for in a ${V.nk} before you choose one`,mythfact:V=>`three common myths about ${plural(V.nk)}, and the facts behind them`,beforeafter:V=>`a before and after transformation with ${V.biz}`};
+function chapters(F){const tk=[];F.lines.forEach(l=>{if(!tk.length||tk[tk.length-1].name!==l.take)tk.push({name:l.take,t:l.start})});const ch=[{t:0,name:tk[0].name}];tk.slice(1).forEach(k=>{if(k.t-ch[ch.length-1].t>=10)ch.push({t:k.t,name:k.name})});while(ch.length>1&&F.duration-ch[ch.length-1].t<10)ch.pop();return ch.length>=3?ch:null}
+function description(V,fk){const ch=chapters(STATE.film),tg=tags(V,fk).hash,S=V.series?SER.get():null;
+ const desc=`${S?`📺 Episode ${V.epN} of “${S.name}”: ${tcase(V.topic)}\n\n`:''}${cap(V.p1)}? Here's how ${V.biz} fixes it. ${V.biz} brings ${V.subj}${V.inCity} for ${V.aud}.
+
+In this video: ${SUMMARY[fk](V)}.
+${S&&V.prev?`\n⏮ Previous episode: ${tcase(V.prev)} [add link]`:''}${S&&V.next?`\n⏭ Next episode: ${tcase(V.next)} (subscribe so you don't miss it)`:''}
+${ch?'\n⏱ Chapters\n'+ch.map(c=>`${fmtT(c.t)} ${c.name}`).join('\n')+'\n':''}
+✅ Why ${V.biz}?
+• ${cap(V.b1)}
+• ${cap(V.b2)}
+• ${cap(V.usp)}
+• ${V.numF}+ ${V.nl}
+
+👉 ${cap(V.cta)}
+🌐 Website: [add your link]
+📞 Call / WhatsApp: [add your number]
+${V.city?`📍 ${V.city}\n`:''}📸 Instagram: [add your handle]
+
+🔔 Subscribe for more ${V.N.k[0]} stories and tips.
+
+${tg.join(' ')}`;
+ return{desc,sdesc:`${cap(SUMMARY[fk](V))}, in under a minute. ${cap(V.cta)} with ${V.biz}${V.inCity}.\n\n${[...tg,'#shorts'].join(' ')}`,pin:S&&V.next?`What did you think of ${V.C} this time? 👇 Next episode: ${tcase(V.next)}. ${cap(V.cta)}: [your link]`:`Which part surprised you most? 👇 ${cap(V.cta)} here: [your link]`}}
+function tags(V,fk){const ft={documentary:['brand story','animated story'],launch:['product launch','animated ad'],founder:['founder story','startup story'],explainer:['how it works','animated explainer'],story:['customer story','animated story'],adventure:['animated comic','cartoon story'],dialogue:['faq','questions answered'],top5:['top 5','tips'],mythfact:['myths vs facts','myth busting'],beforeafter:['before and after','transformation']}[fk];
+ const stT={flat:'flat animation',comic:'comic animation',cartoon:'cartoon animation'}[STATE.style];const city=V.city.toLowerCase(),b=V.biz.toLowerCase();
+ let list=[b,...(city?[`${b} ${city}`,`${V.N.k[0]} ${city}`,`best ${V.nk} in ${city}`]:[`best ${V.nk}`]),V.topic.toLowerCase().slice(0,60),...V.N.k,...ft,stT,`${V.nk} tips`,...(V.series?[(SER.get().name||'').toLowerCase()]:[]),'small business'];
+ list=list.map(t=>t.replace(/[<>,]/g,'').trim()).filter((t,i,a)=>t&&a.indexOf(t)===i);const out=[];let len=0;for(const t of list){if(len+t.length+2>495)break;out.push(t);len+=t.length+2}
+ const ht=s=>'#'+s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,'And').replace(/[^A-Za-z0-9]+(.)?/g,(m,ch)=>ch?ch.toUpperCase():'').replace(/^./,x=>x.toUpperCase());
+ return{list:out,hash:[ht(V.biz),ht(V.N.k[0]),V.city?ht(V.city):ht(stT)]}}
+
+/* ============ topics & series plan ============ */
+function ideas(V){const S=V.series?SER.get():null;
+ $('#ideas').innerHTML=V.plan.map((p,k)=>{const done=S&&S.eps[k],cur=S&&S.ep===k;return`<div class="idea ${done&&!cur?'done':''} ${cur?'cur':''}"><span class="f">Ep ${k+1} · ${FORMATS[p.f].n}</span><b>${esc(tcase(p.t))}</b><p>${esc(p.h)}</p><button class="btn ${cur?'':'pri'}" data-k="${k}">${cur?'▶ Current':done?'↺ Remake':'Make this →'}</button></div>`}).join('');
+ $$('#ideas button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,p=V.plan[k];STATE.edits={};STATE.fmt='auto';$$('.fmt').forEach(f=>f.classList.toggle('on',f.dataset.k==='auto'));
+  if(STATE.series){const s=SER.get();s.ep=k;SER.set(s);$('#topic').value='';refreshSeriesUI()}else{$('#topic').value=p.t;STATE.fmt=p.f;$$('.fmt').forEach(f=>f.classList.toggle('on',f.dataset.k===p.f))}
+  generate();showTab('video');window.scrollTo({top:0,behavior:'smooth'})})}
+
+/* ============ production ============ */
+const PSTYLE={flat:'flat vector illustration, bold solid colours, simple geometric shapes, no gradients, clean modern explainer style',comic:'comic book panel, bold black ink outlines, halftone dots, vibrant flat colours, dynamic angle',cartoon:'cute 2D cartoon, rounded shapes, thick soft outlines, bright friendly colours, sunny background'};
+function production(V,fk){const F=STATE.film;
+ $('#beats').innerHTML=`<table><tr><th>Time</th><th>Section</th><th>Narration</th><th>On screen</th></tr>${F.lines.map(l=>`<tr><td class="m">${fmtT(l.start)}</td><td>${esc(l.take)}</td><td>${esc(l.text)}</td><td>${esc(heroDesc(l.hero))}</td></tr>`).join('')}</table>`;
+ const who=V.hist?`a storyteller character`:`a cartoon character named ${V.C} (${V.char.shirt} shirt)`;
+ $('#prompts').innerHTML=F.lines.map(l=>{const h=l.hero;let sc={big:`a bold title card reading "${String(h.t).toUpperCase()}"`,card:`${who} reacting to: ${h.body}`,counter:`${who} celebrating with confetti and the number ${V.numF}`,stamp:`${who} shocked by ${h.under}, with a "${h.st}" sound effect`,quote:`${who} pointing at a sign that says "${h.sent}"`,bubble:`${h.who} saying "${h.say}" in a speech bubble`,list:`an icon illustrating "${h.body}"`,cta:`${who} waving in front of ${V.biz}`,photo:`a hero shot of ${V.subj} on a podium with light rays`,vs:`${who} with a big ${h.bad?'red X':'green check'}: "${h.text}"`,year:`a historical scene: ${h.text}, with a timeline marking ${h.y}`}[h.k]||'';if(V.hist&&h.k==='card')sc=`a historical scene: ${h.body}`;if(V.hist&&h.k==='photo')sc=`a wide view of ${V.topic}`;return`<li><b>${fmtT(l.start)}</b> ${esc(PSTYLE[STATE.style])}, ${esc(sc)}, for a ${esc(V.nk)}</li>`}).join('');
+ if(V.hist){$('#check').innerHTML=`<ul class="prompts"><li>☐ Read the script once and check the facts. They come from Wikipedia and are shortened for narration.</li><li>☐ Wait for “Free AI voice ready ✓”, then click <b>Record MP4</b> on the Video and Short tabs.</li><li>☐ Upload with the ★ title and a thumbnail. Keep the Wikipedia source line in the description (required by its CC BY-SA licence).</li><li>☐ Add the video to a “${esc(V.biz)}” playlist, then click <b>Next part ▶</b> for the next episode.</li></ul>`;return}
+ $('#check').innerHTML=`<ul class="prompts"><li>☐ Wait for “Free AI voice ready ✓”, then click <b>Record MP4</b> on the Video and Short tabs.</li><li>☐ Upload the video with the ★ title and one of the thumbnails.</li><li>☐ Paste the description, tags and pinned comment, and fill in your links.</li><li>☐ Upload the Short separately with a Shorts title.</li><li>☐ Upload video.srt as captions.</li><li>☐ Check that the proof number and promises are true for your business.</li>${V.series?`<li>☐ Add this episode to a “${esc(SER.get().name)}” playlist, then click <b>Next episode</b> for the next one.</li>`:''}</ul>`}
+function skillJSON(){const F=STATE.film,takes=[];F.lines.forEach((l,i)=>{let tk=takes[takes.length-1];if(!tk||tk.name!==l.take){tk={name:l.take,take:`T${String(takes.length+1).padStart(2,'0')}_${slug(l.take).replace(/-/g,'_')}`,lines:[]};takes.push(tk)}tk.lines.push({id:i+1,text:l.text,spoken:l.spoken,hero:heroDesc(l.hero),voice:l.voice||'',gap_after:l.gap??.4})});return{title:STATE.titles.video[0],style:STATE.style,format:STATE.fk,episode:STATE.V.series?STATE.V.epN:null,takes:takes.map(t=>({take:t.take,lines:t.lines})),fact_notes:STATE.V.hist?[`Facts from Wikipedia: ${STATE.T.title} (CC BY-SA 4.0). Check every date and name before publishing.`]:[`Proof number: ${STATE.V.numF} ${STATE.V.nl}. Confirm this is true.`,`Promise: "${STATE.V.usp}". Make sure it holds for every customer.`]}}
+function srt(F){const ts=s=>{const ms=Math.round(s*1000);return`${String(Math.floor(ms/3600000)).padStart(2,'0')}:${String(Math.floor(ms%3600000/60000)).padStart(2,'0')}:${String(Math.floor(ms%60000/1000)).padStart(2,'0')},${String(ms%1000).padStart(3,'0')}`};return F.lines.map((l,i)=>`${i+1}\n${ts(l.start)} --> ${ts(l.end+.2)}\n${l.text}\n`).join('\n')}
+function copy(k){const m={script:()=>STATE.film.lines.map(l=>`[${fmtT(l.start)}] ${l.text}`).join('\n'),sscript:()=>STATE.sfilm.lines.map(l=>`[${fmtT(l.start)}] ${l.text}`).join('\n'),desc:()=>$('#desc').value,sdesc:()=>$('#sdesc').value,pin:()=>$('#pin').value,tags:()=>$('#tags').value,hash:()=>$('#hash').value};navigator.clipboard.writeText(m[k]()).then(()=>toast('Copied ✓'),()=>toast('Copy failed'))}
+function packText(){const T=STATE.titles;return`=== ${STATE.V.biz}${STATE.V.series?' · Episode '+STATE.V.epN:''} ===\n\nTITLES\n${T.video.map(t=>'- '+t).join('\n')}\n\nSHORTS TITLES\n${T.shorts.map(t=>'- '+t).join('\n')}\n\nVIDEO SCRIPT\n${STATE.film.lines.map(l=>`[${fmtT(l.start)}] ${l.text}`).join('\n')}\n\nSHORT SCRIPT\n${STATE.sfilm.lines.map(l=>`[${fmtT(l.start)}] ${l.text}`).join('\n')}\n\nDESCRIPTION\n${$('#desc').value}\n\nSHORTS DESCRIPTION\n${$('#sdesc').value}\n\nPINNED COMMENT\n${$('#pin').value}\n\nTAGS\n${$('#tags').value}\n\nHASHTAGS\n${$('#hash').value}\n`}
+
+/* ============ topic / history series (facts from Wikipedia) ============ */
+const WSKIP=/^(see also|references|notes|further reading|external links|bibliography|sources|citations|gallery|footnotes|works cited|explanatory notes|primary sources|secondary sources|literature|notes and references|in popular culture|reading|cited sources|general and cited sources|historiography|images|maps)$/i;
+const ABBR=/\b(c|ca|St|Mr|Mrs|Dr|Jr|Sr|vs|etc|e\.g|i\.e|No|Gen|Lt|Col|Capt|Adm|Sgt|approx|est|U\.S|U\.K|A\.D|B\.C|Ft|Mt)\.$|\b[A-Z]\.$/;
+function cleanS(s){return s.replace(/\s*\([^()]*\)/g,'').replace(/\s*\([^()]*\)/g,'').replace(/\s*\[[^\]]*\]/g,'').replace(/\s+([,.;:])/g,'$1').replace(/\s{2,}/g,' ').trim()}
+function splitSentences(t){const raw=t.replace(/\s+/g,' ').split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/);const out=[];for(const x of raw){if(out.length&&ABBR.test(out[out.length-1]))out[out.length-1]+=' '+x;else out.push(x)}return out.map(cleanS).filter(x=>{const w=x.split(' ').length;return w>=6&&w<=55&&!/[{}=<>|\\]|displaystyle/.test(x)&&/[.!?]$/.test(x)})}
+function wikiParts(ex,lang){const KN=lang==='kn';if(KN)ex=knDigits(ex);const secs=[{h:'Introduction',lv:2,text:''}];ex.split('\n').forEach(ln=>{const m=ln.match(/^(={2,6})\s*(.*?)\s*\1\s*$/);if(m)secs.push({h:m[2],lv:m[1].length,text:''});else secs[secs.length-1].text+=ln+'\n'});
+ const top=[];let skip=0;for(const x of secs){if(skip&&x.lv>skip)continue;skip=0;if(WSKIP.test(x.h)||(KN&&WSKIP_KN.test(x.h.trim()))){skip=x.lv;continue}x.sents=KN?splitSentencesKn(x.text):splitSentences(x.text);if(x.lv===2)top.push({h:x.h,own:x.sents,subs:[]});else if(top.length)top[top.length-1].subs.push(x)}
+ const parts=[];for(const t of top){const tot=t.own.length+t.subs.reduce((a,x)=>a+x.sents.length,0);if(!tot)continue;const big=t.subs.filter(x=>x.sents.length>=5);
+  if(tot>=24&&big.length>=2){let carry=t.own.slice();t.subs.forEach(x=>{if(x.sents.length>=5){parts.push({h:x.h,sec:t.h,s:carry.concat(x.sents)});carry=[]}else if(parts.length&&parts[parts.length-1].sec===t.h)parts[parts.length-1].s.push(...x.sents);else carry.push(...x.sents)});if(carry.length)parts.push({h:t.h,sec:t.h,s:carry})}
+  else parts.push({h:t.h,sec:t.h,s:t.own.concat(...t.subs.map(x=>x.sents))})}
+ const out=[];for(const p of parts){if(p.s.length<4&&out.length)out[out.length-1].s.push(...p.s);else out.push(p)}
+ if(out.length>1&&out[0].s.length<4){out[1].s.unshift(...out[0].s);out.shift()}
+ return out.slice(0,40).map(p=>({h:p.h.replace(/\s+/g,' ').trim().replace(/\s*\(.*?\)\s*$/,m=>' '+m.trim()),s:p.s.slice(0,60)}))}
+const SERIESW=/\b(diaries|dairies|diary|series|stories|story|history of|history|chronicles?|episodes?|parts?|explained|saga|tales?)\b/gi;
+async function wikiFind(q){
+ const api='https://en.wikipedia.org/w/api.php?format=json&origin=*&';const j=async u=>{const r=await fetch(api+u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+ const clean=q.replace(SERIESW,'').replace(/\s+/g,' ').trim()||q;
+ const srch=async x=>(await j('action=query&list=search&srlimit=6&srinfo=suggestion&srprop=wordcount&srsearch='+encodeURIComponent(x))).query;
+ let r=await srch(clean);if(!r.search.length&&r.searchinfo&&r.searchinfo.suggestion)r=await srch(r.searchinfo.suggestion);
+ if(!r.search.length)throw new Error('Nothing found on Wikipedia for “'+clean+'”');
+ const best=r.search.find(x=>!/^List of|\(disambiguation\)/i.test(x.title)&&x.wordcount>1200)||r.search[0];
+ const p=await j('action=query&prop=extracts|pageimages&explaintext=1&redirects=1&piprop=thumbnail&pithumbsize=1280&titles='+encodeURIComponent(best.title));
+ const pg=Object.values(p.query.pages)[0];if(!pg.extract)throw new Error('Could not read the article');
+ return{q,clean,title:pg.title,img:pg.thumbnail&&pg.thumbnail.source,parts:wikiParts(pg.extract)}}
+function seriesNameFor(T){const typed=T.q.trim();if(T.lang==='kn'){if(KN_RX.test(typed))return typed;const m=typed.match(SERIESW);SERIESW.lastIndex=0;return T.title+(m?' '+(KSER[m[m.length-1].toLowerCase()]||''):'')}if(SERIESW.test(typed)){SERIESW.lastIndex=0;return tcase(typed.replace(/\bdairies\b/i,'Diaries'))}SERIESW.lastIndex=0;return T.title}
+const TKEY=q=>'cs_wiki_'+(STATE.lang==='kn'?'kn_':'')+slug(q);
+async function loadTopic(q,force){
+ q=q.trim();if(!q)return;STATE.tLoading=q;const lang=STATE.lang;setTStat('⏳ Looking up <b>'+esc(q)+'</b> on '+(lang==='kn'?'Kannada ':'')+'Wikipedia…');
+ try{let T=null;if(!force){try{T=JSON.parse(localStorage.getItem(TKEY(q)))}catch(e){}}
+  if(!T){T=lang==='kn'?await wikiFindKn(q):await wikiFind(q);try{localStorage.setItem(TKEY(q),JSON.stringify(T))}catch(e){}}
+  if(STATE.tLoading!==q||STATE.lang!==lang)return;T.lang=lang;T.name=seriesNameFor(T);STATE.T=T;STATE.tLoading=null;STATE.edits={};
+  if(T.img){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{if(STATE.T===T){T.imgEl=im;generate()}};im.src=T.img}
+  SER.ensure(T.name);generate();toast(`${T.name}: ${T.parts.length} parts ready`);
+ }catch(e){console.error(e);STATE.tLoading=null;setTStat('⚠ '+esc(e.message.includes('fetch')||e.message.includes('Failed')?'Could not reach Wikipedia. Check your internet connection and click Generate again.':e.message));
+  [PV.cv,PS.cv].forEach(cv=>{const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#1b1d27';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#fff';c.textAlign='center';font(c,cv.width*.035,'Poppins,sans-serif','700');c.fillText('Could not load the topic.',cv.width/2,cv.height/2);font(c,cv.width*.022,'Poppins,sans-serif','500');c.fillStyle='#9aa1b0';c.fillText('Check your internet connection, then click Generate again.',cv.width/2,cv.height/2+cv.width*.045)})}}
+function setTStat(h){$('#tStat').innerHTML=h}
+const HKW=[[/\b(king|kings|emperor|emperors|sultan|ruler|rulers|dynasty|throne|crowned|reign|reigned|queen|raja|maharaja|shah|monarch|empress|prince)\b/i,'👑','crown'],[/\b(battle|army|armies|troops|soldiers|attack|attacked|invasion|invaded|siege|fought|military|forces|offensive|war)\b/i,'⚔️','helmet'],[/\b(temple|temples|shrine|god|goddess|deity|worship|hindu|religious|mosque|church|jain|buddhist|sacred|pilgrim)/i,'🛕'],[/\b(trade|traders|market|merchants|wealth|wealthy|rich|economy|gold|tax|taxes|revenue|coins)\b/i,'💰'],[/\b(ship|ships|navy|naval|fleet|sailors)\b/i,'🚢'],[/\b(aircraft|air force|bomb|bombs|bombing|bombers|planes?)\b/i,'✈️'],[/\b(river|water|tank|tanks|sea|ocean|lake|canal|aqueduct)\b/i,'🌊'],[/\b(killed|died|deaths?|dead|casualties|massacre|genocide|famine|plague)\b/i,'🕯️'],[/\b(city|capital|town|fort|fortress|palace|walls)\b/i,'🏰'],[/\b(treaty|agreement|signed|pact|law|laws|court|courts|constitution)\b/i,'📜'],[/\b(unesco|heritage|archaeolog\w*|ruins|excavat\w*|monuments?)\b/i,'🏛️'],[/\b(art|painting|paintings|poet|poetry|literature|music|culture|sculpture)\b/i,'🎨'],[/\b(science|scientific|technology|invent\w*|astronom\w*|mathemat\w*)\b/i,'🔬'],[/\b(farm|farming|agricultur\w*|crops?|rice|wheat|cotton)\b/i,'🌾'],[/\b(elephants?|horses?|cavalry)\b/i,'🐘'],[/\b(textile|cloth|silk|weav\w*)\b/i,'🧵'],[/\b(language|languages|persian|sanskrit|script)\b/i,'🗣️']];
+const STAMPS=[[/\b(destroyed|sacked|plundered|razed|ruined|looted|burned)\b/i,'DESTROYED!'],[/\b(assassinated|murdered|executed|beheaded)\b/i,'KILLED!'],[/\b(surrender\w*)\b/i,'SURRENDER!'],[/\b(defeated|defeat|routed|collapsed|collapse)\b/i,'DEFEAT!'],[/\b(invaded|invasion)\b/i,'INVASION!'],[/\bdeclared war\b/i,'WAR!'],[/\b(victory|victorious|conquered|captured)\b/i,'VICTORY!'],[/\b(founded|established)\b/i,'FOUNDED!']];
+const SADW=/\b(died|killed|destroyed|defeat\w*|decline\w*|famine|death|deaths|plague|collapse\w*|lost|ruin\w*|sacked|massacre|genocide|surrender\w*|abandoned)\b/i,CHEERW=/\b(founded|victory|victorious|golden|prosper\w*|flourish\w*|largest|richest|won|built|peak|celebrat\w*|famous|greatest|liberat\w*)\b/i;
+const YEARRX=/\b(\d{3,4})\s?(BCE|BC|CE|AD)\b|\b(?:in|by|from|until|of|since|after|before|around|c\.)\s(1[0-9]{3}|20[0-2]\d)\b|\b(\d{1,2})(?:st|nd|rd|th)[\s-]century\b/i;
+const DYKW=/\b(largest|first|richest|oldest|biggest|only|tallest|second-largest|most populous|famous|wealthiest|deadliest|known as)\b/i;
+const STARTW=new Set(['The','In','It','This','He','She','They','After','During','By','A','An','His','Her','However','On','At','As','From','With','When','Although','These','Its','Their','Some','Many','Most','According','Under','Following','Between','Today','Later','Its','There','While','Before','Since','Despite','One','Both','Several','Of','To','For','Other','Over','Early','Each']);
+const DEMONYM=/^(Hindu|Hindus|Muslim|Muslims|Persian|European|Europeans|British|Portuguese|Christian|Jain|Buddhist|Indian|Islamic|Mughal|Western|Eastern|Northern|Southern|Allied|Allies|Axis|Soviet|German|Germans|Japanese|Italian|French|American|Chinese|Historians|Scholars|Chronicles|Texts|Sources|Records|Archaeologists|Travellers|Polish|Russian|British|Dutch|Spanish|January|February|March|April|May|June|July|August|September|October|November|December|Paternally|Remnants|Millions|Nearly)$/;
+function entityOf(x,used){const re=/\b([A-Z][\w'’\-]+(?:\s(?:of|the|de|al|ud|ul|von|van)?\s?[A-Z][\w'’\-]+){0,3})/g;let m;while((m=re.exec(x))){let e=m[1];const w=e.split(' ');if(m.index===0&&STARTW.has(w[0])){w.shift();e=w.join(' ')}e=e.replace(/\s(of|the|and)$/,'');if(e&&!STARTW.has(e)&&!DEMONYM.test(e)&&e.length>2&&e.length<=30&&!(used&&used.has(e)))return e}return null}
+function narr(x){let y=x.replace(/,\s(?:also|otherwise|traditionally)\s(?:known|referred to|called)[^,]*,/g,'').replace(/\s?—[^—]{3,80}—\s?/g,' ').replace(/\s{2,}/g,' ');if(y.split(' ').length>30&&y.includes(';')){const a=y.split(';')[0];if(a.split(' ').length>=8)y=a.trim()+'.'}return y.replace(/\s+([,.])/g,'$1')}
+function shortTxt(x,mx=16){x=x.replace(/^(However|In addition|Moreover|Furthermore|Meanwhile|Additionally|Nevertheless),\s*/i,'').replace(/[.!?]$/,'');let w=x.split(' ');if(w.length>16){const cut=x.search(/(?:,\s(?:which|who|where|while|and|but|as|although)\b|;|\s—\s|:\s)/);if(cut>30&&x.slice(0,cut).split(' ').length<=18)x=x.slice(0,cut);w=x.split(' ')}if(w.length>mx+2)x=w.slice(0,mx).join(' ')+'…';return cap(x)}
+function sScore(x){let s=0;const w=x.split(' ').length;if(YEARRX.test(x))s+=3;if(/\d/.test(x))s+=1;if(entityOf(x))s+=1;if(HKW.slice(0,2).some(k=>k[0].test(x)))s+=1;if(DYKW.test(x))s+=1;if(/^(He|She|It|They|This|These|His|Her|Its|Their|Such|Both)\b/.test(x))s-=2;if(w>=10&&w<=28)s+=1;if(w>32)s-=2;return s}
+function pickBudget(sents,budget,alt,per=20,sc=sScore,wc=x=>x.split(' ').length,minN=3){for(let n=Math.max(minN,Math.round(budget/per));n>=minN;n--){const pk=pickSents(sents,n,alt,sc);if(pk.reduce((a,x)=>a+wc(x),0)<=budget*1.12||n===minN)return pk}}
+function pickSents(sents,n,alt,sc=sScore){if(sents.length<=n)return sents.slice();const out=[];for(let k=0;k<n;k++){const a=Math.floor(k*sents.length/n),b=Math.floor((k+1)*sents.length/n);const ch=sents.slice(a,b).map((x,i)=>({x,i,s:sc(x)})).sort((p,q)=>q.s-p.s||p.i-q.i);out.push(ch[alt%Math.min(ch.length,2)].x)}return out}
+function heroFor(x,ctx){const kw=HKW.find(k=>k[0].test(x));const em=kw?kw[1]:ctx.icons[ctx.i%ctx.icons.length],hat=kw&&kw[2]||(HKW[0][0].test(x)?'crown':null);const mood=SADW.test(x)?'sad':CHEERW.test(x)?'cheer':'happy';const st=STAMPS.find(k=>k[0].test(x));
+ const base={hat,em,mood};
+ if(ctx.photo&&ctx.i===1)return{...base,k:'photo',label:ctx.title};
+ if(st&&ctx.i-ctx.lastStamp>=3&&st[1]!==ctx.lastSt){ctx.lastStamp=ctx.i;ctx.lastSt=st[1];return{...base,k:'stamp',under:shortTxt(x,10),st:st[1],mood:'shock'}}
+ const cm=!ctx.counter&&x.match(/\b(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(million|billion)?\s+([a-z]+(?:\s[a-z]+)?)/);if(cm){const unit=cm[3].split(' ').filter(u=>!/^(to|and|or|of|the|in|on|at|by|from|for|with|as|a|an|km|kilometres|kilometers|miles|metres|meters|years?|ce|bce|ad|bc|percent)$/i.test(u));let v=parseFloat(cm[1].replace(/,/g,''));if(cm[2])v*=cm[2]==='million'?1e6:1e9;if(unit.length&&v>=1000&&!(v>=1000&&v<=2100&&!cm[2]&&!/,/.test(cm[1]))){ctx.counter=1;return{...base,k:'counter',v:Math.round(v),suf:'',cap:unit.join(' '),mood:'cheer'}}}
+ const ym=x.match(YEARRX);if(ym&&ctx.last!=='year'){const yt=ym[3]?ym[3]:ym[4]?ym[4]+(/^1$|[^1]1$/.test(ym[4])?'st':/^2$|[^1]2$/.test(ym[4])?'nd':/^3$|[^1]3$/.test(ym[4])?'rd':'th')+' century':ym[1]+' '+ym[2].toUpperCase();return{...base,k:'year',y:yt,text:shortTxt(x)}}
+ if(DYKW.test(x)&&ctx.quotes<2){ctx.quotes++;return{...base,k:'quote',head:'Did you know?',sent:shortTxt(x)}}
+ const en=(/^(He|She|His|Her)\b/.test(x)&&ctx.lastEn)||entityOf(x,ctx.used)||entityOf(x);if(en){ctx.used.add(en);ctx.lastEn=en}return{...base,k:'card',title:en||ctx.h,body:shortTxt(x)}}
+const TICONS=['📜','⏳','🏛️','🗺️'];
+function topicVars(){
+ const T=STATE.T,S=SER.ensure(T.name),ep=Math.min(S.ep,T.parts.length-1),KN=T.lang==='kn',PH=h=>/^introduction$/i.test(h)?(KN?'ಪರಿಚಯ':`The Story of ${T.title}`):h,part={...T.parts[ep],h:PH(T.parts[ep].h)};const chan=$('#chan').value.trim();
+ const icons=[...new Set(T.parts.slice(0,6).flatMap(p=>p.s.slice(0,8)).map(x=>{const k=(KN?HKW_KN:HKW).find(k=>k[0].test(x));return k&&k[1]}).filter(Boolean))].slice(0,3).concat(TICONS).slice(0,4);
+ const hy=part.h.match(/\((\d{3,4}\s?[–-]\s?\d{3,4})\)/);const yr=(part.s.join(' ').match(KN?YEARRX_KN:YEARRX)||[]);const year=hy?hy[1].replace(/\s/g,''):KN?(yr[3]||yr[2]||''):(yr[3]||yr[1]||'');
+ const V={hist:1,biz:T.name,topic:T.title,nk:T.title,subj:part.h,aud:'history lovers',char:S.char,C:S.char.name,series:true,ep,epN:ep+1,alt:ep+STATE.remix,part,parts:T.parts,chan,cta:'follow for the next part',usp:'',
+  N:{e:icons,k:[T.title.toLowerCase(),'history'],l:'History'},numF:year,nl:part.h,thumbNum:year||((KN?'ಭಾಗ ':'PART ')+(ep+1)),partWord:KN?'ಭಾಗ':'PART',lang:T.lang||'en',prev:ep>0?PH(T.parts[ep-1].h):null,next:ep<T.parts.length-1?T.parts[ep+1].h:null};
+ const er=rng(hash(V.C+'exp'));V.expert={name:'Expert',skin:pick(er,SKIN),hair:pick(er,HAIR),hs:(V.char.hs+1)%3,shirt:'#2D3142',pants:'#2F3E5C',voice:'bf_emma'};
+ V.seed=JSON.stringify([T.title,ep,STATE.style,STATE.remix]);V.fk='history';return V}
+function topicLines(V){if(V.lang==='kn')return linesKn(V);
+ const part=V.part,own=$('#ownScript').value.trim();
+ const sents=(own?splitSentences(own.replace(/\n+/g,' ')).concat(own.split(/\n+/).filter(x=>x.trim()&&!/[.!?]$/.test(x.trim())).map(x=>x.trim()+'.')).slice(0,20):pickBudget(part.s.map(narr),{30:38,60:100,90:170}[STATE.len],V.alt));
+ const ctx={i:0,used:new Set(),icons:V.N.e,h:part.h.replace(/\s*\(.*?\)$/,''),title:V.topic,photo:V.ep===0&&!!(STATE.T.imgEl||STATE.img),lastStamp:-9,counter:0,quotes:0,last:''};
+ const open=V.ep===0?`Welcome to ${V.biz}. Part one: ${part.h}.`:`${V.biz}, part ${V.epN}. Last time: ${V.prev}. Today: ${part.h}.`;
+ const lines=[{...L('Part '+V.epN,open,{k:'big',t:'Part '+V.epN,sub:part.h},{s:1,g:.4}),id:'open'}];
+ sents.forEach((x,i)=>{ctx.i=i+1;const h=heroFor(x,ctx);ctx.last=h.k;lines.push({...L(part.h,x,h,{s:1}),id:'f'+i})});
+ if(V.next)lines.push({...L('Next time',`Next time: ${V.next}.`,{k:'card',title:'Next time',body:V.next,mood:'cheer',em:'⏭️'},{s:1}),id:'next'});
+ lines.push({...L('Follow',`Follow ${V.chan||V.biz} so you don't miss ${V.next?'part '+(V.epN+1):'the next series'}.`,{k:'cta',t:V.next?`Follow for part ${V.epN+1}`:'Follow for more',sub:V.chan||V.biz},{s:1,g:1}),id:'cta'});
+ lines.forEach(l=>{if(STATE.edits[l.id])l.text=STATE.edits[l.id]});
+ const facts=lines.filter(l=>/^f/.test(l.id));const best=facts.slice().sort((a,b)=>(sScore(b.text)-b.text.split(' ').length/8)-(sScore(a.text)-a.text.split(' ').length/8)).slice(0,3).sort((a,b)=>facts.indexOf(a)-facts.indexOf(b));
+ const sl=[{...L('Hook',`${V.biz}, part ${V.epN}, in under a minute.`,{k:'big',t:'Did you know?',sub:part.h},{g:.25}),id:'hook'},...best,{...L('Follow',`Follow for part ${V.epN+1} of ${V.biz}.`,{k:'cta',t:'Follow for more',sub:V.chan||V.biz},{g:.6}),id:'follow'}];
+ sl.forEach(l=>{if(STATE.edits['s:'+l.id])l.text=STATE.edits['s:'+l.id]});
+ return{lines,sl}}
+function titlesTopic(V){const P=V.part.h.replace(/\s*\(.*?\)$/,''),yrs=(V.part.h.match(/\((.*?)\)$/)||[])[1],n=V.epN,B=V.biz,TT=V.topic;
+ const video=[`${B} Part ${n}: ${P}`,`${P}${yrs?' ('+yrs+')':''} | ${TT} Explained`,`The Story of ${TT}, Part ${n}: ${P}`,`${TT} History in ${STATE.len} Seconds | Part ${n}`,`What Really Happened: ${P}`,`${TT}: ${P} (Animated)`].filter((t,i,a)=>a.indexOf(t)===i);video.sort((a,b)=>(a.length>60)-(b.length>60));
+ return{video,shorts:[`${P} in 60 Seconds #shorts`,`Did you know this about ${TT}? 😳 #shorts`,`${B} Part ${n} #shorts`,`${TT} history you never learned #shorts`]}}
+function descTopic(V,T){const ch=chapters(STATE.film);const tg=tagsTopic(V).hash;const facts=STATE.lines.filter(l=>/^f/.test(l.id)).slice(0,2).map(l=>l.text).join(' ');
+ const url='https://en.wikipedia.org/wiki/'+encodeURIComponent(STATE.T.title.replace(/ /g,'_'));
+ const desc=`📜 ${V.biz}, Part ${V.epN}: ${V.part.h}
+
+${facts}
+
+In this part: ${V.part.h}, told as an animated ${STYLES[STATE.style].n.toLowerCase()} story.
+${V.prev?`\n⏮ Previous part: ${V.prev} [add link]`:''}${V.next?`\n⏭ Next part: ${V.next} (subscribe so you don't miss it)`:''}
+${ch?'\n⏱ Chapters\n'+ch.map(c=>`${fmtT(c.t)} ${c.name}`).join('\n')+'\n':''}
+📚 Source: Wikipedia, “${STATE.T.title}” (CC BY-SA 4.0) ${url}
+Facts are simplified for narration. Please check important details before publishing.
+
+🔔 Subscribe for the full ${V.biz} series.
+
+${tg.join(' ')}`;
+ return{desc,sdesc:`${V.part.h}: ${V.biz}, part ${V.epN}, in under a minute.\n\n${[...tg,'#shorts'].join(' ')}`,pin:`Which part of ${V.topic} history surprised you most? 👇 Next up: ${V.next||'a brand new series'}.`}}
+function tagsTopic(V){const T=V.topic.toLowerCase(),P=V.part.h.replace(/\s*\(.*?\)/,'').toLowerCase();const ents=[...new Set(STATE.lines.filter(l=>/^f/.test(l.id)).map(l=>entityOf(l.text)).filter(Boolean).map(e=>e.toLowerCase()))].slice(0,6);
+ let list=[T,`${T} history`,P,...(P.includes(T)?[]:[`${T} ${P}`]),V.biz.toLowerCase(),'history','animated history','history explained',`${T} explained`,{flat:'flat animation',comic:'comic animation',cartoon:'cartoon animation'}[STATE.style],'documentary','history facts',...ents,'educational','storytelling'];
+ list=list.map(t=>t.replace(/[<>,]/g,'').trim()).filter((t,i,a)=>t&&a.indexOf(t)===i);const out=[];let len=0;for(const t of list){if(len+t.length+2>495)break;out.push(t);len+=t.length+2}
+ const ht=s=>'#'+s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,'And').replace(/[^A-Za-z0-9]+(.)?/g,(m,ch)=>ch?ch.toUpperCase():'').replace(/^./,x=>x.toUpperCase());
+ return{list:out,hash:[ht(V.topic),'#History',ht(V.biz)].filter((x,i,a)=>a.indexOf(x)===i)}}
+function refreshParts(){const T=STATE.T;if(!T)return;const S=SER.get()||SER.ensure(T.name);const ep=Math.min(S.ep,T.parts.length-1);
+ setTStat(`📚 <b>${esc(T.title)}</b> on ${T.lang==='kn'?'Kannada ':''}Wikipedia · ${T.parts.length} parts · series “${esc(T.name)}”`);
+ $('#ptName').textContent=`Part ${ep+1} of ${T.parts.length}`;$('#ptPrev').disabled=ep===0;$('#ptNext').disabled=ep>=T.parts.length-1;
+ $('#ptList').innerHTML=T.parts.map((p,k)=>`<div class="ep ${k===ep?'cur':''}" data-k="${k}"><span class="s">${S.eps[k]&&k!==ep?'✓':k===ep?'▶':'·'}</span><span>Part ${k+1}: ${esc(/^introduction$/i.test(p.h)?(T.lang==='kn'?'ಪರಿಚಯ':'The Story of '+T.title):p.h)}</span></div>`).join('');
+ $$('#ptList .ep').forEach(e=>e.onclick=()=>goPart(+e.dataset.k));const cur=$('#ptList .cur');cur&&cur.scrollIntoView({block:'nearest'})}
+function goPart(k){const S=SER.get();if(!S||!STATE.T)return;S.ep=clamp(k,0,STATE.T.parts.length-1);SER.set(S);STATE.edits={};$('#ownScript').value='';generate()}
+function partsGrid(V){const S=SER.get();$('#ideas').innerHTML=V.parts.map((p,k)=>`<div class="idea ${S.eps[k]&&k!==V.ep?'done':''} ${k===V.ep?'cur':''}"><span class="f">Part ${k+1}</span><b>${esc(/^introduction$/i.test(p.h)&&V.lang==='kn'?'ಪರಿಚಯ':p.h)}</b><p>${esc(V.lang==='kn'?shortKn(p.s[0]||''):shortTxt(p.s[0]||''))}</p><button class="btn ${k===V.ep?'':'pri'}" data-k="${k}">${k===V.ep?'▶ Current':S.eps[k]?'↺ Remake':'Make this part →'}</button></div>`).join('');
+ $$('#ideas button').forEach(b=>b.onclick=()=>{goPart(+b.dataset.k);showTab('video');window.scrollTo({top:0,behavior:'smooth'})})}
+function generateTopic(){
+ const q=$('#ttopic').value.trim();if(!q){setTStat('Type a topic to start.');return}
+ if(!STATE.T||STATE.T.q!==q||(STATE.T.lang||'en')!==STATE.lang){if(STATE.tLoading!==q||STATE.tLang!==STATE.lang){STATE.tLang=STATE.lang;loadTopic(q)}return}
+ const V=topicVars();STATE.V=V;STATE.fk='history';const {lines,sl}=topicLines(V);STATE.lines=lines;STATE.sLines=sl;
+ rebuildFilms(true);
+ $('#vChips').innerHTML=[V.lang==='kn'?'📜 ಕನ್ನಡ ಇತಿಹಾಸ ಸರಣಿ':'📜 History series','🎨 '+STYLES[STATE.style].n,'⏱ '+fmtT(STATE.film.duration),`📺 Part ${V.epN}/${V.parts.length}`].map(c=>`<span class="chip">${esc(c)}</span>`).join('');
+ $('#sChips').innerHTML=['📜 History','🎨 '+STYLES[STATE.style].n,'⏱ '+fmtT(STATE.sfilm.duration),'9:16'].map(c=>`<span class="chip">${esc(c)}</span>`).join('');
+ const T=V.lang==='kn'?titlesKn(V):titlesTopic(V);STATE.titles=T;$('#vTitle').textContent=T.video[0];$('#sTitle').textContent=T.shorts[0];
+ $('#tList').innerHTML=T.video.map((t,k)=>titleRow(t,k===0)).join('');$('#tsList').innerHTML=T.shorts.map((t,k)=>titleRow(t,k===0)).join('');
+ $$('.ti [data-t]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.t);toast('Title copied')});
+ drawThumbs(V,'history');
+ const D=V.lang==='kn'?descKn(V):descTopic(V,T);$('#desc').value=D.desc;$('#sdesc').value=D.sdesc;$('#pin').value=D.pin;$('#dCount').textContent=D.desc.length+' / 5000';
+ const tg=V.lang==='kn'?tagsKn(V):tagsTopic(V);$('#tags').value=tg.list.join(', ');$('#tagCount').textContent=tg.list.join(', ').length+' / 500 characters';$('#tagChips').innerHTML=tg.list.map(t=>`<span class="chip">${esc(t)}</span>`).join('');$('#hash').value=tg.hash.join(' ');
+ partsGrid(V);production(V,'history');
+ const S=SER.get();S.eps[V.ep]={t:V.part.h,title:T.video[0]};SER.set(S);refreshParts();
+ voiceJob()}
+function setMode(m){STATE.mode=m;document.body.classList.toggle('mode-topic',m==='topic');$$('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#ideasTab').textContent=m==='topic'?'📚 All parts':'📚 Topics & series';STATE.edits={};generate()}
+function initTopicUI(){
+ $$('.modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+ $('#tChips').innerHTML=TCHIPS.en.map(x=>`<button class="chip">${esc(x)}</button>`).join('');$$('#tChips .chip').forEach(b=>b.onclick=()=>{$('#ttopic').value=b.textContent;$('#ownScript').value='';generate()});
+ $$('#langSeg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+ $('#ttopic').onchange=()=>{$('#ownScript').value='';generate()};$('#ttopic').onkeydown=e=>{if(e.key==='Enter')$('#ttopic').blur()};
+ $('#ptNext').onclick=()=>{const S=SER.get();if(S){goPart(S.ep+1);toast('Part '+(S.ep+1))}};$('#ptPrev').onclick=()=>{const S=SER.get();if(S)goPart(S.ep-1)};
+ $('#chan').onchange=generate;$('#ownScript').onchange=()=>{STATE.edits={};generate()};
+}
+
+/* ============ Kannada narration (topic mode) ============ */
+const isKn=()=>STATE.mode==='topic'&&STATE.lang==='kn';
+const knDigits=s=>s.replace(/([\u0C80-\u0CE5])೦/g,'$1ಂ').replace(/[೦-೯]/g,d=>'೦೧೨೩೪೫೬೭೮೯'.indexOf(d));
+const KU=['','ಒಂದು','ಎರಡು','ಮೂರು','ನಾಲ್ಕು','ಐದು','ಆರು','ಏಳು','ಎಂಟು','ಒಂಬತ್ತು'],KTEEN=['ಹತ್ತು','ಹನ್ನೊಂದು','ಹನ್ನೆರಡು','ಹದಿಮೂರು','ಹದಿನಾಲ್ಕು','ಹದಿನೈದು','ಹದಿನಾರು','ಹದಿನೇಳು','ಹದಿನೆಂಟು','ಹತ್ತೊಂಬತ್ತು'],KT=['','','ಇಪ್ಪತ್ತ','ಮೂವತ್ತ','ನಲವತ್ತ','ಐವತ್ತ','ಅರವತ್ತ','ಎಪ್ಪತ್ತ','ಎಂಬತ್ತ','ತೊಂಬತ್ತ'],KJ=['ು','ೊಂದು','ೆರಡು','','','ೈದು','ಾರು','ೇಳು','ೆಂಟು','ೊಂಬತ್ತು'],KH=['','ನೂರು','ಇನ್ನೂರು','ಮುನ್ನೂರು','ನಾನೂರು','ಐನೂರು','ಆರುನೂರು','ಏಳುನೂರು','ಎಂಟುನೂರು','ಒಂಬೈನೂರು'];
+function kn100(n){if(n<10)return KU[n];if(n<20)return KTEEN[n-10];const t=Math.floor(n/10),u=n%10;return u===3||u===4?KT[t].slice(0,-1)+KU[u]:KT[t]+KJ[u]}
+function kn1000(n){const h=Math.floor(n/100),r=n%100;return h?(r?KH[h].slice(0,-1)+' '+kn100(r):KH[h]):kn100(r)}
+function knNum(n){if(!isFinite(n))return'';if(n===0)return'ಸೊನ್ನೆ';if(n>=1e7){const c=Math.floor(n/1e7),r=n%1e7;return knNum(c)+' ಕೋಟಿ'+(r?' '+knNum(r):'')}
+ const l=Math.floor(n/1e5),th=Math.floor(n%1e5/1000),r=n%1000;let o='';if(l)o=kn100(l)+' ಲಕ್ಷ'+(th||r?'ದ ':'');if(th)o+=(th===1?'ಒಂದು':kn100(th))+' ಸಾವಿರ'+(r?'ದ ':'');if(r)o+=kn1000(r);return o.trim()}
+function spokenKn(t){t=knDigits(t).replace(/ಕ್ರಿ\.?\s?ಶ\.?\s?/g,'ಕ್ರಿಸ್ತ ಶಕ ').replace(/ಕ್ರಿ\.?\s?ಪೂ\.?\s?/g,'ಕ್ರಿಸ್ತ ಪೂರ್ವ ').replace(/ಕಿ\.?\s?ಮೀ\.?/g,'ಕಿಲೋಮೀಟರ್').replace(/(\d)\s*[–-]\s*(\d)/g,'$1ರಿಂದ $2').replace(/[—–]/g,', ').replace(/[\u200c\u200d]/g,'');
+ return t.replace(/(\d[\d,]*)(?:\.\d+)?([\u0C80-\u0CFF]*)/g,(m,a,suf)=>{let w=knNum(parseInt(a.replace(/,/g,''),10));if(suf){if(w.endsWith('ು'))w=w.slice(0,-1);return w+suf}return w})}
+const ABBR_KN=new Set(['ಕ್ರಿ','ಶ','ಪೂ','ಕಿ','ಮೀ','ಡಾ','ಸೆ','ಮಿ','ಕೆ','ಜಿ','ಎಂ','ಎಸ್','ಸಿ','ನಂ','ಸಂ','ಇ','ಪು','ಗ್ರಾ','ಶ್ರೀ','ಡಿ','ಎಚ್','ಬಿ','ಎ','ಆರ್','ಟಿ','ವಿ','ಪಿ','ಎನ್','ಕಿ.ಮೀ']);
+function splitSentencesKn(t){const raw=knDigits(t).replace(/[\u200c\u200d]/g,'').replace(/\s+/g,' ').split(/(?<=[.!?।])\s+/);const out=[];for(const x of raw){const prev=out[out.length-1];const lw=prev&&prev.replace(/[.!?।]$/,'').split(/[\s.(]/).pop();if(prev&&(ABBR_KN.has(lw)||/^[A-Za-z]$/.test(lw)||lw.length<=1))out[out.length-1]+=' '+x;else out.push(x)}
+ return out.map(x=>cleanS(x.replace(/।$/,'.'))).filter(x=>{const w=x.split(' ').length;return w>=4&&w<=40&&KN_RX.test(x)&&!/[{}=<>|\\]|displaystyle/.test(x)&&/[.!?]$/.test(x)})}
+const WSKIP_KN=/^(ಉಲ್ಲೇಖ|ಉಲ್ಲೇಖಗಳು|ಬಾಹ್ಯ ಕೊಂಡಿ|ಬಾಹ್ಯ ಕೊಂಡಿಗಳು|ಹೊರಗಿನ ಕೊಂಡಿಗಳು|ಇವನ್ನೂ ನೋಡಿ|ಇದನ್ನೂ ನೋಡಿ|ನೋಡಿ|ಹೆಚ್ಚಿನ ಓದಿಗೆ|ಹೆಚ್ಚಿನ ಓದು|ಟಿಪ್ಪಣಿ|ಟಿಪ್ಪಣಿಗಳು|ಆಕರ|ಆಕರಗಳು|ಆಧಾರ|ಆಧಾರಗಳು|ಮೂಲಗಳು|ಗ್ರಂಥಸೂಚಿ|ಚಿತ್ರಸಂಪುಟ|ಚಿತ್ರಗಳು|ಗ್ಯಾಲರಿ|ಸಂಬಂಧಿತ ಲೇಖನಗಳು|ಇವನ್ನೂ ಗಮನಿಸಿ|ಉಲ್ಲೇಖನಗಳು|ಪರಾಮರ್ಶನಗಳು|ಹೊರಸಂಪರ್ಕಗಳು)$/;
+const KSER={diaries:'ಡೈರೀಸ್',dairies:'ಡೈರೀಸ್',diary:'ಡೈರಿ',series:'ಸರಣಿ',stories:'ಕಥೆಗಳು',story:'ಕಥೆ',history:'ಇತಿಹಾಸ','history of':'ಇತಿಹಾಸ',chronicles:'ಚರಿತ್ರೆ',chronicle:'ಚರಿತ್ರೆ',episodes:'ಸರಣಿ',episode:'ಸರಣಿ',parts:'ಸರಣಿ',part:'ಸರಣಿ',explained:'ವಿವರಣೆ',saga:'ಗಾಥೆ',tales:'ಕಥೆಗಳು',tale:'ಕಥೆ'};
+const HKW_KN=[[/ರಾಜ(?!ಧಾನಿ)|ಚಕ್ರವರ್ತಿ|ಸುಲ್ತಾನ|ಅರಸ|ದೊರೆ|ಸಾಮ್ರಾಟ|ರಾಣಿ|ಆಳ್ವಿಕೆ|ಪಟ್ಟಾಭಿಷೇಕ|ಸಿಂಹಾಸನ|ವಂಶ|ಒಡೆಯ/,'👑','crown'],[/ಯುದ್ಧ|ಸೈನ್ಯ|ಸೈನಿಕ|ದಾಳಿ|ಆಕ್ರಮಣ|ಕದನ|ಮುತ್ತಿಗೆ|ಸೇನೆ|ಹೋರಾ/,'⚔️','helmet'],[/ದೇವಾಲಯ|ದೇವಸ್ಥಾನ|ಗುಡಿ|ದೇವರ|ದೇವತೆ|ಪೂಜೆ|ಮಸೀದಿ|ಬಸದಿ|ಶಿವ|ವಿಷ್ಣು|ಲಿಂಗ|ಗಣೇಶ|ಗಣಪತಿ|ಧರ್ಮ/,'🛕'],[/ವ್ಯಾಪಾರ|ಮಾರುಕಟ್ಟೆ|ಬಜಾರ್|ಸಂಪತ್ತು|ಚಿನ್ನ|ವಜ್ರ|ತೆರಿಗೆ|ನಾಣ್ಯ|ಶ್ರೀಮಂತ/,'💰'],[/ಹಡಗು|ನೌಕಾ/,'🚢'],[/ವಿಮಾನ|ಬಾಂಬ್/,'✈️'],[/ನದಿ|ಕೆರೆ|ಸಮುದ್ರ|ಸಾಗರ|ಜಲ/,'🌊'],[/ಮರಣ|ಸಾವು|ಸಾವನ್ನ|ಸತ್ತ|ಕೊಲ್ಲ|ಹತ್ಯೆ|ಕ್ಷಾಮ|ಮೃತ/,'🕯️'],[/ನಗರ|ಪಟ್ಟಣ|ಕೋಟೆ|ಅರಮನೆ|ರಾಜಧಾನಿ|ಮಹಲ್/,'🏰'],[/ಒಪ್ಪಂದ|ಸಂಧಿ|ಕಾನೂನು|ಶಾಸನ/,'📜'],[/ಯುನೆಸ್ಕೋ|ಪರಂಪರೆ|ಸ್ಮಾರಕ|ಅವಶೇಷ|ಉತ್ಖನನ|ಪುರಾತತ್ವ|ಪ್ರಾಚ್ಯ/,'🏛️'],[/ಕಲೆ|ಶಿಲ್ಪ|ಕವಿ|ಕಾವ್ಯ|ಸಾಹಿತ್ಯ|ಸಂಗೀತ|ನೃತ್ಯ|ಕಂಬ/,'🎨'],[/ಕೃಷಿ|ವ್ಯವಸಾಯ|ಬೆಳೆ|ಭತ್ತ/,'🌾'],[/ಆನೆ|ಕುದುರೆ/,'🐘'],[/ಭಾಷೆ|ಕನ್ನಡ|ಸಂಸ್ಕೃತ|ಲಿಪಿ/,'🗣️']];
+const STAMPS_KN=[[/ನಾಶ|ಧ್ವಂಸ|ಲೂಟಿ/,'ನಾಶ!'],[/ಹತ್ಯೆ|ಕೊಲ್ಲಲ್ಪಟ್ಟ|ಕೊಂದ/,'ಹತ್ಯೆ!'],[/ಶರಣಾಗ/,'ಶರಣಾಗತಿ!'],[/ಸೋಲು|ಸೋತ|ಪತನ|ಅವನತಿ|ಅಂತ್ಯಗೊಂಡ/,'ಪತನ!'],[/ಆಕ್ರಮಣ|ದಾಳಿ/,'ದಾಳಿ!'],[/ಗೆಲುವು|ಗೆದ್ದ|ವಶಪಡಿಸ/,'ಗೆಲುವು!'],[/ಸ್ಥಾಪಿಸ|ಸ್ಥಾಪನೆ/,'ಸ್ಥಾಪನೆ!']];
+const SADW_KN=/ನಾಶ|ಸೋಲು|ಸೋತ|ಮರಣ|ಸಾವು|ಸಾವನ್ನ|ಅವನತಿ|ಪತನ|ಹತ್ಯೆ|ಕ್ಷಾಮ|ಅಂತ್ಯ|ಧ್ವಂಸ/,CHEERW_KN=/ಸ್ಥಾಪಿಸ|ಗೆಲುವು|ಗೆದ್ದ|ಸುವರ್ಣ|ಸಮೃದ್ಧ|ಶ್ರೀಮಂತ|ಪ್ರಸಿದ್ಧ|ವಿಖ್ಯಾತ|ಕಟ್ಟಿಸ|ವೈಭವ/;
+const YEARRX_KN=/(ಕ್ರಿ\.?\s?ಪೂ\.?\s?|ಕ್ರಿ\.?\s?ಶ\.?\s?)(\d{2,4})(?!\d)|(?<!\d)(1\d{3}|20[0-2]\d)(?!\d)|(?<!\d)(\d{1,2})ನೇ\s?ಶತಮಾನ/;
+const DYKW_KN=/ಅತ್ಯಂತ|ಮೊದಲ|ದೊಡ್ಡ|ಶ್ರೀಮಂತ|ಪ್ರಸಿದ್ಧ|ಏಕೈಕ|ವಿಖ್ಯಾತ|ಎಂದು ಕರೆಯ|ಹೆಸರು/;
+const KSTOP=new Set('ಮತ್ತು ಈ ಆ ಇದು ಅದು ಅವರು ಅವನು ಅವಳು ಇವರು ಒಂದು ಎಂದು ಹಾಗೂ ಆದರೆ ಎಂಬ ಮೇಲೆ ಕೆಳಗೆ ಬಳಿ ನಂತರ ಮೊದಲು ಸಮಯದಲ್ಲಿ ಕಾಲದಲ್ಲಿ ಇದೆ ಇತ್ತು ಇದ್ದ ಇರುವ ಆಗಿತ್ತು ಆಗಿದೆ ಎಂಬುದು ಬಹಳ ಹಲವು ಅನೇಕ ಕೆಲವು ಎಲ್ಲಾ ತನ್ನ ಅವನ ಅವರ ಇದರ ಅದರ ಸುಮಾರು ಕೂಡ ಸಹ ಮಾತ್ರ ಇನ್ನೂ ಈಗ ಅಲ್ಲಿ ಇಲ್ಲಿ ಮಾಡಿದ ಮಾಡಿದರು ಎನ್ನುತ್ತದೆ ಸಾಮ್ರಾಜ್ಯ ಸಾಮ್ರಾಜ್ಯದ ಸಾಮ್ರಾಜ್ಯವನ್ನು ರಾಜ ದೇವಾಲಯ ಶತಮಾನ ಶತಮಾನದಲ್ಲಿ ವರ್ಷ ವರ್ಷಗಳ ಹೀಗೆ ಅಥವಾ ಹಾಗು ಇಲ್ಲಿನ ಅಲ್ಲದೆ ಮೂಲಕ ಕುರಿತು ಬಗ್ಗೆ ನಡುವೆ ಹೊಂದಿದ್ದ ಪ್ರಕಾರ ಇಂದು ಕಾಲ ಕಾಲದ ಸ್ಥಳ ಭಾಗ ಭಾಗದಲ್ಲಿ'.split(' '));
+const KSUF=['ದಲ್ಲಿ','ಯಲ್ಲಿ','ನಲ್ಲಿ','ರಲ್ಲಿ','ವಲ್ಲಿ','ದಿಂದ','ಯಿಂದ','ನಿಂದ','ರಿಂದ','ಯನ್ನು','ವನ್ನು','ನನ್ನು','ರನ್ನು','ದನ್ನು','ಕ್ಕೆ','ಯಿಗೆ','ನಿಗೆ','ರಿಗೆ','ಗೆ','ಯು','ವು','ನು','ರು','ದ','ಯ','ನ','ರ'];
+function knVocab(){const T=STATE.T;if(!T._kv){const f=new Map();T.parts.forEach(p=>p.s.forEach(x=>x.replace(/[^\u0C80-\u0CFF\s]/g,' ').split(/\s+/).forEach(w=>{if(w)f.set(w,(f.get(w)||0)+1)})));T._kv=f}return T._kv}
+function knStem(w){const V=knVocab();for(const s of KSUF){if(w.length>s.length+2&&w.endsWith(s)){const b=w.slice(0,-s.length);if(s.length>=2||V.has(b)||V.has(b+'ು')||[...'ಯವನರ'].some(x=>V.has(b+x+'ು')))return b}}return w}
+const KN_NAMES=()=>KN_NAMES._s||(KN_NAMES._s=Object.values(KN_DICT).sort((a,b)=>b.length-a.length));
+function entityKn(x,used){const ws=x.replace(/[^\u0C80-\u0CFF\s]/g,' ').split(/\s+/).filter(Boolean);
+ for(const w of ws){const n=KN_NAMES().find(n=>w.startsWith(n));if(n&&!(used&&used.has(n))&&n.length>2)return n}
+ const V=knVocab();let best=null,bs=1;for(const w of ws){if(w.length<4||KSTOP.has(w))continue;const st=knStem(w);if(KSTOP.has(st)||st.length<3||(used&&used.has(st)))continue;let f=0;V.forEach((c,k)=>{if(k.startsWith(st))f+=c});if(f>bs){bs=f;best=st}}return best}
+function shortKn(x,mx=9){x=x.replace(/[.!?।]$/,'');let w=x.split(' ');if(w.length>mx+2){const c=x.indexOf(',');if(c>0&&x.slice(0,c).split(' ').length<=mx+2&&x.slice(0,c).split(' ').length>=3)x=x.slice(0,c);else x=w.slice(0,mx).join(' ')+'…'}return x}
+function sScoreKn(x){let s=0;const w=x.split(' ').length;if(YEARRX_KN.test(x))s+=3;if(/\d/.test(x))s+=1;if(KN_NAMES().some(n=>x.includes(n)))s+=1;if(HKW_KN.slice(0,2).some(k=>k[0].test(x)))s+=1;if(DYKW_KN.test(x))s+=1;if(/^(ಇದು|ಅವನು|ಅವರು|ಅವಳು|ಇವರು|ಇದರ|ಅವನ|ಅವರ)\s/.test(x))s-=2;if(w>=5&&w<=18)s+=1;if(w>24)s-=2;return s}
+function heroForKn(x,ctx){const kw=HKW_KN.find(k=>k[0].test(x));const em=kw?kw[1]:ctx.icons[ctx.i%ctx.icons.length],hat=kw&&kw[2]||(HKW_KN[0][0].test(x)?'crown':null);const mood=SADW_KN.test(x)?'sad':CHEERW_KN.test(x)?'cheer':'happy';const st=STAMPS_KN.find(k=>k[0].test(x));
+ const base={hat,em,mood};
+ if(ctx.photo&&ctx.i===1)return{...base,k:'photo',label:ctx.title};
+ if(st&&ctx.i-ctx.lastStamp>=3&&st[1]!==ctx.lastSt){ctx.lastStamp=ctx.i;ctx.lastSt=st[1];return{...base,k:'stamp',under:shortKn(x,6),st:st[1],mood:'shock'}}
+ const cm=!ctx.counter&&x.match(/(\d{1,3}(?:,\d{3})+|\d+)\s*(ಲಕ್ಷ|ಕೋಟಿ|ಸಾವಿರ)?\s+([\u0C80-\u0CFF]{3,})/);if(cm){let v=parseFloat(cm[1].replace(/,/g,''));if(cm[2])v*=cm[2]==='ಲಕ್ಷ'?1e5:cm[2]==='ಕೋಟಿ'?1e7:1e3;if(v>=1000&&!(v<=2100&&!cm[2]&&!/,/.test(cm[1]))&&!/^(ಕಿ|ರಲ್ಲಿ|ರಿಂದ|ರವರೆಗೆ|ನೇ)/.test(cm[3])){ctx.counter=1;return{...base,k:'counter',v:Math.round(v),suf:'',cap:cm[3],mood:'cheer'}}}
+ const ym=x.match(YEARRX_KN);if(ym&&ctx.last!=='year'){const yt=ym[2]?(/ಪೂ/.test(ym[1])?'ಕ್ರಿ.ಪೂ. ':'')+ym[2]:ym[3]?ym[3]:ym[4]+'ನೇ ಶತಮಾನ';return{...base,k:'year',y:yt,text:shortKn(x)}}
+ if(DYKW_KN.test(x)&&ctx.quotes<2){ctx.quotes++;return{...base,k:'quote',head:'ನಿಮಗೆ ಗೊತ್ತೇ?',sent:shortKn(x)}}
+ const en=entityKn(x,ctx.used)||entityKn(x);if(en){ctx.used.add(en);ctx.lastEn=en}return{...base,k:'card',title:en||ctx.h,body:shortKn(x)}}
+const kwc=x=>spokenKn(x).split(' ').length;
+function splitLongKn(x){if(kwc(x)<=20)return[x];const ps=x.replace(/[.!?]$/,'').split(/\s[-–—]\s|;\s/).map(y=>y.trim()).filter(y=>y.split(' ').length>=4);return ps.length>1?ps.map(y=>y+'.'):[x]}
+function linesKn(V){
+ const part=V.part,own=$('#ownScript').value.trim(),n=V.epN;let pool=part.s.flatMap(splitLongKn);const sh=pool.filter(x=>kwc(x)<=24);if(sh.length>=4)pool=sh;
+ const sents=own?splitSentencesKn(own.replace(/\n+/g,' ')).concat(own.split(/\n+/).filter(x=>x.trim()&&!/[.!?।]$/.test(x.trim())).map(x=>x.trim()+'.')).slice(0,20):pickBudget(pool,{30:16,60:36,90:60}[STATE.len],V.alt,9,sScoreKn,kwc,STATE.len==30?2:3);
+ const ctx={i:0,used:new Set(),icons:V.N.e,h:part.h.replace(/\s*\(.*?\)$/,''),title:V.topic,photo:V.ep===0&&!!(STATE.T.imgEl||STATE.img),lastStamp:-9,counter:0,quotes:0,last:''};
+ const open=V.ep===0?`ನಮಸ್ಕಾರ! ಇದು ${V.biz}. ಭಾಗ 1: ${part.h}.`:`${V.biz}, ಭಾಗ ${n}. ಹಿಂದಿನ ಭಾಗದಲ್ಲಿ: ${V.prev}. ಇಂದು: ${part.h}.`;
+ const lines=[{...L('ಭಾಗ '+n,open,{k:'big',t:'ಭಾಗ '+n,sub:part.h},{s:1,g:.4}),id:'open'}];
+ sents.forEach((x,i)=>{ctx.i=i+1;const h=heroForKn(x,ctx);ctx.last=h.k;lines.push({...L(part.h,x,h,{s:1}),id:'f'+i})});
+ if(V.next)lines.push({...L('ಮುಂದಿನ ಭಾಗ',`ಮುಂದಿನ ಭಾಗದಲ್ಲಿ: ${V.next}.`,{k:'card',title:'ಮುಂದಿನ ಭಾಗ',body:V.next,mood:'cheer',em:'⏭️'},{s:1}),id:'next'});
+ lines.push({...L('ಫಾಲೋ',V.next?`ಭಾಗ ${n+1} ಮಿಸ್ ಮಾಡಬೇಡಿ. ${V.chan||V.biz} ಫಾಲೋ ಮಾಡಿ.`:`ಇನ್ನಷ್ಟು ಕಥೆಗಳಿಗಾಗಿ ${V.chan||V.biz} ಫಾಲೋ ಮಾಡಿ.`,{k:'cta',t:V.next?`ಭಾಗ ${n+1}ಕ್ಕಾಗಿ ಫಾಲೋ ಮಾಡಿ`:'ಇನ್ನಷ್ಟು ಕಥೆಗಳಿಗೆ ಫಾಲೋ ಮಾಡಿ',sub:V.chan||V.biz},{s:1,g:1}),id:'cta'});
+ lines.forEach(l=>{if(STATE.edits[l.id])l.text=STATE.edits[l.id]});
+ const facts=lines.filter(l=>/^f/.test(l.id));const best=facts.slice().sort((a,b)=>(sScoreKn(b.text)-kwc(b.text)/5)-(sScoreKn(a.text)-kwc(a.text)/5)).reduce((acc,l)=>{const tot=acc.reduce((t,x)=>t+kwc(x.text),0);if(acc.length<3&&(tot+kwc(l.text)<=32||!acc.length))acc.push(l);return acc},[]).sort((a,b)=>facts.indexOf(a)-facts.indexOf(b));
+ const sl=[{...L('ಹುಕ್',`${V.biz}, ಭಾಗ ${n}, ಒಂದೇ ನಿಮಿಷದಲ್ಲಿ.`,{k:'big',t:'ನಿಮಗೆ ಗೊತ್ತೇ?',sub:part.h},{g:.25}),id:'hook'},...best,{...L('ಫಾಲೋ',`${V.biz} ಭಾಗ ${n+1}ಕ್ಕಾಗಿ ಫಾಲೋ ಮಾಡಿ.`,{k:'cta',t:'ಫಾಲೋ ಮಾಡಿ',sub:V.chan||V.biz},{g:.6}),id:'follow'}];
+ sl.forEach(l=>{if(STATE.edits['s:'+l.id])l.text=STATE.edits['s:'+l.id]});
+ return{lines,sl}}
+function titlesKn(V){const P=V.part.h.replace(/\s*\(.*?\)$/,''),n=V.epN,B=V.biz,TT=V.topic,EN=STATE.T.enTitle||'';
+ const video=[`${B} ಭಾಗ ${n}: ${P}`,`${P} | ${TT} ಇತಿಹಾಸ`,`${TT} ಕಥೆ, ಭಾಗ ${n}: ${P}`,...(EN?[`${EN} History in Kannada | Part ${n} | ${TT}`]:[]),`${TT} ಇತಿಹಾಸ ${STATE.len} ಸೆಕೆಂಡುಗಳಲ್ಲಿ | ಭಾಗ ${n}`,`${P}: ನಿಜವಾಗಿ ನಡೆದದ್ದು ಏನು?`,`${TT}: ${P} (ಅನಿಮೇಷನ್)`].filter((t,i,a)=>a.indexOf(t)===i);video.sort((a,b)=>(a.length>70)-(b.length>70));
+ return{video,shorts:[`${P} ಒಂದೇ ನಿಮಿಷದಲ್ಲಿ #shorts`,`${TT} ಬಗ್ಗೆ ಇದು ನಿಮಗೆ ಗೊತ್ತೇ? 😳 #shorts`,`${B} ಭಾಗ ${n} #shorts`,...(EN?[`${EN} history in Kannada #shorts`]:[])]}}
+function tagsKn(V){const T=V.topic,P=V.part.h.replace(/\s*\(.*?\)/,''),EN=(STATE.T.enTitle||'').toLowerCase();const ents=[...new Set(STATE.lines.filter(l=>/^f/.test(l.id)).map(l=>entityKn(l.text)).filter(Boolean))].slice(0,6);
+ let list=[T,`${T} ಇತಿಹಾಸ`,P,V.biz,'ಕನ್ನಡ','ಇತಿಹಾಸ','ಕನ್ನಡ ಇತಿಹಾಸ',...(karnatakaCtx()?['ಕರ್ನಾಟಕ ಇತಿಹಾಸ','karnataka history']:[]),...(EN?[`${EN} history in kannada`,`${EN} kannada`,EN]:[]),'kannada history','history in kannada','kannada animation','kannada story',{flat:'flat animation',comic:'comic animation',cartoon:'cartoon animation'}[STATE.style],...ents,'ಕನ್ನಡ ಕಥೆ','educational'];
+ list=list.map(t=>t.replace(/[<>,]/g,'').trim()).filter((t,i,a)=>t&&a.indexOf(t)===i);const out=[];let len=0;for(const t of list){if(len+t.length+2>495)break;out.push(t);len+=t.length+2}
+ const kh=s=>'#'+s.replace(/[^\u0C80-\u0CFFA-Za-z0-9]+/g,'');const ht=s=>'#'+s.replace(/[^A-Za-z0-9]+(.)?/g,(m,ch)=>ch?ch.toUpperCase():'').replace(/^./,x=>x.toUpperCase());
+ return{list:out,hash:[kh(T),'#ಕನ್ನಡ','#KannadaHistory',...(EN?[ht(EN)]:[])].filter((x,i,a)=>x.length>1&&a.indexOf(x)===i)}}
+function descKn(V){const ch=chapters(STATE.film);const tg=tagsKn(V).hash;const facts=STATE.lines.filter(l=>/^f/.test(l.id)).slice(0,2).map(l=>l.text).join(' ');
+ const url='https://kn.wikipedia.org/wiki/'+encodeURIComponent(STATE.T.title.replace(/ /g,'_'));
+ const desc=`📜 ${V.biz}, ಭಾಗ ${V.epN}: ${V.part.h}
+
+${facts}
+
+ಈ ಭಾಗದಲ್ಲಿ: ${V.part.h}. ಕನ್ನಡದಲ್ಲಿ ಅನಿಮೇಟೆಡ್ ಕಥೆಯಾಗಿ.
+${V.prev?`\n⏮ ಹಿಂದಿನ ಭಾಗ: ${V.prev} [ಲಿಂಕ್ ಸೇರಿಸಿ]`:''}${V.next?`\n⏭ ಮುಂದಿನ ಭಾಗ: ${V.next} (ಮಿಸ್ ಮಾಡದಿರಲು ಸಬ್‌ಸ್ಕ್ರೈಬ್ ಮಾಡಿ)`:''}
+${ch?'\n⏱ ಅಧ್ಯಾಯಗಳು\n'+ch.map(c=>`${fmtT(c.t)} ${c.name}`).join('\n')+'\n':''}
+📚 ಮೂಲ: ಕನ್ನಡ ವಿಕಿಪೀಡಿಯ, “${STATE.T.title}” (CC BY-SA 4.0) ${url}
+ನಿರೂಪಣೆಗಾಗಿ ವಿಷಯವನ್ನು ಸರಳಗೊಳಿಸಲಾಗಿದೆ. ಪ್ರಕಟಿಸುವ ಮೊದಲು ಮುಖ್ಯ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.
+${STATE.T.enTitle?`\n${STATE.T.enTitle} history in Kannada, Part ${V.epN}.\n`:''}
+🔔 ${V.biz} ಸರಣಿಯ ಎಲ್ಲಾ ಭಾಗಗಳಿಗಾಗಿ ಸಬ್‌ಸ್ಕ್ರೈಬ್ ಮಾಡಿ.
+
+${tg.join(' ')}`;
+ return{desc,sdesc:`${V.part.h}: ${V.biz}, ಭಾಗ ${V.epN}, ಒಂದೇ ನಿಮಿಷದಲ್ಲಿ.\n\n${[...tg,'#shorts'].join(' ')}`,pin:`${V.topic} ಇತಿಹಾಸದಲ್ಲಿ ನಿಮಗೆ ಯಾವ ವಿಷಯ ಹೆಚ್ಚು ಆಶ್ಚರ್ಯ ತಂದಿತು? 👇 ಮುಂದಿನ ಭಾಗ: ${V.next||'ಹೊಸ ಸರಣಿ'}.`}}
+async function wikiFindKn(q){
+ const J=async(host,u)=>{const r=await fetch(`https://${host}.wikipedia.org/w/api.php?format=json&origin=*&formatversion=2&`+u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+ const clean=q.replace(SERIESW,'').replace(/\s+/g,' ').trim()||q;SERIESW.lastIndex=0;let knTitle=null,enTitle=null,enImg=null;
+ if(KN_RX.test(clean)){const r=(await J('kn','action=query&list=search&srlimit=5&srsearch='+encodeURIComponent(clean))).query.search;if(!r.length)throw new Error('ಕನ್ನಡ ವಿಕಿಪೀಡಿಯದಲ್ಲಿ “'+clean+'” ಸಿಗಲಿಲ್ಲ. Try another spelling, or type the topic in English.');knTitle=r[0].title}
+ else{const s=async x=>(await J('en','action=query&list=search&srlimit=6&srinfo=suggestion&srprop=wordcount&srsearch='+encodeURIComponent(x))).query;let r=await s(clean);if(!r.search.length&&r.searchinfo&&r.searchinfo.suggestion)r=await s(r.searchinfo.suggestion);
+  if(!r.search.length)throw new Error('Nothing found on Wikipedia for “'+clean+'”');const cand=r.search.filter(x=>!/^List of|\(disambiguation\)/i.test(x.title));const best=cand.find(x=>x.wordcount>1200)||r.search[0];
+  const ps=(await J('en','action=query&prop=langlinks|pageimages&lllang=kn&redirects=1&piprop=thumbnail&pithumbsize=1280&titles='+encodeURIComponent([best,...cand.filter(x=>x!==best)].slice(0,6).map(x=>x.title).join('|')))).query.pages;
+  const order=[best,...cand.filter(x=>x!==best)].map(x=>x.title),byT=t=>ps.find(p=>p.title===t)||ps.find(p=>p.title.toLowerCase()===t.toLowerCase());let p=order.map(byT).find(p=>p&&p.langlinks&&p.langlinks.length)||byT(best.title)||ps[0];enTitle=p.title;enImg=p.thumbnail&&p.thumbnail.source;
+  knTitle=p.langlinks&&p.langlinks[0]&&p.langlinks[0].title;if(!knTitle)throw new Error(`“${p.title}” has no Kannada Wikipedia article yet. Switch the narration to English (pick the ಕನ್ನಡ voice for a Kannada accent), or try a related topic in Kannada.`)}
+ const pg=(await J('kn','action=query&prop=extracts|pageimages|langlinks&lllang=en&explaintext=1&redirects=1&piprop=thumbnail&pithumbsize=1280&titles='+encodeURIComponent(knTitle))).query.pages[0];
+ if(!pg.extract)throw new Error('Could not read the Kannada article');const parts=wikiParts(pg.extract,'kn');if(!parts.length)throw new Error('The Kannada article “'+pg.title+'” is too short to make a series.');
+ return{q,lang:'kn',clean,title:pg.title,enTitle:enTitle||(pg.langlinks&&pg.langlinks[0]&&pg.langlinks[0].title)||'',img:(pg.thumbnail&&pg.thumbnail.source)||enImg,parts}}
+const TCHIPS={en:['Hampi Diaries','World War 2','Mughal Emperors','Chola Dynasty','Ancient Egypt','Roman Empire','Maratha Empire','Space Race'],kn:['Hampi Diaries','ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯ','ಹೊಯ್ಸಳ','ಟಿಪ್ಪು ಸುಲ್ತಾನ್','ಚೋಳ ವಂಶ','ಮೊಘಲ್ ಸಾಮ್ರಾಜ್ಯ','ಕಿತ್ತೂರು ಚೆನ್ನಮ್ಮ','ಎರಡನೇ ಮಹಾಯುದ್ಧ']};
+function setLang(l){STATE.lang=l;if(l==='kn'&&document.fonts)['500','700','800'].forEach(w=>document.fonts.load(`${w} 40px "Noto Sans Kannada"`,'ಕನ್ನಡ').then(()=>{if(STATE.V&&PV.F){drawThumbs(STATE.V,STATE.fk);PV.draw(PV.t);PS.draw(PS.t)}}).catch(()=>{}));$$('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));STATE.edits={};$('#ownScript').value='';
+ $('#tChips').innerHTML=TCHIPS[l].map(x=>`<button class="chip">${esc(x)}</button>`).join('');$$('#tChips .chip').forEach(b=>b.onclick=()=>{$('#ttopic').value=b.textContent;$('#ownScript').value='';generate()});
+ $('#langHint').textContent=l==='kn'?'ಕನ್ನಡ: the story comes from Kannada Wikipedia and the ಕನ್ನಡ voice reads it. Type the topic in English or Kannada.':'';generate()}
+
+/* ============ boot ============ */
+const PV=new Player($('#pv'),'video'),PS=new Player($('#ps'),'short');
+initUI();initTopicUI();STATE.voice='auto';$('#voice').value='auto';
+// first render without downloading the voice; the voice is made after the first Generate click
+(function first(){const vj=voiceJob;window.voiceJob=()=>{};voiceJob=()=>setVStat('🎙 Click Generate to create the free AI voice (one-time ~90 MB download).',null);generate();voiceJob=vj})();
+if(document.fonts){Promise.all(['Poppins','Bangers','Fredoka','Comic Neue'].map(f=>document.fonts.load(`700 40px "${f}"`).catch(()=>{}))).then(()=>document.fonts.ready).then(()=>{if(!STATE.V||!PV.F)return;drawThumbs(STATE.V,STATE.fk);PV.draw(PV.started?undefined:Math.min(PV.F.lines[0].end-.3,2.2));PS.draw(PS.started?undefined:Math.min(PS.F.lines[0].end-.3,2.2))})}
+</script>
+</body>
+</html>
