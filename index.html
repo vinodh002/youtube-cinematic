@@ -79,6 +79,7 @@ details[open] summary{margin-bottom:4px}
 .ctrl .tm{font:600 12px/1 ui-monospace,monospace;color:var(--mut);min-width:80px;text-align:center}
 .tg{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mut);cursor:pointer;user-select:none;margin:0}.tg input{width:auto;accent-color:var(--acc)}
 .vstat{padding:8px 12px;background:#0d0e13;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:10px}
+.vstat .mkv{flex:none;background:var(--acc);color:#111;border:0;border-radius:9px;padding:7px 12px;font:700 12.5px Poppins,sans-serif;cursor:pointer;white-space:nowrap}.vstat .mkv[hidden]{display:none}.vstat .vs{flex:1;min-width:0}
 .vstat .bar{flex:1;height:6px;background:#23263200;border-radius:9px;overflow:hidden;background:#232632}.vstat .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 .script{display:flex;flex-direction:column;gap:6px;max-height:600px;overflow:auto}
 .ln{display:grid;grid-template-columns:50px 1fr;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
@@ -108,8 +109,10 @@ th{color:var(--mut);font-weight:600;font-size:11.5px;text-transform:uppercase;le
 td.m{font-family:ui-monospace,monospace;color:var(--acc);white-space:nowrap}
 .sec{margin-top:20px}.prompts li{margin-bottom:8px;font-size:13px;color:#c9ccd3}
 pre.code{background:#0e0f13;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;white-space:pre-wrap;font:12.5px ui-monospace,monospace}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--acc);color:#111;padding:10px 18px;border-radius:10px;font-weight:700;transition:.25s;z-index:99;max-width:90vw}
-.toast.on{transform:translateX(-50%) translateY(0)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;pointer-events:none;background:var(--acc);color:#111;padding:10px 18px;border-radius:10px;font-weight:700;transition:.25s;z-index:99;max-width:90vw}
+.mbar{display:none}
+@media (max-width:1100px){.mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(13,14,19,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px)}.mbar button{flex:1;border-radius:12px;padding:13px 10px;font:800 15px Poppins,sans-serif;border:1px solid var(--line);background:#1d2030;color:#fff;cursor:pointer}.mbar .gen{background:var(--acc);color:#111;border:0}body{padding-bottom:76px}.toast{bottom:calc(86px + env(safe-area-inset-bottom))!important}.vstat{flex-wrap:wrap}.vstat .vs{flex:1 1 100%}.vstat .bar{flex:1 1 100%}.vstat .mkv{flex:1 1 100%;padding:11px;font-size:14px}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tabs>*{flex:none}}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1}
 .up{display:flex;gap:8px;align-items:center}.up img{width:40px;height:40px;object-fit:cover;border-radius:8px;display:none}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:6px}
 .modes button{border:0;background:none;color:var(--mut);padding:9px 6px;border-radius:9px;font:700 13px Poppins;cursor:pointer}.modes button.on{background:var(--acc);color:#111}
@@ -218,7 +221,8 @@ body.mode-topic .biz-only{display:none!important}body:not(.mode-topic) .top-only
   <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1" id="remix">🎲 New variation</button><button class="btn" style="flex:1" id="dlall">⬇ Text pack</button></div>
 </aside>
 
-<main>
+<div class="mbar"><button class="gen" id="mGo">⚡ Generate</button><button id="mWatch">🎬 Watch video</button></div>
+<main id="mainOut">
   <div class="tabs">
     <button class="tab on" data-p="video">🎬 Video</button><button class="tab" data-p="short">📱 Short</button><button class="tab" data-p="titles">🔤 Titles</button><button class="tab" data-p="thumbs">🖼 Thumbnails</button><button class="tab" data-p="desc">📝 Description</button><button class="tab" data-p="tags">🏷 Tags</button><button class="tab" data-p="ideas" id="ideasTab">📚 Topics & series</button><button class="tab" data-p="prod">🧾 Production</button>
   </div>
@@ -229,7 +233,7 @@ body.mode-topic .biz-only{display:none!important}body:not(.mode-topic) .top-only
       <div class="player" id="pv">
         <div class="stage"><canvas width="1280" height="720"></canvas><button class="bigplay"></button></div>
         <div class="ctrl"><button class="btn play">▶ Play</button><input type="range" class="seek" min="0" max="1000" value="0"><span class="tm">0:00</span><label class="tg"><input type="checkbox" class="capsOn" checked> Captions</label><label class="tg"><input type="checkbox" class="musOn" checked> Music</label><button class="btn red rec">⏺ Record MP4</button></div>
-        <div class="vstat"><span class="vs">Voice</span><div class="bar"><i></i></div></div>
+        <div class="vstat"><span class="vs">Voice</span><div class="bar"><i></i></div><button class="mkv" hidden>🎙 Make AI voice</button></div>
       </div>
       <div>
         <div class="hdr"><h2 style="font-size:17px">Script <span class="note">(click any line to edit it)</span></h2><button class="btn sm" data-copy="script">Copy</button></div>
@@ -244,7 +248,7 @@ body.mode-topic .biz-only{display:none!important}body:not(.mode-topic) .top-only
       <div class="player" id="ps">
         <div class="stage"><canvas width="720" height="1280"></canvas><button class="bigplay"></button></div>
         <div class="ctrl"><button class="btn play">▶ Play</button><input type="range" class="seek" min="0" max="1000" value="0"><span class="tm">0:00</span><label class="tg"><input type="checkbox" class="capsOn" checked> Captions</label><label class="tg"><input type="checkbox" class="musOn" checked> Music</label><button class="btn red rec">⏺ Record MP4</button></div>
-        <div class="vstat"><span class="vs">Voice</span><div class="bar"><i></i></div></div>
+        <div class="vstat"><span class="vs">Voice</span><div class="bar"><i></i></div><button class="mkv" hidden>🎙 Make AI voice</button></div>
       </div>
       <div>
         <div class="hdr"><h2 style="font-size:17px">Short script</h2><button class="btn sm" data-copy="sscript">Copy</button></div>
@@ -827,29 +831,49 @@ async function kannadaText(text){const fixes=pronFixes(),out=[];
   else k=await kannadaWord(w);
   out.push(k+tail)}
  return out.join(' ')}
-const VOICE={tts:null,loading:null,cache:new Map(),job:0,
+/* The voice engines run in a background worker, so the page never freezes while a voice line is made. */
+const VOICE_WORKER_SRC=`
+const KU='https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js',TU='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js';
+let modP=null,tts=null,kn=null;
+function getMod(){if(!modP){modP=(async()=>{let m=null;try{const src=await (await fetch(KU)).text();const pat='export{Ef as KokoroTTS,';if(src.includes(pat)&&src.includes('async function df(e,A="a",t=!0)')){const bu=URL.createObjectURL(new Blob([src.split('import.meta.url').join(JSON.stringify(KU)).replace(pat,'export{df as phonemizeK,Ef as KokoroTTS,')],{type:'text/javascript'}));m=await import(bu)}}catch(e){m=null}if(!m)m=await import(KU);return m})();modP.catch(()=>{modP=null})}return modP}
+const prog=id=>p=>{if(p&&p.status==='progress'&&/onnx/.test(p.file||''))postMessage({id,progress:p.progress||0})};
+onmessage=async e=>{const {id,op,a}=e.data;try{let r=null,tr=[];
+ if(op==='hasPh'){r=!!(await getMod()).phonemizeK}
+ else if(op==='ph'){r=await (await getMod()).phonemizeK(a.text,a.lang)}
+ else if(op==='loadK'){if(!tts){const m=await getMod();tts=await m.KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm',progress_callback:prog(id)})}r=true}
+ else if(op==='genK'){const o=a.ph?await tts.generate_from_ids(tts.tokenizer(a.ph,{truncation:true}).input_ids,{voice:a.voice,speed:a.speed}):await tts.generate(a.text,{voice:a.voice,speed:a.speed});const au=new Float32Array(o.audio);r={audio:au,sr:o.sampling_rate};tr=[au.buffer]}
+ else if(op==='loadKn'){if(!kn){const [T]=await Promise.all([import(TU),getMod()]);const R='bernettorlando/mms-tts-kan-ONNX-q8';kn={tok:await T.AutoTokenizer.from_pretrained(R),model:await T.VitsModel.from_pretrained(R,{dtype:'q8',device:'wasm',progress_callback:prog(id)})}}r=true}
+ else if(op==='genKn'){const o=await kn.model(kn.tok(a.text));const au=new Float32Array(o.waveform.data);r={audio:au,sr:16000};tr=[au.buffer]}
+ postMessage({id,ok:true,r},tr)}catch(err){postMessage({id,ok:false,err:String(err&&err.message||err)})}};
+`;
+const VOICE={tts:null,kn:null,ph:null,cache:new Map(),job:0,_id:0,_cb:new Map(),
  key(text,v){return v+'|'+STATE.rate+'|'+(STATE.indic?1:0)+'|'+hash($('#pronFix').value)+'|'+text},
- mod(){if(!this._mod){this._mod=(async()=>{const U='https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js';let m=null;try{const src=await (await fetch(U)).text();const pat='export{Ef as KokoroTTS,';if(src.includes(pat)&&src.includes('async function df(e,A="a",t=!0)')){const bu=URL.createObjectURL(new Blob([src.split('import.meta.url').join(JSON.stringify(U)).replace(pat,'export{df as phonemizeK,Ef as KokoroTTS,')],{type:'text/javascript'}));m=await import(bu)}}catch(e){console.warn('Indian pronunciation unavailable',e);m=null}if(!m)m=await import(U);this.ph=m.phonemizeK||null;return m})();this._mod.catch(()=>{this._mod=null})}return this._mod},
- load(onp){if(this.tts)return Promise.resolve(this.tts);if(!this.loading){this.loading=(async()=>{const m=await this.mod();const tts=await m.KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm',progress_callback:p=>{if(p&&p.status==='progress'&&/onnx/.test(p.file||''))onp&&onp(p.progress||0)}});this.tts=tts;return tts})();this.loading.catch(()=>{this.loading=null})}return this.loading},
- loadKn(onp){if(this.kn)return Promise.resolve(this.kn);if(!this.knLoading){this.knLoading=(async()=>{const [T]=await Promise.all([import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js'),this.mod()]);if(!this.ph)throw new Error('Kannada needs the phonemizer');const R='bernettorlando/mms-tts-kan-ONNX-q8';const tok=await T.AutoTokenizer.from_pretrained(R);const model=await T.VitsModel.from_pretrained(R,{dtype:'q8',device:'wasm',progress_callback:p=>{if(p&&p.status==='progress'&&/onnx/.test(p.file||''))onp&&onp(p.progress||0)}});this.kn={tok,model};return this.kn})();this.knLoading.catch(()=>{this.knLoading=null})}return this.knLoading},
- async knSay(text){const kn=await kannadaText(text),sr=16000,parts=[];for(const c of kn.split(/[,.]/).map(x=>x.replace(/[^\u0C80-\u0CFF\s]/g,'').replace(/\s+/g,' ').trim()).filter(Boolean)){const o=await this.kn.model(this.kn.tok(c));parts.push(o.waveform.data,new Float32Array(Math.round(sr*.18)))}let n=0;parts.forEach(p=>n+=p.length);const audio=new Float32Array(Math.max(n,1));let o=0;parts.forEach(p=>{audio.set(p,o);o+=p.length});return{audio,sampling_rate:sr,kn}},
+ worker(){if(!this._w){this._w=new Worker(URL.createObjectURL(new Blob([VOICE_WORKER_SRC],{type:'text/javascript'})),{type:'module'});this._w.onmessage=e=>{const d=e.data,c=this._cb.get(d.id);if(!c)return;if('progress'in d){c.onp&&c.onp(d.progress);return}this._cb.delete(d.id);d.ok?c.res(d.r):c.rej(new Error(d.err))};this._w.onerror=e=>{const err=new Error(e.message||'Voice worker failed');this._cb.forEach(c=>c.rej(err));this._cb.clear();this._w=null;this._mod=null;this.tts=null;this.kn=null;this.ph=null}}return this._w},
+ call(op,a,onp){return new Promise((res,rej)=>{const id=++this._id;this._cb.set(id,{res,rej,onp});try{this.worker().postMessage({id,op,a})}catch(e){this._cb.delete(id);rej(e)}})},
+ mod(){if(!this._mod){this._mod=(async()=>{const has=await this.call('hasPh');this.ph=has?(text,lang)=>this.call('ph',{text,lang}):null;return has})();this._mod.catch(()=>{this._mod=null})}return this._mod},
+ load(onp){if(this.tts)return Promise.resolve(true);if(!this.loading){this.loading=(async()=>{await this.mod();await this.call('loadK',{},onp);this.tts=true;try{localStorage.setItem('cs_voice_ok','1')}catch(e){}return true})();this.loading.catch(()=>{this.loading=null})}return this.loading},
+ loadKn(onp){if(this.kn)return Promise.resolve(true);if(!this.knLoading){this.knLoading=(async()=>{await this.mod();if(!this.ph)throw new Error('Kannada needs the phonemizer');await this.call('loadKn',{},onp);this.kn=true;try{localStorage.setItem('cs_voice_ok','1')}catch(e){}return true})();this.knLoading.catch(()=>{this.knLoading=null})}return this.knLoading},
+ async knSay(text){const kn=await kannadaText(text),sr=16000,parts=[];for(const c of kn.split(/[,.]/).map(x=>x.replace(/[^\u0C80-\u0CFF\s]/g,'').replace(/\s+/g,' ').trim()).filter(Boolean)){const o=await this.call('genKn',{text:c});parts.push(o.audio,new Float32Array(Math.round(sr*.18)))}let n=0;parts.forEach(p=>n+=p.length);const audio=new Float32Array(Math.max(n,1));let o=0;parts.forEach(p=>{audio.set(p,o);o+=p.length});return{audio,sampling_rate:sr,kn}},
  async make(text,v){const k=this.key(text,v);if(this.cache.has(k))return this.cache.get(k);let a;
-  if(v==='kn_native')a=await this.knSay(text);else
-  if(this.ph&&(v[0]==='h'||STATE.indic||$('#pronFix').value.trim())){const ph=await phonemesFor(text,v[0]==='a'?'a':'b');const {input_ids}=this.tts.tokenizer(ph,{truncation:true});a=await this.tts.generate_from_ids(input_ids,{voice:v,speed:STATE.rate})}
-  else a=await this.tts.generate(text,{voice:v[0]==='h'?'bm_george':v,speed:STATE.rate});AC.init();const sr=a.sampling_rate,raw=a.audio;let end=raw.length;while(end>sr*.2&&Math.abs(raw[end-1])<.004)end--;const data=raw.subarray(0,Math.min(raw.length,end+Math.round(sr*.08)));
+  if(v==='kn_native')a=await this.knSay(text);
+  else{let o;if(this.ph&&(v[0]==='h'||STATE.indic||$('#pronFix').value.trim()))o=await this.call('genK',{ph:await phonemesFor(text,v[0]==='a'?'a':'b'),voice:v,speed:STATE.rate});else o=await this.call('genK',{text,voice:v[0]==='h'?'bm_george':v,speed:STATE.rate});a={audio:o.audio,sampling_rate:o.sr}}
+  AC.init();const sr=a.sampling_rate,raw=a.audio;let end=raw.length;while(end>sr*.2&&Math.abs(raw[end-1])<.004)end--;const data=raw.subarray(0,Math.min(raw.length,end+Math.round(sr*.08)));
   const buf=AC.ctx.createBuffer(1,data.length,sr);buf.copyToChannel(data,0);const hop=Math.round(sr/30),amp=new Float32Array(Math.ceil(data.length/hop));let mx=1e-6;for(let f=0;f<amp.length;f++){let s=0;for(let j=f*hop;j<Math.min(data.length,(f+1)*hop);j++)s+=data[j]*data[j];amp[f]=Math.sqrt(s/hop);mx=Math.max(mx,amp[f])}for(let f=0;f<amp.length;f++)amp[f]=clamp(amp[f]/mx*1.3);
   const o={buf,amp,dur:buf.duration};this.cache.set(k,o);return o}
 };
-function setVStat(msg,p){$$('.vstat').forEach(e=>{e.querySelector('.vs').textContent=msg;e.querySelector('.bar i').style.width=(p==null?0:Math.round(p*100))+'%';e.querySelector('.bar').style.visibility=p==null?'hidden':'visible'})}
+function armVoice(){STATE.voiceArmed=true;voiceJob()}
+function setVStat(msg,p){$$('.vstat').forEach(e=>{e.querySelector('.vs').textContent=msg;e.querySelector('.bar i').style.width=(p==null?0:Math.round(p*100))+'%';e.querySelector('.bar').style.display=p==null?'none':''})}
 async function voiceJob(){
  const job=++VOICE.job;const V=STATE.V;{const l0=(STATE.lines||[]).find(l=>!l.hero.voice)||(STATE.lines||[])[0];const v=l0&&lineVoice(l0,V);const nm=v&&([...IVOICES,...KVOICES].find(x=>x[0]===v)||[v,v])[1];$('#voiceHint').textContent=isKn()&&STATE.voice!=='none'&&!isBrowserVoice(STATE.voice)?'ಕನ್ನಡ narration: the native ಕನ್ನಡ voice reads every line.':STATE.voice==='kn_native'?'ಕನ್ನಡ voice: reads the English story with a Kannada accent and says every place name exactly as in Kannada.':STATE.voice==='auto'&&nm?`Auto picked: ${nm}${indianCtx()?' (Indian topic detected)':''}${karnatakaCtx()?' · Karnataka topic: try the ಕನ್ನಡ voice':''}`:''}const need=[];[...STATE.lines,...STATE.sLines].forEach(l=>{const sp=spoken(l.text),v=lineVoice(l,V);if(v&&!VOICE.cache.has(VOICE.key(sp,v))&&!need.some(n=>n.sp===sp&&n.v===v))need.push({sp,v})});
  if(isBrowserVoice(STATE.voice)){setVStat('⚡ Browser voice: instant preview. Recordings are saved without it. Pick a free AI voice to include the voice.',null);return}
  if(STATE.voice==='none'){setVStat('🔇 No voice: music and sound effects only.',null);return}
+ $$('.vstat .mkv').forEach(b=>b.hidden=true);
  if(!need.length){setVStat('🎙 Free AI voice ready ✓ It is saved in your recording.',1);return}
+ if(!STATE.voiceArmed){const kn=need.some(n=>n.v==='kn_native'),mb=kn&&need.some(n=>n.v!=='kn_native')?130:kn?40:90;setVStat(`▶ Preview uses your browser's voice. To save a voice in your video, tap “Make AI voice” (free, one-time ${mb} MB download).`,null);$$('.vstat .mkv').forEach(b=>b.hidden=false);return}
  try{
   if(need.some(n=>n.v==='kn_native')&&!VOICE.kn){setVStat('⬇ Loading the free Kannada voice (one-time download, about 40 MB)…',0);await VOICE.loadKn(p=>{if(job===VOICE.job)setVStat(`⬇ Loading the free Kannada voice… ${Math.round(p)}%`,p/100)})}
   if(need.some(n=>n.v!=='kn_native')&&!VOICE.tts){setVStat('⬇ Loading the free AI voice (one-time download, about 90 MB)…',0);await VOICE.load(p=>{if(job===VOICE.job)setVStat(`⬇ Loading the free AI voice… ${Math.round(p)}%`,p/100)})}
-  for(let k=0;k<need.length;k++){if(job!==VOICE.job)return;setVStat(`🎙 Recording voice line ${k+1} of ${need.length}…`,k/need.length);await new Promise(r=>setTimeout(r,20));await VOICE.make(need[k].sp,need[k].v)}
+  for(let k=0;k<need.length;k++){if(job!==VOICE.job)return;setVStat(`🎙 Making voice line ${k+1} of ${need.length}… (you can keep working)`,k/need.length);await new Promise(r=>setTimeout(r,20));await VOICE.make(need[k].sp,need[k].v)}
   if(job!==VOICE.job)return;rebuildFilms();setVStat('🎙 Free AI voice ready ✓ It is saved in your recording.',1);toast('Voice ready ✓ Press play');
  }catch(e){console.error(e);setVStat('⚠ The AI voice could not load (it needs internet). Using the browser voice for preview.',null);STATE.voiceFail=true}
 }
@@ -878,7 +902,7 @@ class Player{
  record(){
   if(!window.MediaRecorder||!this.cv.captureStream){alert('Recording needs Chrome or Edge.');return}
   const ai=!isBrowserVoice(STATE.voice)&&STATE.voice!=='none';const missing=this.F.lines.some(l=>l.voice&&!l.audio);
-  if(ai&&missing&&!confirm('The free AI voice is not ready yet, so this recording will have no voice. Record anyway?'))return;
+  if(ai&&missing){if(confirm('The free AI voice is not ready yet. Make it now? (Press OK, then record when it says “ready”. Press Cancel to record without a voice.)')){armVoice();return}}
   if(isBrowserVoice(STATE.voice)&&!confirm('The browser voice cannot be saved in the file. Pick a free AI voice to include it. Record without voice?'))return;
   AC.init();AC.ctx.resume();const stream=this.cv.captureStream(30);AC.rec.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
   const types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'];const mime=types.find(x=>MediaRecorder.isTypeSupported(x))||'';
@@ -896,19 +920,21 @@ const SER={key(){return STATE.mode==='topic'?'cs_topic_'+slug(STATE.T?STATE.T.ti
  reset(){try{localStorage.removeItem(this.key())}catch(e){}}};
 
 /* ============ state & UI ============ */
-const STATE={lang:'en',indic:true,mode:'topic',style:'cartoon',fmt:'auto',len:'60',remix:0,img:null,voice:'auto',rate:1,series:false,edits:{}};
+const STATE={voiceArmed:(()=>{try{return localStorage.getItem('cs_voice_ok')==='1'}catch(e){return false}})(),lang:'en',indic:true,mode:'topic',style:'cartoon',fmt:'auto',len:'60',remix:0,img:null,voice:'auto',rate:1,series:false,edits:{}};
 function initUI(){
  const ns=$('#niche');Object.entries(NICHES).forEach(([k,v])=>ns.add(new Option(v.l,k)));ns.value='bakery';
  const fm=$('#fmts');Object.entries(FORMATS).forEach(([k,f])=>{const b=document.createElement('button');b.className='fmt'+(k==='auto'?' on':'');b.dataset.k=k;b.textContent=f.n;b.title=f.d;b.onclick=()=>{STATE.fmt=k;STATE.edits={};$$('.fmt').forEach(x=>x.classList.toggle('on',x===b));generate()};fm.appendChild(b)});
  $$('.sty').forEach(d=>d.onclick=()=>{STATE.style=d.dataset.s;$$('.sty').forEach(x=>x.classList.toggle('on',x===d));generate()});
  const vs=$('#voice');vs.innerHTML=`<option value="auto">✨ Auto: Indian voice for Indian topics, best voice for each template</option><optgroup label="ಕನ್ನಡ Kannada voice (free AI, saved in your video)"><option value="kn_native">ಕನ್ನಡ · Native Kannada voice (Kannada accent, place names in Kannada)</option></optgroup><optgroup label="🇮🇳 Indian English voices (free AI, saved in your video)">${IVOICES.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</optgroup><optgroup label="US / UK voices (free AI, saved in your video)">${KVOICES.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</optgroup><optgroup label="Other"><option value="browser-in">🇮🇳 Browser Indian English (instant, preview only)</option><option value="browser">⚡ Browser voice (instant, preview only)</option><option value="none">🔇 No voice</option></optgroup>`;
  $('#indicOn').onchange=e=>{STATE.indic=e.target.checked;generate()};$('#pronFix').onchange=()=>{generate()};
- vs.onchange=()=>{STATE.voice=vs.value;generate()};
+ vs.onchange=()=>{STATE.voice=vs.value;if(vs.value!=='none'&&!isBrowserVoice(vs.value))STATE.voiceArmed=true;generate()};
+ $$('.vstat .mkv').forEach(b=>b.onclick=armVoice);
  $('#rate').onchange=e=>{STATE.rate=+e.target.value;generate()};
  $$('#len button').forEach(b=>b.onclick=()=>{STATE.len=b.dataset.v;$$('#len button').forEach(x=>x.classList.toggle('on',x===b));generate()});
  ns.onchange=()=>{placeholders();STATE.edits={};generate()};$('#biz').onchange=()=>{refreshSeriesUI();generate()};
  $('#topic').onchange=()=>{STATE.edits={};generate()};['city','cta','usp','num','nl','founder','year'].forEach(id=>$('#'+id).onchange=generate);
- $('#go').onclick=()=>{generate();toast('Generated ✓');showTab('video')};
+ $('#go').onclick=()=>{STATE.voiceArmed=true;generate();toast('Generated ✓');showTab('video');if(innerWidth<=1100)setTimeout(()=>$('#mainOut').scrollIntoView({behavior:'smooth',block:'start'}),150)};
+ $('#mGo').onclick=()=>$('#go').click();$('#mWatch').onclick=()=>{showTab('video');$('#mainOut').scrollIntoView({behavior:'smooth',block:'start'})};
  $('#remix').onclick=()=>{STATE.remix++;STATE.edits={};generate();toast('New variation')};
  $('#seriesOn').onchange=e=>{STATE.series=e.target.checked;$('#seriesBox').classList.toggle('on',STATE.series);if(STATE.series){SER.ensure($('#biz').value.trim()||'Your Business');$('#topic').value=''}refreshSeriesUI();generate()};
  $('#epNext').onclick=()=>{const s=SER.get();if(!s)return;s.ep++;SER.set(s);$('#topic').value='';STATE.edits={};refreshSeriesUI();generate();toast('Episode '+(s.ep+1))};
@@ -1088,7 +1114,7 @@ function packText(){const T=STATE.titles;return`=== ${STATE.V.biz}${STATE.V.seri
 const WSKIP=/^(see also|references|notes|further reading|external links|bibliography|sources|citations|gallery|footnotes|works cited|explanatory notes|primary sources|secondary sources|literature|notes and references|in popular culture|reading|cited sources|general and cited sources|historiography|images|maps)$/i;
 const ABBR=/\b(c|ca|St|Mr|Mrs|Dr|Jr|Sr|vs|etc|e\.g|i\.e|No|Gen|Lt|Col|Capt|Adm|Sgt|approx|est|U\.S|U\.K|A\.D|B\.C|Ft|Mt)\.$|\b[A-Z]\.$/;
 function cleanS(s){return s.replace(/\s*\([^()]*\)/g,'').replace(/\s*\([^()]*\)/g,'').replace(/\s*\[[^\]]*\]/g,'').replace(/\s+([,.;:])/g,'$1').replace(/\s{2,}/g,' ').trim()}
-function splitSentences(t){const raw=t.replace(/\s+/g,' ').split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/);const out=[];for(const x of raw){if(out.length&&ABBR.test(out[out.length-1]))out[out.length-1]+=' '+x;else out.push(x)}return out.map(cleanS).filter(x=>{const w=x.split(' ').length;return w>=6&&w<=55&&!/[{}=<>|\\]|displaystyle/.test(x)&&/[.!?]$/.test(x)})}
+function splitSentences(t){const raw=t.replace(/\s+/g,' ').replace(/([.!?])\s+(?=[A-Z0-9"“(])/g,'$1\u0001').split('\u0001');const out=[];for(const x of raw){if(out.length&&ABBR.test(out[out.length-1]))out[out.length-1]+=' '+x;else out.push(x)}return out.map(cleanS).filter(x=>{const w=x.split(' ').length;return w>=6&&w<=55&&!/[{}=<>|\\]|displaystyle/.test(x)&&/[.!?]$/.test(x)})}
 function wikiParts(ex,lang){const KN=lang==='kn';if(KN)ex=knDigits(ex);const secs=[{h:'Introduction',lv:2,text:''}];ex.split('\n').forEach(ln=>{const m=ln.match(/^(={2,6})\s*(.*?)\s*\1\s*$/);if(m)secs.push({h:m[2],lv:m[1].length,text:''});else secs[secs.length-1].text+=ln+'\n'});
  const top=[];let skip=0;for(const x of secs){if(skip&&x.lv>skip)continue;skip=0;if(WSKIP.test(x.h)||(KN&&WSKIP_KN.test(x.h.trim()))){skip=x.lv;continue}x.sents=KN?splitSentencesKn(x.text):splitSentences(x.text);if(x.lv===2)top.push({h:x.h,own:x.sents,subs:[]});else if(top.length)top[top.length-1].subs.push(x)}
  const parts=[];for(const t of top){const tot=t.own.length+t.subs.reduce((a,x)=>a+x.sents.length,0);if(!tot)continue;const big=t.subs.filter(x=>x.sents.length>=5);
@@ -1097,9 +1123,10 @@ function wikiParts(ex,lang){const KN=lang==='kn';if(KN)ex=knDigits(ex);const sec
  const out=[];for(const p of parts){if(p.s.length<4&&out.length)out[out.length-1].s.push(...p.s);else out.push(p)}
  if(out.length>1&&out[0].s.length<4){out[1].s.unshift(...out[0].s);out.shift()}
  return out.slice(0,40).map(p=>({h:p.h.replace(/\s+/g,' ').trim().replace(/\s*\(.*?\)\s*$/,m=>' '+m.trim()),s:p.s.slice(0,60)}))}
+function fetchT(u,ms=20000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal}).catch(e=>{throw new Error(e.name==='AbortError'?'Wikipedia is taking too long to answer. Check your internet and tap Generate again.':'Could not reach Wikipedia. Check your internet connection and tap Generate again.')}).finally(()=>clearTimeout(t))}
 const SERIESW=/\b(diaries|dairies|diary|series|stories|story|history of|history|chronicles?|episodes?|parts?|explained|saga|tales?)\b/gi;
 async function wikiFind(q){
- const api='https://en.wikipedia.org/w/api.php?format=json&origin=*&';const j=async u=>{const r=await fetch(api+u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+ const api='https://en.wikipedia.org/w/api.php?format=json&origin=*&';const j=async u=>{const r=await fetchT(api+u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
  const clean=q.replace(SERIESW,'').replace(/\s+/g,' ').trim()||q;
  const srch=async x=>(await j('action=query&list=search&srlimit=6&srinfo=suggestion&srprop=wordcount&srsearch='+encodeURIComponent(x))).query;
  let r=await srch(clean);if(!r.search.length&&r.searchinfo&&r.searchinfo.suggestion)r=await srch(r.searchinfo.suggestion);
@@ -1233,14 +1260,14 @@ function knNum(n){if(!isFinite(n))return'';if(n===0)return'ಸೊನ್ನೆ';i
 function spokenKn(t){t=knDigits(t).replace(/ಕ್ರಿ\.?\s?ಶ\.?\s?/g,'ಕ್ರಿಸ್ತ ಶಕ ').replace(/ಕ್ರಿ\.?\s?ಪೂ\.?\s?/g,'ಕ್ರಿಸ್ತ ಪೂರ್ವ ').replace(/ಕಿ\.?\s?ಮೀ\.?/g,'ಕಿಲೋಮೀಟರ್').replace(/(\d)\s*[–-]\s*(\d)/g,'$1ರಿಂದ $2').replace(/[—–]/g,', ').replace(/[\u200c\u200d]/g,'');
  return t.replace(/(\d[\d,]*)(?:\.\d+)?([\u0C80-\u0CFF]*)/g,(m,a,suf)=>{let w=knNum(parseInt(a.replace(/,/g,''),10));if(suf){if(w.endsWith('ು'))w=w.slice(0,-1);return w+suf}return w})}
 const ABBR_KN=new Set(['ಕ್ರಿ','ಶ','ಪೂ','ಕಿ','ಮೀ','ಡಾ','ಸೆ','ಮಿ','ಕೆ','ಜಿ','ಎಂ','ಎಸ್','ಸಿ','ನಂ','ಸಂ','ಇ','ಪು','ಗ್ರಾ','ಶ್ರೀ','ಡಿ','ಎಚ್','ಬಿ','ಎ','ಆರ್','ಟಿ','ವಿ','ಪಿ','ಎನ್','ಕಿ.ಮೀ']);
-function splitSentencesKn(t){const raw=knDigits(t).replace(/[\u200c\u200d]/g,'').replace(/\s+/g,' ').split(/(?<=[.!?।])\s+/);const out=[];for(const x of raw){const prev=out[out.length-1];const lw=prev&&prev.replace(/[.!?।]$/,'').split(/[\s.(]/).pop();if(prev&&(ABBR_KN.has(lw)||/^[A-Za-z]$/.test(lw)||lw.length<=1))out[out.length-1]+=' '+x;else out.push(x)}
+function splitSentencesKn(t){const raw=knDigits(t).replace(/[\u200c\u200d]/g,'').replace(/\s+/g,' ').replace(/([.!?।])\s+/g,'$1\u0001').split('\u0001');const out=[];for(const x of raw){const prev=out[out.length-1];const lw=prev&&prev.replace(/[.!?।]$/,'').split(/[\s.(]/).pop();if(prev&&(ABBR_KN.has(lw)||/^[A-Za-z]$/.test(lw)||lw.length<=1))out[out.length-1]+=' '+x;else out.push(x)}
  return out.map(x=>cleanS(x.replace(/।$/,'.'))).filter(x=>{const w=x.split(' ').length;return w>=4&&w<=40&&KN_RX.test(x)&&!/[{}=<>|\\]|displaystyle/.test(x)&&/[.!?]$/.test(x)})}
 const WSKIP_KN=/^(ಉಲ್ಲೇಖ|ಉಲ್ಲೇಖಗಳು|ಬಾಹ್ಯ ಕೊಂಡಿ|ಬಾಹ್ಯ ಕೊಂಡಿಗಳು|ಹೊರಗಿನ ಕೊಂಡಿಗಳು|ಇವನ್ನೂ ನೋಡಿ|ಇದನ್ನೂ ನೋಡಿ|ನೋಡಿ|ಹೆಚ್ಚಿನ ಓದಿಗೆ|ಹೆಚ್ಚಿನ ಓದು|ಟಿಪ್ಪಣಿ|ಟಿಪ್ಪಣಿಗಳು|ಆಕರ|ಆಕರಗಳು|ಆಧಾರ|ಆಧಾರಗಳು|ಮೂಲಗಳು|ಗ್ರಂಥಸೂಚಿ|ಚಿತ್ರಸಂಪುಟ|ಚಿತ್ರಗಳು|ಗ್ಯಾಲರಿ|ಸಂಬಂಧಿತ ಲೇಖನಗಳು|ಇವನ್ನೂ ಗಮನಿಸಿ|ಉಲ್ಲೇಖನಗಳು|ಪರಾಮರ್ಶನಗಳು|ಹೊರಸಂಪರ್ಕಗಳು)$/;
 const KSER={diaries:'ಡೈರೀಸ್',dairies:'ಡೈರೀಸ್',diary:'ಡೈರಿ',series:'ಸರಣಿ',stories:'ಕಥೆಗಳು',story:'ಕಥೆ',history:'ಇತಿಹಾಸ','history of':'ಇತಿಹಾಸ',chronicles:'ಚರಿತ್ರೆ',chronicle:'ಚರಿತ್ರೆ',episodes:'ಸರಣಿ',episode:'ಸರಣಿ',parts:'ಸರಣಿ',part:'ಸರಣಿ',explained:'ವಿವರಣೆ',saga:'ಗಾಥೆ',tales:'ಕಥೆಗಳು',tale:'ಕಥೆ'};
 const HKW_KN=[[/ರಾಜ(?!ಧಾನಿ)|ಚಕ್ರವರ್ತಿ|ಸುಲ್ತಾನ|ಅರಸ|ದೊರೆ|ಸಾಮ್ರಾಟ|ರಾಣಿ|ಆಳ್ವಿಕೆ|ಪಟ್ಟಾಭಿಷೇಕ|ಸಿಂಹಾಸನ|ವಂಶ|ಒಡೆಯ/,'👑','crown'],[/ಯುದ್ಧ|ಸೈನ್ಯ|ಸೈನಿಕ|ದಾಳಿ|ಆಕ್ರಮಣ|ಕದನ|ಮುತ್ತಿಗೆ|ಸೇನೆ|ಹೋರಾ/,'⚔️','helmet'],[/ದೇವಾಲಯ|ದೇವಸ್ಥಾನ|ಗುಡಿ|ದೇವರ|ದೇವತೆ|ಪೂಜೆ|ಮಸೀದಿ|ಬಸದಿ|ಶಿವ|ವಿಷ್ಣು|ಲಿಂಗ|ಗಣೇಶ|ಗಣಪತಿ|ಧರ್ಮ/,'🛕'],[/ವ್ಯಾಪಾರ|ಮಾರುಕಟ್ಟೆ|ಬಜಾರ್|ಸಂಪತ್ತು|ಚಿನ್ನ|ವಜ್ರ|ತೆರಿಗೆ|ನಾಣ್ಯ|ಶ್ರೀಮಂತ/,'💰'],[/ಹಡಗು|ನೌಕಾ/,'🚢'],[/ವಿಮಾನ|ಬಾಂಬ್/,'✈️'],[/ನದಿ|ಕೆರೆ|ಸಮುದ್ರ|ಸಾಗರ|ಜಲ/,'🌊'],[/ಮರಣ|ಸಾವು|ಸಾವನ್ನ|ಸತ್ತ|ಕೊಲ್ಲ|ಹತ್ಯೆ|ಕ್ಷಾಮ|ಮೃತ/,'🕯️'],[/ನಗರ|ಪಟ್ಟಣ|ಕೋಟೆ|ಅರಮನೆ|ರಾಜಧಾನಿ|ಮಹಲ್/,'🏰'],[/ಒಪ್ಪಂದ|ಸಂಧಿ|ಕಾನೂನು|ಶಾಸನ/,'📜'],[/ಯುನೆಸ್ಕೋ|ಪರಂಪರೆ|ಸ್ಮಾರಕ|ಅವಶೇಷ|ಉತ್ಖನನ|ಪುರಾತತ್ವ|ಪ್ರಾಚ್ಯ/,'🏛️'],[/ಕಲೆ|ಶಿಲ್ಪ|ಕವಿ|ಕಾವ್ಯ|ಸಾಹಿತ್ಯ|ಸಂಗೀತ|ನೃತ್ಯ|ಕಂಬ/,'🎨'],[/ಕೃಷಿ|ವ್ಯವಸಾಯ|ಬೆಳೆ|ಭತ್ತ/,'🌾'],[/ಆನೆ|ಕುದುರೆ/,'🐘'],[/ಭಾಷೆ|ಕನ್ನಡ|ಸಂಸ್ಕೃತ|ಲಿಪಿ/,'🗣️']];
 const STAMPS_KN=[[/ನಾಶ|ಧ್ವಂಸ|ಲೂಟಿ/,'ನಾಶ!'],[/ಹತ್ಯೆ|ಕೊಲ್ಲಲ್ಪಟ್ಟ|ಕೊಂದ/,'ಹತ್ಯೆ!'],[/ಶರಣಾಗ/,'ಶರಣಾಗತಿ!'],[/ಸೋಲು|ಸೋತ|ಪತನ|ಅವನತಿ|ಅಂತ್ಯಗೊಂಡ/,'ಪತನ!'],[/ಆಕ್ರಮಣ|ದಾಳಿ/,'ದಾಳಿ!'],[/ಗೆಲುವು|ಗೆದ್ದ|ವಶಪಡಿಸ/,'ಗೆಲುವು!'],[/ಸ್ಥಾಪಿಸ|ಸ್ಥಾಪನೆ/,'ಸ್ಥಾಪನೆ!']];
 const SADW_KN=/ನಾಶ|ಸೋಲು|ಸೋತ|ಮರಣ|ಸಾವು|ಸಾವನ್ನ|ಅವನತಿ|ಪತನ|ಹತ್ಯೆ|ಕ್ಷಾಮ|ಅಂತ್ಯ|ಧ್ವಂಸ/,CHEERW_KN=/ಸ್ಥಾಪಿಸ|ಗೆಲುವು|ಗೆದ್ದ|ಸುವರ್ಣ|ಸಮೃದ್ಧ|ಶ್ರೀಮಂತ|ಪ್ರಸಿದ್ಧ|ವಿಖ್ಯಾತ|ಕಟ್ಟಿಸ|ವೈಭವ/;
-const YEARRX_KN=/(ಕ್ರಿ\.?\s?ಪೂ\.?\s?|ಕ್ರಿ\.?\s?ಶ\.?\s?)(\d{2,4})(?!\d)|(?<!\d)(1\d{3}|20[0-2]\d)(?!\d)|(?<!\d)(\d{1,2})ನೇ\s?ಶತಮಾನ/;
+const YEARRX_KN=/(ಕ್ರಿ\.?\s?ಪೂ\.?\s?|ಕ್ರಿ\.?\s?ಶ\.?\s?)(\d{2,4})(?!\d)|(?:^|\D)(1\d{3}|20[0-2]\d)(?!\d)|(?:^|\D)(\d{1,2})ನೇ\s?ಶತಮಾನ/;
 const DYKW_KN=/ಅತ್ಯಂತ|ಮೊದಲ|ದೊಡ್ಡ|ಶ್ರೀಮಂತ|ಪ್ರಸಿದ್ಧ|ಏಕೈಕ|ವಿಖ್ಯಾತ|ಎಂದು ಕರೆಯ|ಹೆಸರು/;
 const KSTOP=new Set('ಮತ್ತು ಈ ಆ ಇದು ಅದು ಅವರು ಅವನು ಅವಳು ಇವರು ಒಂದು ಎಂದು ಹಾಗೂ ಆದರೆ ಎಂಬ ಮೇಲೆ ಕೆಳಗೆ ಬಳಿ ನಂತರ ಮೊದಲು ಸಮಯದಲ್ಲಿ ಕಾಲದಲ್ಲಿ ಇದೆ ಇತ್ತು ಇದ್ದ ಇರುವ ಆಗಿತ್ತು ಆಗಿದೆ ಎಂಬುದು ಬಹಳ ಹಲವು ಅನೇಕ ಕೆಲವು ಎಲ್ಲಾ ತನ್ನ ಅವನ ಅವರ ಇದರ ಅದರ ಸುಮಾರು ಕೂಡ ಸಹ ಮಾತ್ರ ಇನ್ನೂ ಈಗ ಅಲ್ಲಿ ಇಲ್ಲಿ ಮಾಡಿದ ಮಾಡಿದರು ಎನ್ನುತ್ತದೆ ಸಾಮ್ರಾಜ್ಯ ಸಾಮ್ರಾಜ್ಯದ ಸಾಮ್ರಾಜ್ಯವನ್ನು ರಾಜ ದೇವಾಲಯ ಶತಮಾನ ಶತಮಾನದಲ್ಲಿ ವರ್ಷ ವರ್ಷಗಳ ಹೀಗೆ ಅಥವಾ ಹಾಗು ಇಲ್ಲಿನ ಅಲ್ಲದೆ ಮೂಲಕ ಕುರಿತು ಬಗ್ಗೆ ನಡುವೆ ಹೊಂದಿದ್ದ ಪ್ರಕಾರ ಇಂದು ಕಾಲ ಕಾಲದ ಸ್ಥಳ ಭಾಗ ಭಾಗದಲ್ಲಿ'.split(' '));
 const KSUF=['ದಲ್ಲಿ','ಯಲ್ಲಿ','ನಲ್ಲಿ','ರಲ್ಲಿ','ವಲ್ಲಿ','ದಿಂದ','ಯಿಂದ','ನಿಂದ','ರಿಂದ','ಯನ್ನು','ವನ್ನು','ನನ್ನು','ರನ್ನು','ದನ್ನು','ಕ್ಕೆ','ಯಿಗೆ','ನಿಗೆ','ರಿಗೆ','ಗೆ','ಯು','ವು','ನು','ರು','ದ','ಯ','ನ','ರ'];
@@ -1301,7 +1328,7 @@ ${STATE.T.enTitle?`\n${STATE.T.enTitle} history in Kannada, Part ${V.epN}.\n`:''
 ${tg.join(' ')}`;
  return{desc,sdesc:`${V.part.h}: ${V.biz}, ಭಾಗ ${V.epN}, ಒಂದೇ ನಿಮಿಷದಲ್ಲಿ.\n\n${[...tg,'#shorts'].join(' ')}`,pin:`${V.topic} ಇತಿಹಾಸದಲ್ಲಿ ನಿಮಗೆ ಯಾವ ವಿಷಯ ಹೆಚ್ಚು ಆಶ್ಚರ್ಯ ತಂದಿತು? 👇 ಮುಂದಿನ ಭಾಗ: ${V.next||'ಹೊಸ ಸರಣಿ'}.`}}
 async function wikiFindKn(q){
- const J=async(host,u)=>{const r=await fetch(`https://${host}.wikipedia.org/w/api.php?format=json&origin=*&formatversion=2&`+u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+ const J=async(host,u)=>{const r=await fetchT(`https://${host}.wikipedia.org/w/api.php?format=json&origin=*&formatversion=2&`+u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
  const clean=q.replace(SERIESW,'').replace(/\s+/g,' ').trim()||q;SERIESW.lastIndex=0;let knTitle=null,enTitle=null,enImg=null;
  if(KN_RX.test(clean)){const r=(await J('kn','action=query&list=search&srlimit=5&srsearch='+encodeURIComponent(clean))).query.search;if(!r.length)throw new Error('ಕನ್ನಡ ವಿಕಿಪೀಡಿಯದಲ್ಲಿ “'+clean+'” ಸಿಗಲಿಲ್ಲ. Try another spelling, or type the topic in English.');knTitle=r[0].title}
  else{const s=async x=>(await J('en','action=query&list=search&srlimit=6&srinfo=suggestion&srprop=wordcount&srsearch='+encodeURIComponent(x))).query;let r=await s(clean);if(!r.search.length&&r.searchinfo&&r.searchinfo.suggestion)r=await s(r.searchinfo.suggestion);
@@ -1321,7 +1348,7 @@ function setLang(l){STATE.lang=l;if(l==='kn'&&document.fonts)['500','700','800']
 const PV=new Player($('#pv'),'video'),PS=new Player($('#ps'),'short');
 initUI();initTopicUI();STATE.voice='auto';$('#voice').value='auto';
 // first render without downloading the voice; the voice is made after the first Generate click
-(function first(){const vj=voiceJob;window.voiceJob=()=>{};voiceJob=()=>setVStat('🎙 Click Generate to create the free AI voice (one-time ~90 MB download).',null);generate();voiceJob=vj})();
+generate();
 if(document.fonts){Promise.all(['Poppins','Bangers','Fredoka','Comic Neue'].map(f=>document.fonts.load(`700 40px "${f}"`).catch(()=>{}))).then(()=>document.fonts.ready).then(()=>{if(!STATE.V||!PV.F)return;drawThumbs(STATE.V,STATE.fk);PV.draw(PV.started?undefined:Math.min(PV.F.lines[0].end-.3,2.2));PS.draw(PS.started?undefined:Math.min(PS.F.lines[0].end-.3,2.2))})}
 </script>
 </body>
